@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amira – Arbeiten</title>
-<meta name="description" content="Arbeiten von Amira: Collage, Fotografie, Film, 3D und Text.">
+<meta name="description" content="Arbeiten von Amira-Alzahra Naaiyess: Editorial Design, Fotografie, Film und 3D." data-i18n-content="worksDescription">
 
 <style>
   :root {
-    --coffee: #503429;     /* Dark Coffee */
-    --ebony: #515335;      /* Ebony */
-    --rosewood: #ae5369;   /* Rosewood */
-    --sand: #a89c70;       /* Sand */
-    --rose: #d58198;       /* Old Rose */
+    --coffee: #2d1812;     /* Shadow Black */
+    --ebony: #652624;      /* Brick Red */
+    --rosewood: #dc141c;   /* Fire Truck Red */
+    --sand: #d2f078;       /* Electric Neon */
+    --rose: #ffffff;
+    --paper: #ffffff;
+    --pinky: #f9d1df;      /* Pinky Skin */
+    --teal: #a0b5b6;       /* Reductive Teal */
   }
 
   * { box-sizing: border-box; }
@@ -30,101 +33,48 @@
 
   /* ---------- obere Leiste ---------- */
   .bar {
-    position: fixed; top: 0; left: 0; right: 0; height: 30px; z-index: 20;
+    position: fixed; top: 0; left: 0; right: 0; height: 46px; z-index: 20;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 1.5rem; font-size: 15px;
+    padding: 0 2.4rem; font-size: .9rem;
     background: var(--rose); border-bottom: 1px solid var(--coffee);
   }
   .bar a { text-decoration: none; }
   .bar a:hover { text-decoration: underline; }
-  .bar nav { display: flex; gap: 2rem; }
+  .bar .brand { font-weight: 600; white-space: nowrap; }
+  .bar nav { display: flex; gap: clamp(1rem, 3vw, 3rem); align-items: center; }
   .bar nav a.active { text-decoration: underline; }
+  .language-toggle { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 
   /* ---------- Seitenansicht: Bereiche werden per Navigation gewechselt ---------- */
-  main { height: calc(100vh - 30px); margin-top: 30px; overflow: hidden; }
+  main { height: calc(100vh - 46px); margin-top: 46px; overflow: hidden; }
   main > .page { height: 100%; }
 
-  /* ---------- Split: Vorschau links, Liste rechts ---------- */
-  .split {
-    height: 100%;
-    display: grid; grid-template-columns: 1fr 1fr;
-    border-bottom: 1px solid var(--coffee);
-  }
-  .preview {
-    position: relative; overflow: hidden;
-    border-right: 1px solid var(--coffee);
-    display: grid; place-items: center;
-  }
-  .preview .empty { color: rgba(80, 52, 41, .45); font-size: 1.1rem; }
-  .slide { position: absolute; inset: 0; display: none; }
-  .slide.on { display: block; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .slide .block {
-    width: 100%; height: 100%; display: grid; place-items: center;
-    padding: 2rem; text-align: center;
-    font-weight: 800; font-size: clamp(2rem, 5vw, 5rem);
-    letter-spacing: -0.04em; line-height: 0.95;
-  }
-
-  .index { height: 100%; overflow-y: auto; display: flex; flex-direction: column; }
-  .index-head {
-    position: sticky; top: 0; z-index: 3; background: var(--rose);
-    border-bottom: 1px solid var(--coffee);
-    padding: 1.2rem 1.5rem 1rem;
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
-  }
-  .index-head h1 {
-    margin: 0; font-weight: 500; line-height: 0.95; letter-spacing: -0.04em;
-    font-size: clamp(2.4rem, 5vw, 5rem);
-  }
-  .index-head h1 em { font-style: italic; }
-  .socials { display: grid; gap: 0.1rem; font-size: clamp(1.05rem, 1.7vw, 1.7rem); letter-spacing: -0.03em; }
-  .socials a { text-decoration: none; }
-  .socials a:hover { color: var(--ebony); }
-
-  /* ---------- Filter-Leiste ---------- */
-  .filter-bar {
-    position: sticky; top: calc(1.2rem + clamp(2.4rem, 5vw, 5rem) + 1rem);
-    z-index: 2; background: var(--rose);
-    border-bottom: 1px solid var(--coffee);
-    padding: 0.6rem 1.5rem;
-    display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;
-  }
+  .project-page { overflow-y: auto; padding: clamp(1.5rem, 4vw, 4rem) clamp(1.25rem, 4.8vw, 5rem); }
+  .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--coffee); }
+  .page-head h1 { margin: 0; font-size: clamp(3rem, 8vw, 8rem); line-height: .85; letter-spacing: -.075em; font-weight: 500; }
+  .page-head h1 em { color: var(--teal); font-style: italic; }
+  .socials { display: flex; gap: 1rem; font-size: .9rem; }
+  .socials a { text-decoration: none; border: 1px solid var(--coffee); padding: .5rem .85rem; }
+  .socials a:hover { color: var(--paper); background: var(--coffee); }
+  .filter-bar { display: flex; gap: .55rem; flex-wrap: wrap; padding: 1rem 0 1.5rem; }
   .filter-btn {
-    background: none; border: 1px solid var(--coffee); border-radius: 999px;
-    padding: 0.25rem 0.8rem; font-size: 0.85rem; font-weight: 500; cursor: pointer;
-    text-transform: uppercase; transition: background .2s, color .2s;
+    background: none; border: 1px solid var(--coffee); border-radius: 0;
+    padding: .45rem .8rem; font-size: .85rem; font-weight: 500; cursor: pointer;
+    transition: background .2s, color .2s;
   }
-  .filter-btn:hover { background: var(--sand); }
-  .filter-btn.active { background: var(--coffee); color: var(--rose); }
-
-  .list { list-style: none; margin: 0; padding: 0; flex: 1; }
-  .row {
-    display: block; width: 100%; text-align: left; background: none; border: 0;
-    border-bottom: 1px solid var(--coffee);
-    padding: 0.4rem 1.5rem 0.55rem;
-    transition: opacity .2s; cursor: pointer;
-  }
-  .is-hidden { display: none; }   /* sitzt auf dem <li> der Zeile */
-  .row .meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 500; text-transform: uppercase; }
-  .row .title {
-    display: block; font-weight: 500; letter-spacing: -0.045em; line-height: 1.02;
-    font-size: clamp(2.2rem, 4.8vw, 4.8rem);
-    white-space: nowrap; overflow: hidden;
-    padding-bottom: .12em; margin-bottom: -.12em;   /* Unterlängen (g, p) nicht abschneiden */
-  }
-  /* Zu lange Titel laufen als Endlosschleife */
-  .row .title .track { display: inline-block; white-space: nowrap; will-change: transform;
-    animation: titleLoop var(--dur, 12s) linear infinite; }
-  .row .title .track span { display: inline-block; padding-right: 3rem; }
-  @keyframes titleLoop { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) {
-    .row .title { text-overflow: ellipsis; }
-    .row .title .track { animation: none; }
-  }
-  .list:hover .row:not(:hover) { opacity: .25; }
-  .list:focus-within .row:not(:focus-visible) { opacity: .25; }
-  .list .row:hover, .list .row:focus-visible { opacity: 1; background: var(--sand); }
+  .filter-btn:hover, .filter-btn.active { background: var(--coffee); color: var(--rose); }
+  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .work-card { display: block; min-width: 0; padding: 0; border: 1px solid var(--coffee); background: var(--rose); text-align: left; color: inherit; cursor: pointer; }
+  .work-card:hover, .work-card:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+  .work-card img { display: block; width: 100%; aspect-ratio: 1.35; object-fit: cover; background: #f4f4f4; }
+  .work-card-copy { display: block; padding: .9rem 1rem 1rem; }
+  .work-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .72rem; text-transform: uppercase; font-weight: 600; letter-spacing: .04em; }
+  .work-title { display: block; margin-top: .5rem; font-size: clamp(1.6rem, 3vw, 3rem); line-height: .95; letter-spacing: -.055em; }
+  .work-summary { display: block; margin-top: .55rem; font-size: .95rem; line-height: 1.4; max-width: 40em; }
+  .is-hidden { display: none !important; }
+  .archive-gallery[hidden] { display: none; }
+  .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .archive-empty { margin: 0; color: rgba(45, 24, 18, .65); font-size: .95rem; }
 
   /* ---------- Über mich / Kontakt ---------- */
   .section { height: 100%; overflow-y: auto; padding: 4rem 1.5rem; border-bottom: 1px solid var(--coffee); }
@@ -134,7 +84,7 @@
   }
   .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem 4rem; }
   .section p { max-width: 38em; margin: 0 0 1em; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; }
-  .mail { font-size: clamp(1.6rem, 6vw, 4.5rem); font-weight: 500; letter-spacing: -0.045em; overflow-wrap: anywhere; text-decoration: none; }
+  .mail { font-size: clamp(1.4rem, 4.4vw, 3.5rem); font-weight: 500; letter-spacing: -0.045em; overflow-wrap: anywhere; text-decoration: none; }
   .mail:hover { color: var(--ebony); }
   .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 1.4rem; letter-spacing: -0.02em; }
 
@@ -145,24 +95,29 @@
   /* ---------- Detailansicht ---------- */
   .detail { position: fixed; inset: 0; z-index: 30; background: var(--rose); overflow-y: auto; }
   .detail-bar {
-    position: sticky; top: 0; z-index: 2; height: 30px; padding: 0 1.5rem;
-    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 2; height: 46px; padding: 0 2.4rem;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center;
     background: var(--rose); border-bottom: 1px solid var(--coffee); font-size: 15px;
   }
-  .detail-bar button { background: none; border: 0; padding: 0; cursor: pointer; }
-  .detail-bar button:hover { text-decoration: underline; }
+  .detail-bar a, .detail-bar button { justify-self: start; color: inherit; background: none; border: 0; padding: 0; text-decoration: none; cursor: pointer; font: inherit; }
+  .detail-bar .detail-home { font-weight: 600; }
+  .detail-bar .detail-work { justify-self: center; }
+  .detail-bar .detail-back { justify-self: end; }
+  .detail-bar a:hover, .detail-bar button:hover { text-decoration: underline; }
   .detail-body {
     display: grid; grid-template-columns: 2fr 1fr; gap: 2rem 2.5rem;
-    padding: 1.5rem; align-items: start;
+    padding: 1.5rem clamp(1.25rem, 4vw, 4rem); align-items: start;
   }
-  .d-media { aspect-ratio: 16 / 9; background: rgba(80, 52, 41, .08); display: flex; justify-content: center; align-items: center; }
+  .d-media { aspect-ratio: 16 / 9; background: rgba(45, 24, 18, .08); display: flex; justify-content: center; align-items: center; }
   .d-media.is-image { aspect-ratio: auto; background: none; }
   .d-media iframe { width: 100%; height: 100%; border: 0; display: block; }
   .d-media img, .d-extra img { width: 100%; display: block; }
-  .d-media .none { height: 100%; display: grid; place-items: center; color: rgba(80,52,41,.5); }
+  .d-media .none { height: 100%; display: grid; place-items: center; color: rgba(45,24,18,.5); }
   .d-text h2 { margin: 0 0 .6rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-size: clamp(2rem, 3.6vw, 3.6rem); }
   .d-meta { display: inline-block; margin: 0 0 1.5rem; padding: .2rem .6rem; font-size: .85rem; text-transform: uppercase; background: var(--sand); border: 1px solid var(--coffee); border-radius: 999px; }
-  .d-desc { margin: 0; font-size: 1.15rem; line-height: 1.35; white-space: pre-line; max-width: 30em; }
+  .d-desc { margin: 0; display: grid; gap: 1.2rem; max-width: 34em; }
+  .project-field h3 { margin: 0 0 .35rem; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .project-field p { margin: 0; font-size: 1rem; line-height: 1.45; }
   .d-extra { padding: 0 1.5rem 3rem; display: grid; gap: 1rem; }
 
   /* ---------- Lebenslauf ---------- */
@@ -186,24 +141,38 @@
   .cv-note { font-size: 1rem; }
 
   /* ---------- Magazin zum Durchblättern ---------- */
-  .detail-body.wide { grid-template-columns: 1fr; }
-  .d-media.is-flip { aspect-ratio: auto; background: none; }
-  .flip-ui { display: flex; flex-direction: column; gap: .9rem; width: 100%; align-items: center; }
+  .detail-body.wide { grid-template-columns: minmax(0, 1fr); }
+  .d-media.is-flip { aspect-ratio: auto; background: none; min-width: 0; }
+  .flip-ui { display: flex; flex-direction: column; gap: .9rem; width: 100%; min-width: 0; align-items: center; }
   .flip-ui:fullscreen { background: var(--rose); padding: 1rem; justify-content: center; }
-  .flip-stage { width: 100%; text-align: center; display: flex; justify-content: center; }
-  .flip-book { margin: 0 auto; }
+  .flip-stage { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; min-width: 0; overflow: hidden; text-align: center; }
+  .flip-book { max-width: 100%; margin: 0 auto; }
   .flip-book .page { background: #fff; overflow: hidden; }
   .flip-book .pg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-repeat: no-repeat; }
-  .flip-msg { padding: 3rem 1rem; text-align: center; color: rgba(80, 52, 41, .7); }
+  .flip-msg { padding: 3rem 1rem; text-align: center; color: rgba(45, 24, 18, .7); }
+  .flip-nav { position: absolute; top: 0; z-index: 5; width: 50%; height: 100%; padding: 0; border: 0; background: transparent; opacity: 0; cursor: none; }
+  .flip-nav:focus-visible { opacity: .06; outline: 3px solid var(--rosewood); }
+  .flip-prev { left: 0; }
+  .flip-next { right: 0; }
+  .flip-nav:disabled { display: none; }
   .flip-bar { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; font-size: 15px; width: 100%; max-width: 700px; justify-content: center; }
   .flip-bar button {
-    background: none; border: 1px solid var(--coffee); border-radius: 999px;
+    background: none; border: 1px solid var(--coffee); border-radius: 0;
     padding: .25rem .9rem; font-size: 15px; line-height: 1.4; cursor: pointer;
   }
   .flip-bar button:hover { background: var(--sand); }
   .flip-bar .fb-arrow { font-size: 20px; padding: .05rem .9rem .15rem; }
-  .flip-bar .fb-label { min-width: 13rem; text-align: center; }
-  .flip-bar .fb-spacer { flex: 1; }
+  .flip-gallery { max-width: 1500px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(45,24,18,.25); }
+  .flip-gallery h3 { margin: 0 0 1rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .flip-overview-covers { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .flip-overview-spreads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .flip-thumb { min-width: 0; padding: .5rem; border: 1px solid rgba(45,24,18,.25); background: #fff; text-align: center; cursor: pointer; }
+  .flip-overview-covers .flip-thumb { flex: 0 1 180px; }
+  .flip-spread-images { display: flex; gap: 2px; overflow: hidden; }
+  .flip-thumb img { display: block; width: 100%; min-width: 0; aspect-ratio: .7; object-fit: cover; }
+  .flip-spread-images img { width: 50%; }
+  .flip-thumb > span:last-child { display: block; margin-top: .4rem; font-size: .75rem; }
+  .flip-thumb.active { border: 2px solid var(--rosewood); }
 
   /* ---------- Eingebettetes Video (mittig) ---------- */
   .d-media.is-video { aspect-ratio: auto; background: none; display: grid; place-items: center; padding: 1rem; }
@@ -211,173 +180,196 @@
 
   /* ---------- Kreis-Cursor ---------- */
   #cursor { display: none; opacity: 0; }
+  #cursor span { display: none; }
   @media (hover: hover) and (pointer: fine) {
     body, a, button { cursor: none; }
     #cursor {
       display: grid; place-items: center;
       position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
-      width: 22px; height: 22px; margin: -11px 0 0 -11px;
-      border: 2px solid var(--coffee); border-radius: 50%;
+      width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+      border: 1px solid var(--coffee); border-radius: 50%; background: var(--coffee);
       font-size: 14px; font-weight: 700; color: var(--coffee);
-      transition: width .2s, height .2s, margin .2s, background .2s, border-color .2s;
+      transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s;
     }
-    #cursor.big  { width: 104px; height: 104px; margin: -52px 0 0 -52px; background: var(--coffee); color: var(--rose); border-color: var(--coffee); }
-    #cursor.link { width: 50px; height: 50px; margin: -25px 0 0 -25px; background: var(--rosewood); border-color: var(--coffee); }
+    #cursor.big, #cursor.link { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; background: var(--rosewood); border-color: var(--coffee); }
+    #cursor.pressed { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: var(--coffee); border-color: var(--coffee); }
+    #cursor.flip-arrow { width: auto; height: auto; margin: -1rem 0 0 -1rem; border: 0; border-radius: 0; background: none; color: var(--rosewood); font-size: 2rem; font-weight: 900; line-height: 1; -webkit-text-stroke: 1px var(--rosewood); }
+    #cursor.flip-arrow.pressed { width: auto; height: auto; margin: -1rem 0 0 -1rem; border: 0; background: none; color: var(--rosewood); }
   }
 
   @media (max-width: 800px) {
-    .split { grid-template-columns: 1fr; height: 100%; overflow-y: auto; }
-    .preview { display: none; }
-    .index { height: auto; overflow: visible; }
-    .index-head { top: 30px; }
-    .filter-bar { top: calc(30px + clamp(2.4rem, 5vw, 5rem) + 1.2rem); }
-    .row .title { white-space: normal; }
-    .list:hover .row:not(:hover), .list:focus-within .row:not(:focus-visible) { opacity: 1; }
+    .bar { padding: 0 1rem; }
+    .bar nav { gap: .9rem; }
+    .work-grid { gap: .9rem; }
     .detail-body { grid-template-columns: 1fr; }
-    .bar nav { gap: 1rem; }
+    .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flip-overview-spreads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cv-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .bar { height: auto; min-height: 46px; padding: .6rem 1rem; align-items: flex-start; }
+    .bar nav { justify-content: flex-end; gap: .5rem .8rem; flex-wrap: wrap; font-size: .75rem; }
+    .bar .brand { max-width: 8rem; white-space: normal; }
+    main { height: calc(100dvh - 46px); margin-top: 46px; }
+    .page-head { align-items: flex-start; flex-direction: column; gap: 1rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .detail-bar { padding: 0 1rem; }
   }
 </style>
 </head>
 
-<body>
+<body data-title="worksTitle">
 
-<div class="bar">
-  <a href="index.html">AMIRA</a>
-  <nav aria-label="Hauptnavigation">
-    <a href="#arbeiten" data-page="arbeiten">Arbeiten</a>
-    <a href="#ueber-mich" data-page="ueber-mich">Über mich</a>
-    <a href="#lebenslauf" data-page="lebenslauf">Lebenslauf</a>
-    <a href="#kontakt" data-page="kontakt">Kontakt</a>
+<header class="bar">
+  <a class="brand" href="home.html">Amira-Alzahra Naaiyess</a>
+  <nav data-i18n-aria-label="mainNavLabel" aria-label="Main navigation">
+    <a href="#arbeiten" data-page="arbeiten" data-i18n="navWorks">Arbeiten</a>
+    <a href="#archiv" data-page="archiv" data-i18n="navArchive">Archiv</a>
+    <a href="#ueber-mich" data-page="ueber-mich" data-i18n="navAbout">Über mich</a>
+    <a href="#lebenslauf" data-page="lebenslauf" data-i18n="navResume">Lebenslauf</a>
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
   </nav>
-</div>
+</header>
 
 <main>
-  <section class="split page" id="arbeiten">
-    <div class="preview" id="preview" aria-hidden="true">
-      <span class="empty" id="empty">hover over project »</span>
-    </div>
-
-    <div class="index">
-      <div class="index-head">
-        <h1>Index<br><em>meiner</em> Arbeiten</h1>
-        <div class="socials">
-          <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ▶</a>
-          <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ▶</a>
-        </div>
+  <section class="project-page page" id="arbeiten">
+    <div class="page-head">
+      <h1 data-i18n="indexWorks">Index meiner Arbeiten</h1>
+      <div class="socials">
+        <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
+        <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ↗</a>
       </div>
-
-      <div class="filter-bar" id="filter-bar">
-        <button type="button" class="filter-btn active" data-filter="all">Alle</button>
-      </div>
-
-      <ul class="list" id="list"></ul>
     </div>
+    <div class="work-grid" id="selected-projects"></div>
+  </section>
+
+  <section class="project-page page" id="archiv" hidden>
+    <div class="page-head">
+      <h1 data-i18n="archiveTitle">Archiv</h1>
+      <div class="socials">
+        <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
+        <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ↗</a>
+      </div>
+    </div>
+    <div class="filter-bar" id="archive-categories" data-i18n-aria-label="archiveCategories" aria-label="Archivkategorien">
+      <button type="button" class="filter-btn active" data-category="photography" aria-pressed="true" data-i18n="archivePhotography">Fotografie</button>
+      <button type="button" class="filter-btn" data-category="visual" aria-pressed="false" data-i18n="archiveVisual">Visuelle Experimente</button>
+      <button type="button" class="filter-btn" data-category="blender" aria-pressed="false" data-i18n="archiveBlender">Blender-Experimente</button>
+    </div>
+    <section class="archive-gallery" data-gallery="photography">
+      <p class="archive-empty" data-i18n="archiveEmptyPhotography">Weitere Fotografien folgen hier.</p>
+      <div class="archive-grid"></div>
+    </section>
+    <section class="archive-gallery" data-gallery="visual" hidden>
+      <p class="archive-empty" data-i18n="archiveEmptyVisual">Weitere visuelle Experimente folgen hier.</p>
+      <div class="archive-grid"></div>
+    </section>
+    <section class="archive-gallery" data-gallery="blender" hidden>
+      <p class="archive-empty" data-i18n="archiveEmptyBlender">Weitere Blender-Experimente folgen hier.</p>
+      <div class="archive-grid"></div>
+    </section>
   </section>
 
   <section class="section page" id="ueber-mich" hidden>
-    <h2>Über mich</h2>
+    <h2 data-i18n="aboutTitle">Über mich</h2>
     <div class="about-grid">
       <div>
-        <p>Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign, habe 5 Semester bis jetzt überlebt und habe für mich folgende Medien entdeckt: Collage, Fotografie, Film, 3D und Text.</p>
-        <p>Mich inspirieren vor allem Interaktionen mit Menschen und die Interaktion zwischen Menschen. Ich hatte im September ein Gespräch mit einem älteren Herren am Straßenrand, wir hatten uns über generell Kunst unterhalten und mir ist vorallem die Aussage sehr im Kopf geblieben: “Es gibt Farben und Formen, da hab ich das Gefühl sie sind wie ein du, als ob sie etwas sagen wollen. Kunst ist ein DU.” - Manfred, Urbanstraße Kreuzberg. Und das kann man natürlich auch auf Design beziehen. Design funktioniert vor allem wenn es bei einem DU ankommt und wirkt.</p>
-        <p>Falls ihr bis hier schon gelesen habt, danke fürs Zeit nehmen.</p>
-        <p>Ich bin sehr offen vieles auszuprobieren, mich auszupropieren, Ideen miteinzubringen und in den paar Monaten, die ich bei euch bin mit euch zu wachsen und das kleine Abenteuer zu genießen.</p>
+        <p data-i18n="aboutIntro">Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
+        <p data-i18n="aboutInspiration">Mich inspirieren Begegnungen und die Interaktion zwischen Menschen.</p>
+        <p data-i18n="aboutClosing">Ich bin offen dafür, Neues auszuprobieren, Ideen einzubringen und gemeinsam zu wachsen.</p>
       </div>
       <div>
-        <p>Tools: Blender, DaVinci Resolve, Photoshop, InDesign</p>
+        <h3 data-i18n="disciplines">Arbeitsbereiche</h3>
+        <p>Editorial Design · Fotografie &amp; Film · 3D &amp; Blender · Collage &amp; Mixed Media · Konzeption &amp; Text</p>
+        <h3 data-i18n="contact">Kontakt</h3>
+        <a class="mail" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
+        <div class="links">
+          <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
+          <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ↗</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section page" id="lebenslauf" hidden>
-    <h2>Lebenslauf</h2>
+    <h2 data-i18n="resumeTitle">Lebenslauf</h2>
 
     <div class="cv-block">
-      <h3>Bildung</h3>
-      <div class="cv-row"><span class="when">seit 10/2025</span><span class="what"><strong>HTW Berlin</strong> – Kommunikationsdesign</span></div>
-      <div class="cv-row"><span class="when">10/2024 – 09/2025</span><span class="what"><strong>Hochschule RheinMain</strong> – Kommunikationsdesign</span></div>
-      <div class="cv-row"><span class="when">02/2024 – 06/2024</span><span class="what"><strong>Mappen- und Kunstkurs</strong> im Studio Zeiler, München</span></div>
-      <div class="cv-row"><span class="when">06/2020</span><span class="what"><strong>Gymnasium Grünwald</strong> – Allgemeines Abitur</span></div>
+      <h3 data-i18n="education">Bildung</h3>
+      <div class="cv-row"><span class="when" data-i18n="cvSinceHtw">seit 10/2025</span><span class="what"><strong>HTW Berlin</strong> – <span data-i18n="cvHtw">Kommunikationsdesign</span></span></div>
+      <div class="cv-row"><span class="when">10/2024 – 09/2025</span><span class="what"><strong>Hochschule RheinMain</strong> – <span data-i18n="cvRheinMain">Kommunikationsdesign</span></span></div>
+      <div class="cv-row"><span class="when">02/2024 – 06/2024</span><span class="what" data-i18n="cvArtCourse">Mappen- und Kunstkurs im Studio Zeiler, München</span></div>
+      <div class="cv-row"><span class="when">06/2020</span><span class="what"><strong>Gymnasium Grünwald</strong> – <span data-i18n="cvAbitur">Allgemeines Abitur</span></span></div>
     </div>
 
     <div class="cv-block">
-      <h3>Erfahrung</h3>
+      <h3 data-i18n="experience">Erfahrung</h3>
 
-      <h4>Film, Kreatives und Praktikum</h4>
+      <h4 data-i18n="creativeWork">Film, Kreatives und Praktikum</h4>
       <div class="cv-row">
-        <span class="when">seit 04/2026</span>
-        <span class="what"><strong>Filmgruppe</strong>, jeden Freitag – Aufnahmeleiterin und Postproduction
-          <small>Zuständig für Aufnahmeleitung sowie Schnitt und Color Grading. In der Gruppe probieren wir allerdings auch alles aus: Schauspiel, Regie, Kamera und Produktion. Aktuell entwickeln wir gemeinsam einen Film, jede:r erfindet zwei Charaktere, als Nächstes folgt ein Casting.</small></span>
+        <span class="when" data-i18n="cvSinceFilm">seit 04/2026</span>
+        <span class="what"><span data-i18n="cvFilmGroup">Filmgruppe, jeden Freitag – Aufnahmeleiterin und Postproduction</span>
+          <small data-i18n="cvFilmGroupDesc">Zuständig für Aufnahmeleitung sowie Schnitt und Color Grading. In der Gruppe probieren wir außerdem Schauspiel, Regie, Kamera und Produktion aus. Aktuell entwickeln wir gemeinsam einen Film.</small></span>
       </div>
       <div class="cv-row">
         <span class="when">05/2022 – 09/2024</span>
-        <span class="what"><strong>Events, Führung und Promotion</strong>
-          <small>Tourguide Bavaria Filmstadt · Spielleiterin Escape Room „Smart Room“ · Promoterin bei Direct Result. Gruppen anleiten, Geschichten erzählen, vor Publikum sprechen.</small></span>
+        <span class="what"><strong data-i18n="cvEvents">Events, Führung und Promotion</strong>
+          <small data-i18n="cvEventsDesc">Tourguide Bavaria Filmstadt · Spielleiterin im Escape Room „Smart Room“ · Promoterin bei Direct Result. Gruppen anleiten, Geschichten erzählen und vor Publikum sprechen.</small></span>
       </div>
       <div class="cv-row">
         <span class="when">10/2021 – 04/2022</span>
-        <span class="what"><strong>Praktikum Marketing</strong> bei Paradigm Capital</span>
+        <span class="what" data-i18n="cvMarketing">Praktikum Marketing bei Paradigm Capital</span>
       </div>
 
-      <h4>Weitere Jobs</h4>
+      <h4 data-i18n="otherJobs">Weitere Jobs</h4>
       <div class="cv-row">
-        <span class="when">seit 09/2019</span>
-        <span class="what"><strong>Service in der Gastronomie</strong>
-          <small>Schwiliko Restaurant · Pizzaiolo · Baraka Restaurant · Restaurant Agadir · L’Osteria am Gasteig · Waitersclub. Teamarbeit unter Zeitdruck, mehrsprachiger Gästekontakt, Spontanität.</small></span>
+        <span class="when" data-i18n="cvSinceHospitality">seit 09/2019</span>
+        <span class="what"><strong data-i18n="cvHospitality">Service in der Gastronomie</strong>
+          <small data-i18n="cvHospitalityDesc">Schwiliko Restaurant · Pizzaiolo · Baraka Restaurant · Restaurant Agadir · L’Osteria am Gasteig · Waitersclub. Teamarbeit unter Zeitdruck, mehrsprachiger Gästekontakt und Spontanität.</small></span>
       </div>
       <div class="cv-row">
         <span class="when">10/2017 – 01/2025</span>
-        <span class="what"><strong>Verkauf und Aushilfen</strong>
-          <small>Søstrene Grene · Velomax · denns Biomarkt · Edeka · Bäckerei Hauer. Kundenkontakt, Verlässlichkeit.</small></span>
+        <span class="what"><strong data-i18n="cvRetail">Verkauf und Aushilfen</strong>
+          <small data-i18n="cvRetailDesc">Søstrene Grene · Velomax · denns Biomarkt · Edeka · Bäckerei Hauer. Kundenkontakt und Verlässlichkeit.</small></span>
       </div>
     </div>
 
     <div class="cv-block">
-      <h3>Kenntnisse</h3>
+      <h3 data-i18n="skills">Kenntnisse</h3>
       <div class="cv-row">
-        <span class="when">Programme</span>
+        <span class="when" data-i18n="programs">Programme</span>
         <span class="what">Blender, DaVinci Resolve, Photoshop, InDesign</span>
       </div>
       <div class="cv-row">
-        <span class="when">KI-Tools</span>
-        <span class="what">Claude und Adobe Firefly
-          <small>Für erste Visualisierungen, wenn wenig Zeit ist, das Bild aus meinem Kopf in Blender umzusetzen.</small></span>
+        <span class="when" data-i18n="aiTools">KI-Tools</span>
+        <span class="what"><span data-i18n="aiNames">Claude und Adobe Firefly</span>
+          <small data-i18n="cvAiDesc">Für erste Visualisierungen, wenn wenig Zeit ist, das Bild aus meinem Kopf in Blender umzusetzen.</small></span>
       </div>
       <div class="cv-row">
-        <span class="when">Sprachen</span>
-        <span class="what">Deutsch, Darija (Marokkanischer Dialekt) und Irakisch-Arabisch (Muttersprache) · Englisch (C1) · Französisch (B2)</span>
+        <span class="when" data-i18n="languages">Sprachen</span>
+        <span class="what" data-i18n="cvLanguages">Deutsch, Darija (marokkanischer Dialekt) und irakisches Arabisch (Muttersprachen) · Englisch (C1) · Französisch (B2)</span>
       </div>
     </div>
 
     <div class="cv-block">
-      <h3>Interessen</h3>
+      <h3 data-i18n="interests">Interessen</h3>
       <div class="cv-row">
-        <span class="when">Film</span>
-        <span class="what">Filmgruppe · Kurzfilm-AG in der Schulzeit</span>
+        <span class="when" data-i18n="film">Film</span>
+        <span class="what" data-i18n="cvFilmInterest">Filmgruppe · Kurzfilm-AG während der Schulzeit</span>
       </div>
       <div class="cv-row">
-        <span class="when">Mixed Media</span>
-        <span class="what">Aquarell und Ölpastellkreide</span>
+        <span class="when" data-i18n="mixedMedia">Mixed Media</span>
+        <span class="what" data-i18n="cvMixedMedia">Aquarell und Ölpastellkreide</span>
       </div>
       <div class="cv-row">
-        <span class="when">Collage</span>
-        <span class="what">Analog und digital, für Videoprojekte, aber auch für Posterdesign und Editorial</span>
+        <span class="when" data-i18n="collage">Collage</span>
+        <span class="what" data-i18n="cvCollage">Analog und digital, für Videoprojekte, Posterdesign und Editorial</span>
       </div>
     </div>
 
     <p class="cv-actions">
-      <a class="cv-btn" id="cv-btn" href="assets/documents/lebenslauf_amiranaaiyess_2026.pdf" download>Lebenslauf als PDF herunterladen</a>
+      <a class="cv-btn" id="cv-btn" href="assets/documents/lebenslauf_amiranaaiyess_2026.pdf" download data-i18n="downloadResume">Lebenslauf als PDF herunterladen</a>
     </p>
-  </section>
-
-  <section class="section page" id="kontakt" hidden>
-    <h2>Kontakt</h2>
-    <a class="mail" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
-    <div class="links">
-      <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ▶</a>
-      <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ▶</a>
-    </div>
   </section>
 
   <section id="impressum" hidden>
@@ -390,15 +382,16 @@
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
   <div class="detail-bar">
-    <span>Arbeiten</span>
-    <button type="button" id="d-close">schließen ✕</button>
+    <a class="detail-home" href="home.html">Amira-Alzahra Naaiyess</a>
+    <a class="detail-work" href="#arbeiten" data-i18n="detailClose">Arbeiten</a>
+    <button class="detail-back" type="button" id="d-close" data-i18n="detailBack">Zurück</button>
   </div>
   <div class="detail-body">
     <div class="d-media" id="d-media"></div>
     <div class="d-text">
       <h2 id="d-title"></h2>
       <p class="d-meta" id="d-meta"></p>
-      <p class="d-desc" id="d-desc"></p>
+      <div class="d-desc" id="d-desc"></div>
     </div>
   </div>
   <div class="d-extra" id="d-extra"></div>
@@ -406,188 +399,100 @@
 
 <div id="cursor" aria-hidden="true"><span></span></div>
 
-<script>
-  // Magazin Seitenliste: 1 bis 46
-  var magPages = [];
-  for (var pNum = 1; pNum <= 46; pNum++) {
-    magPages.push(pNum);
-  }
-
-  var PROJECTS = [
-    {
-      title: "AMIRACLES MAGAZIN N°1",
-      kind: "Editorial Design",
-      year: "2025",
-      text: "Wir sollten für den Typografiekurs ein Magazin erstellen und alle unsere Arbeiten einbetten. Da ich mich während meinen Hausaufgaben eh auf Musik fokussiert habe, habe ich ein Musikmagazin erstellt.",
-      media: {
-        flipbook: {
-          folder: "assets/images/magazine/",
-          name: "28.10_AMIRACLES MAGAZIN N°1_page-{n}.jpg",
-          pad: 4,
-          pages: magPages,
-          sound: ""
-        }
-      }
-    },
-    {
-      title: "Minimusikvideo",
-      kind: "3D / Blender",
-      year: "2026",
-      text: "Wir sollten für einen Einführungskurs in 3D ein kurzes Video rendern. Ich habe mich für ein kleines Musikvideo entschieden.",
-      preview: "assets/images/projects/coverbildmm.png",
-      media: { video: "assets/videos/minimusicvideo.mp4" }
-    },
-    {
-      title: "Change Process",
-      kind: "Ausstellungsdesign",
-      year: "2026",
-      text: "Für das Hauptprojekt Change Process an der Universität haben meine Kommilitonin und ich eine Kokology Geschichte entwickelt. Kokology sind japanische Psychologietests, die mit kurzen Geschichten und Fragen unbewusste Denk- und Verhaltensmuster sichtbar machen. Sie werden häufig als spielerische Selbsttests eingesetzt.\n\nWir haben uns für die erste freudsche Meditationstechnik entschieden: Der Besucher steigt in einen Zug und muss Entscheidungen treffen. Die Animationen, Teile der Konzeption und die Fragen stammen von mir.",
-      preview: "assets/images/projects/web_changeprocess_bild.png",
-      media: { video: "assets/videos/web_Bahnhofvideo.mp4" }
-    },
-    {
-      title: "Vertigo / La Haine Inspiration",
-      kind: "Fotografie / Videografie",
-      year: "2026",
-      text: "Ein fotografisches und videografisches Experiment, inspiriert vom ikonischen Vertigo-Effekt aus dem Film 'La Haine'. Das Projekt kombiniert Porträtfotografie und Bewegtbild, um visuelle Spannung und eine immersive Atmosphäre zu erzeugen.",
-      preview: "assets/images/projects/juniorintrotitelbild.png",
-      media: { video: "assets/videos/juniorintro.mp4" }
-    }
-  ];
-</script>
-
+<script src="site.js"></script>
+<script src="projects.js"></script>
 <script>
 (function () {
+  var selectedGrid = document.getElementById("selected-projects");
+  var archiveCategories = document.getElementById("archive-categories");
+  var activeProjectIndex = null;
+  var detail, dMedia, dTitle, dMeta, dDesc, dExtra, dClose;
+  var lastFocus = null;
 
-  var PLACEHOLDERS = [
-    { bg: "#515335", fg: "#a89c70" },
-    { bg: "#a89c70", fg: "#503429" },
-    { bg: "#ae5369", fg: "#503429" },
-    { bg: "#503429", fg: "#d58198" }
-  ];
-
-  var list = document.getElementById("list");
-  var preview = document.getElementById("preview");
-  var emptyEl = document.getElementById("empty");
-  var filterBar = document.getElementById("filter-bar");
-  var slides = [];
-  var projectElements = [];
-
-  function previewSrc(p) {
-    if (p.preview) return p.preview;
-    if (p.media && p.media.flipbook) return flipUrl(p.media.flipbook, p.media.flipbook.pages ? p.media.flipbook.pages[0] : 1);
-    if (p.media && p.media.youtube) return "https://img.youtube.com/vi/" + encodeURIComponent(p.media.youtube) + "/hqdefault.jpg";
-    if (p.media && p.media.image) return p.media.image;
-    return "";
+  function localize(value) {
+    return value[window.siteLanguage()] || value.de || "";
   }
 
-  // Filter-Kategorien dynamisch erstellen
-  var uniqueKinds = [];
-  PROJECTS.forEach(function(p) {
-    if (p.kind && uniqueKinds.indexOf(p.kind) === -1) {
-      uniqueKinds.push(p.kind);
-    }
-  });
+  function createCard(project, index) {
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "work-card";
+    card.setAttribute("aria-label", window.siteTranslate("workCardOpen") + ": " + localize(project.title));
 
-  uniqueKinds.forEach(function(kind) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "filter-btn";
-    btn.textContent = kind;
-    btn.setAttribute("data-filter", kind);
-    filterBar.appendChild(btn);
-  });
+    var image = document.createElement("img");
+    image.src = project.preview;
+    image.alt = localize(project.title);
+    image.loading = "lazy";
 
-  // Projektliste generieren
-  PROJECTS.forEach(function (p, i) {
-    var li = document.createElement("li");
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "row";
-    btn.setAttribute("data-kind", p.kind);
-
+    var copy = document.createElement("span");
+    copy.className = "work-card-copy";
     var meta = document.createElement("span");
-    meta.className = "meta";
-    var k = document.createElement("span"); k.textContent = p.kind;
-    var y = document.createElement("span"); y.textContent = p.year;
-    meta.appendChild(k); meta.appendChild(y);
+    meta.className = "work-meta";
+    var kind = document.createElement("span");
+    kind.textContent = localize(project.kind);
+    var year = document.createElement("span");
+    year.textContent = project.year;
+    meta.appendChild(kind);
+    meta.appendChild(year);
 
-    var t = document.createElement("span");
-    t.className = "title";
-    t.textContent = p.title;
+    var title = document.createElement("span");
+    title.className = "work-title";
+    title.textContent = localize(project.title);
+    var summary = document.createElement("span");
+    summary.className = "work-summary";
+    summary.textContent = localize(project.summary);
+    copy.appendChild(meta);
+    copy.appendChild(title);
+    copy.appendChild(summary);
+    card.appendChild(image);
+    card.appendChild(copy);
+    card.addEventListener("click", function () { openDetail(index, card); });
+    return card;
+  }
 
-    btn.appendChild(meta); btn.appendChild(t);
-    li.appendChild(btn);
-    list.appendChild(li);
-    projectElements.push({ li: li, btn: btn, kind: p.kind });
+  function renderProjects() {
+    selectedGrid.innerHTML = "";
+    PROJECTS.forEach(function (project, index) {
+      selectedGrid.appendChild(createCard(project, index));
+    });
+  }
 
-    var slide = document.createElement("div");
-    slide.className = "slide";
-    var src = previewSrc(p);
-    if (src) {
-      var img = document.createElement("img");
-      img.src = src; img.alt = "";
-      slide.appendChild(img);
-    } else {
-      var c = PLACEHOLDERS[i % PLACEHOLDERS.length];
-      var block = document.createElement("div");
-      block.className = "block";
-      block.style.background = c.bg; block.style.color = c.fg;
-      block.textContent = p.title;
-      slide.appendChild(block);
-    }
-    preview.appendChild(slide);
-    slides.push(slide);
-
-    btn.addEventListener("mouseenter", function () { showSlide(i); });
-    btn.addEventListener("focus", function () { showSlide(i); });
-    btn.addEventListener("click", function () { openDetail(i, btn); });
-  });
-
-  // Filter-Logik
-  var filterButtons = filterBar.querySelectorAll(".filter-btn");
-  filterButtons.forEach(function(fBtn) {
-    fBtn.addEventListener("click", function() {
-      filterButtons.forEach(function(b) { b.classList.remove("active"); });
-      fBtn.classList.add("active");
-      var selectedKind = fBtn.getAttribute("data-filter");
-
-      projectElements.forEach(function(item) {
-        if (selectedKind === "all" || item.kind === selectedKind) {
-          item.li.classList.remove("is-hidden");
-        } else {
-          item.li.classList.add("is-hidden");
-        }
+  archiveCategories.querySelectorAll("[data-category]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var category = button.getAttribute("data-category");
+      archiveCategories.querySelectorAll("[data-category]").forEach(function (item) {
+        var active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      document.querySelectorAll(".archive-gallery").forEach(function (gallery) {
+        gallery.hidden = gallery.getAttribute("data-gallery") !== category;
       });
     });
   });
 
-  function showSlide(i) {
-    slides.forEach(function (s, n) { s.classList.toggle("on", n === i); });
-    if (emptyEl) emptyEl.style.display = "none";
-  }
-  function clearSlides() {
-    slides.forEach(function (s) { s.classList.remove("on"); });
-    if (emptyEl) emptyEl.style.display = "";
-  }
-  list.addEventListener("mouseleave", clearSlides);
+  renderProjects();
+  document.addEventListener("site:languagechange", function () {
+    renderProjects();
+    if (activeProjectIndex !== null && !detail.hidden) openDetail(activeProjectIndex, lastFocus, false);
+  });
 
-  var detail = document.getElementById("detail");
-  var dMedia = document.getElementById("d-media");
-  var dTitle = document.getElementById("d-title");
-  var dMeta = document.getElementById("d-meta");
-  var dDesc = document.getElementById("d-desc");
-  var dExtra = document.getElementById("d-extra");
-  var dClose = document.getElementById("d-close");
-  var lastFocus = null;
+  detail = document.getElementById("detail");
+  dMedia = document.getElementById("d-media");
+  dTitle = document.getElementById("d-title");
+  dMeta = document.getElementById("d-meta");
+  dDesc = document.getElementById("d-desc");
+  dExtra = document.getElementById("d-extra");
+  dClose = document.getElementById("d-close");
 
   function buildMedia(p) {
     var m = p.media || {};
+    var title = localize(p.title);
     dMedia.className = "d-media";
     dMedia.innerHTML = "";
     if (m.flipbook) {
       dMedia.classList.add("is-flip");
-      buildFlipbook(m.flipbook, dMedia, p.title);
+      buildFlipbook(m.flipbook, dMedia, title);
     } else if (m.video) {
       dMedia.classList.add("is-video");
       var vd = document.createElement("video");
@@ -596,41 +501,54 @@
       vd.playsInline = true;
       vd.preload = "metadata";
       if (p.preview) vd.poster = encodeURI(p.preview);
-      vd.setAttribute("aria-label", p.title);
+      vd.setAttribute("aria-label", title);
       dMedia.appendChild(vd);
     } else if (m.youtube) {
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(m.youtube);
-      f.title = p.title; f.loading = "lazy"; f.allowFullscreen = true;
+      f.title = title; f.loading = "lazy"; f.allowFullscreen = true;
       f.setAttribute("allow", "accelerometer; encrypted-media; picture-in-picture");
       dMedia.appendChild(f);
     } else if (m.vimeo) {
       var v = document.createElement("iframe");
       v.src = "https://player.vimeo.com/video/" + encodeURIComponent(m.vimeo) + "?dnt=1";
-      v.title = p.title; v.loading = "lazy"; v.allowFullscreen = true;
+      v.title = title; v.loading = "lazy"; v.allowFullscreen = true;
       v.setAttribute("allow", "fullscreen; picture-in-picture");
       dMedia.appendChild(v);
     } else if (m.image) {
       dMedia.classList.add("is-image");
       var im = document.createElement("img");
-      im.src = m.image; im.alt = p.title;
+      im.src = m.image; im.alt = title;
       dMedia.appendChild(im);
     } else {
       var n = document.createElement("div");
       n.className = "none";
-      n.textContent = "Hier kommt dein Video oder Bild hin";
+      n.textContent = window.siteLanguage() === "en" ? "Video or image coming soon" : "Hier kommt dein Video oder Bild hin";
       dMedia.appendChild(n);
     }
   }
 
-  function openDetail(i, trigger) {
+  function openDetail(i, trigger, updateHash) {
     var p = PROJECTS[i];
+    activeProjectIndex = i;
     lastFocus = trigger || null;
-    buildMedia(p);
-    dTitle.textContent = p.title;
-    dMeta.textContent = p.kind + " · " + p.year;
-    dDesc.textContent = p.text || "";
     dExtra.innerHTML = "";
+    buildMedia(p);
+    dTitle.textContent = localize(p.title);
+    dMeta.textContent = localize(p.kind) + " · " + p.year;
+    dDesc.innerHTML = "";
+    ["context", "briefing", "tools", "contribution", "implementation", "learning"].forEach(function (key) {
+      if (!p.fields[key]) return;
+      var field = document.createElement("section");
+      field.className = "project-field";
+      var heading = document.createElement("h3");
+      heading.textContent = window.siteTranslate("field" + key.charAt(0).toUpperCase() + key.slice(1));
+      var paragraph = document.createElement("p");
+      paragraph.textContent = localize(p.fields[key]);
+      field.appendChild(heading);
+      field.appendChild(paragraph);
+      dDesc.appendChild(field);
+    });
     (p.extra || []).forEach(function (src) {
       var im = document.createElement("img");
       im.src = src; im.alt = "";
@@ -643,15 +561,34 @@
     document.body.style.overflow = "hidden";
     dClose.focus();
     if (cursorEl) cursorEl.className = "";
+    if (updateHash !== false) {
+      window.history.pushState(null, "", "#project-" + p.id);
+    }
   }
   function closeDetail() {
+    if (detail.hidden) return;
     detail.hidden = true;
     destroyFlip();
     dMedia.innerHTML = "";
     document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
+    activeProjectIndex = null;
+    if (window.location.hash.indexOf("#project-") === 0) {
+      window.history.replaceState(null, "", "#" + (window.lastPortfolioView || "arbeiten"));
+    }
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   }
+  window.openPortfolioProject = function (id) {
+    var index = PROJECTS.findIndex(function (project) { return project.id === id; });
+    if (index >= 0) openDetail(index, null, false);
+  };
+  window.closePortfolioProject = closeDetail;
   dClose.addEventListener("click", closeDetail);
+  document.querySelector(".detail-work").addEventListener("click", function (event) {
+    event.preventDefault();
+    closeDetail();
+    window.history.replaceState(null, "", "#arbeiten");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  });
   document.addEventListener("keydown", function (e) {
     if (detail.hidden) return;
     if (e.key === "Escape") closeDetail();
@@ -721,25 +658,38 @@
 
     host.innerHTML =
       '<div class="flip-ui">' +
-        '<div class="flip-stage"><div class="flip-book"><p class="flip-msg">Magazin wird geladen …</p></div></div>' +
+        '<div class="flip-stage">' +
+          '<div class="flip-book"><p class="flip-msg"></p></div>' +
+          '<button type="button" class="flip-nav flip-prev" aria-label="Previous page">←</button>' +
+          '<button type="button" class="flip-nav flip-next" aria-label="Next page">→</button>' +
+        '</div>' +
         '<div class="flip-bar">' +
-          '<button type="button" class="fb-arrow fb-prev" aria-label="Vorherige Seite">‹</button>' +
-          '<span class="fb-label" aria-live="polite"></span>' +
-          '<button type="button" class="fb-arrow fb-next" aria-label="Nächste Seite">›</button>' +
-          '<span class="fb-spacer"></span>' +
-          '<button type="button" class="fb-sound">ton: an</button>' +
-          '<button type="button" class="fb-full">vollbild</button>' +
+          '<button type="button" class="fb-sound"></button>' +
+          '<button type="button" class="fb-full"></button>' +
         '</div>' +
       '</div>';
     var ui = host.querySelector(".flip-ui");
     var stage = host.querySelector(".flip-stage");
     var book = host.querySelector(".flip-book");
-    var label = host.querySelector(".fb-label");
+    var previousButton = host.querySelector(".flip-prev");
+    var nextButton = host.querySelector(".flip-next");
+    var gallery = document.createElement("section");
+    gallery.className = "flip-gallery";
+    var galleryTitle = document.createElement("h3");
+    galleryTitle.textContent = window.siteTranslate("magazineOverview");
+    gallery.appendChild(galleryTitle);
+    var covers = document.createElement("div");
+    covers.className = "flip-overview-covers";
+    var spreads = document.createElement("div");
+    spreads.className = "flip-overview-spreads";
+    gallery.appendChild(covers);
+    gallery.appendChild(spreads);
+    dExtra.appendChild(gallery);
+    var loadingMessage = book.querySelector(".flip-msg");
+    loadingMessage.textContent = window.siteTranslate("loadingMagazine");
+    previousButton.setAttribute("aria-label", window.siteLanguage() === "en" ? "Previous page" : "Vorherige Seite");
+    nextButton.setAttribute("aria-label", window.siteLanguage() === "en" ? "Next page" : "Nächste Seite");
 
-    /* Doppelseiten-Gruppierung: 
-       0001 = Einzelblatt (Cover)
-       ab 0002 = jeweils Paar aus aktueller + nächster Seite
-    */
     var pages = [];
     if (pageList.length > 0) {
       pages.push({ file: pageList[0], side: "full" }); // Cover
@@ -748,6 +698,42 @@
         if (pageList[p + 1] !== undefined) {
           pages.push({ file: pageList[p + 1], side: "full" });
         }
+      }
+
+      function addOverviewButton(pageNumbers, container) {
+        var thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "flip-thumb";
+        thumb.setAttribute("data-start-page", pageNumbers[0]);
+        thumb.setAttribute("data-end-page", pageNumbers[pageNumbers.length - 1]);
+        thumb.setAttribute("aria-label", window.siteTranslate(pageNumbers.length === 1 ? "pageLabel" : "pagesLabel") + " " + pageNumbers.join("-"));
+        var imageGroup = document.createElement("span");
+        imageGroup.className = "flip-spread-images";
+        pageNumbers.forEach(function (pageNumber) {
+          var image = document.createElement("img");
+          image.src = flipUrl(cfg, pageNumber);
+          image.alt = window.siteTranslate("pageAlt") + " " + pageNumber;
+          image.loading = "lazy";
+          imageGroup.appendChild(image);
+        });
+        var label = document.createElement("span");
+        label.textContent = window.siteTranslate(pageNumbers.length === 1 ? "pageLabel" : "pagesLabel") + " " + pageNumbers.join("-").replace("-", "–");
+        thumb.appendChild(imageGroup);
+        thumb.appendChild(label);
+        thumb.addEventListener("click", function () {
+          if (activeFlip) activeFlip.turnToPage(pageNumbers[0] - 1);
+        });
+        container.appendChild(thumb);
+      }
+
+      addOverviewButton([pageList[0]], covers);
+      if (pageList.length > 1) addOverviewButton([pageList[pageList.length - 1]], covers);
+      for (var spreadStart = 1; spreadStart < pageList.length - 1; spreadStart += 2) {
+        var spreadPages = [pageList[spreadStart]];
+        if (pageList[spreadStart + 1] !== undefined && spreadStart + 1 < pageList.length - 1) {
+          spreadPages.push(pageList[spreadStart + 1]);
+        }
+        addOverviewButton(spreadPages, spreads);
       }
     }
 
@@ -766,13 +752,17 @@
         book.innerHTML = "";
         var msg = document.createElement("p");
         msg.className = "flip-msg";
-        msg.textContent = "Die Magazin-Seiten wurden nicht gefunden.";
+        msg.textContent = window.siteTranslate("missingMagazine");
         book.appendChild(msg);
         return;
       }
       var ratio = cfg.ratio || (cover.w / cover.h);
       loadPageFlip().then(function () { init(ratio); }).catch(function () {
-        book.innerHTML = '<p class="flip-msg">Das Magazin konnte nicht geladen werden.</p>';
+        book.innerHTML = "";
+        var msg = document.createElement("p");
+        msg.className = "flip-msg";
+        msg.textContent = window.siteTranslate("magazineError");
+        book.appendChild(msg);
       });
     });
 
@@ -829,36 +819,34 @@
       activeFlip = pf;
 
       var currentPageIndex = 0;
-      function updateLabel(i) {
+      var thumbnails = Array.prototype.slice.call(gallery.querySelectorAll(".flip-thumb"));
+      function updatePageState(i) {
         currentPageIndex = i;
-        var total = pages.length;
-        var last = total - 1;
-        var portrait = pf.getOrientation && pf.getOrientation() === "portrait";
-        var text;
-        if (i <= 0) {
-          text = "Seite 1 von " + total + " · Cover – Klick weiter";
-        } else if (i >= last) {
-          text = "Seite " + total + " von " + total + " · Rückseite";
-        } else if (!portrait && i + 1 <= last) {
-          text = "Seite " + (i + 1) + "–" + (i + 2) + " von " + total;
-        } else {
-          text = "Seite " + (i + 1) + " von " + total;
-        }
-        label.textContent = text;
+        previousButton.disabled = i <= 0;
+        nextButton.disabled = i >= pages.length - 1;
+        thumbnails.forEach(function (thumb, index) {
+          var start = Number(thumb.getAttribute("data-start-page"));
+          var end = Number(thumb.getAttribute("data-end-page"));
+          thumb.classList.toggle("active", i + 1 >= start && i + 1 <= end);
+        });
       }
-      updateLabel(0);
+      updatePageState(0);
 
-      pf.on("flip", function (e) { updateLabel(e.data); ensure(e.data); });
+      pf.on("flip", function (e) { updatePageState(e.data); ensure(e.data); });
       pf.on("changeState", function (e) { if (e.data === "flipping") playFlipSound(cfg); });
 
-      host.querySelector(".fb-prev").addEventListener("click", function () { pf.flipPrev(); });
-      host.querySelector(".fb-next").addEventListener("click", function () { pf.flipNext(); });
+      previousButton.addEventListener("click", function () { pf.flipPrev(); });
+      nextButton.addEventListener("click", function () { pf.flipNext(); });
       var soundBtn = host.querySelector(".fb-sound");
-      soundBtn.textContent = flipSoundOn ? "ton: an" : "ton: aus";
+      function updateSoundLabel() {
+        soundBtn.textContent = window.siteTranslate(flipSoundOn ? "flipSoundOn" : "flipSoundOff");
+      }
+      updateSoundLabel();
       soundBtn.addEventListener("click", function () {
         flipSoundOn = !flipSoundOn;
-        soundBtn.textContent = flipSoundOn ? "ton: an" : "ton: aus";
+        updateSoundLabel();
       });
+      host.querySelector(".fb-full").textContent = window.siteTranslate("fullscreen");
       host.querySelector(".fb-full").addEventListener("click", function () {
         if (document.fullscreenElement) document.exitFullscreen();
         else if (ui.requestFullscreen) ui.requestFullscreen();
@@ -868,7 +856,7 @@
         if (activeFlip !== pf) return;
         fit();
         try { pf.update(); } catch (e) {}
-        updateLabel(currentPageIndex);
+        updatePageState(currentPageIndex);
       };
       window.addEventListener("resize", flipResize);
 
@@ -883,29 +871,22 @@
     }
   }
 
-  (function () {
-    var btn = document.getElementById("cv-btn"), note = document.getElementById("cv-note");
-    if (!btn || !window.fetch) return;
-    fetch(btn.getAttribute("href"), { method: "HEAD" }).then(function (r) {
-      if (r.ok) { btn.classList.remove("is-off"); btn.removeAttribute("aria-disabled"); note.hidden = true; }
-    }).catch(function () {});
-  })();
-
   var cursorEl = document.getElementById("cursor");
-  var cursorText = cursorEl.querySelector("span");
   window.addEventListener("pointermove", function (e) {
     if (!cursorEl) return;
     cursorEl.style.opacity = 1;
     cursorEl.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
-    var t = e.target.closest ? e.target : null;
-    if (t && t.closest(".row")) {
-      cursorEl.className = "big"; cursorText.textContent = "ansehen";
-    } else if (t && t.closest("a, button")) {
-      cursorEl.className = "link"; cursorText.textContent = "";
+    var flipStage = e.target.closest && e.target.closest(".flip-stage");
+    if (flipStage) {
+      cursorEl.textContent = e.clientX < flipStage.getBoundingClientRect().left + flipStage.clientWidth / 2 ? "←" : "→";
+      cursorEl.className = "flip-arrow";
     } else {
-      cursorEl.className = ""; cursorText.textContent = "";
+      cursorEl.textContent = "";
+      cursorEl.className = e.target.closest && e.target.closest("a, button") ? "link" : "";
     }
   });
+  window.addEventListener("pointerdown", function () { if (cursorEl) cursorEl.classList.add("pressed"); });
+  window.addEventListener("pointerup", function () { if (cursorEl) cursorEl.classList.remove("pressed"); });
 
 })();
 </script>
@@ -913,66 +894,37 @@
 <script>
 /* Navigation als separate Seitenansichten */
 (function () {
-  var allowed = ["arbeiten", "ueber-mich", "lebenslauf", "kontakt"];
+  var allowed = ["arbeiten", "archiv", "ueber-mich", "lebenslauf"];
   var pages = Array.prototype.slice.call(document.querySelectorAll("main > .page"));
   var links = Array.prototype.slice.call(document.querySelectorAll(".bar nav a[data-page]"));
 
   function showPage(id) {
     if (allowed.indexOf(id) === -1) id = "arbeiten";
     pages.forEach(function (page) { page.hidden = page.id !== id; });
+    window.lastPortfolioView = id;
     links.forEach(function (link) {
       var active = link.getAttribute("data-page") === id;
       link.classList.toggle("active", active);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    window.scrollTo(0, 0);
+    var activePage = document.getElementById(id);
+    if (activePage) activePage.scrollTop = 0;
   }
 
-  function route() { showPage(window.location.hash.replace("#", "")); }
+  function route() {
+    var hash = window.location.hash.slice(1);
+    if (hash.indexOf("project-") === 0) {
+      showPage("arbeiten");
+      window.openPortfolioProject(hash.slice(8));
+      return;
+    }
+    if (allowed.indexOf(hash) === -1) hash = "arbeiten";
+    if (!document.getElementById("detail").hidden) window.closePortfolioProject();
+    showPage(hash);
+  }
   window.addEventListener("hashchange", route);
   route();
-})();
-</script>
-
-<script>
-/* Lange Projekttitel als nahtlose Endlosschleife */
-(function () {
-  var SPEED = 90; // px pro Sekunde
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function update(t, force) {
-    var text = t.getAttribute("data-text");
-    if (text === null) { text = t.textContent; t.setAttribute("data-text", text); }
-    var w = t.clientWidth;
-    if (!force && t._w === w) return;
-    t._w = w;
-    t.textContent = text;                       // zurücksetzen
-    if (reduce || !w || t.scrollWidth <= w + 1) return;   // passt rein (oder ausgeblendet)
-
-    var track = document.createElement("span");
-    track.className = "track";
-    track.setAttribute("aria-hidden", "true");
-    var a = document.createElement("span"); a.textContent = text;
-    var b = document.createElement("span"); b.textContent = text;
-    track.appendChild(a); track.appendChild(b);
-    t.textContent = "";
-    t.setAttribute("aria-label", text);
-    t.appendChild(track);
-    track.style.setProperty("--dur", (a.offsetWidth / SPEED).toFixed(2) + "s");
-  }
-
-  var titles = Array.prototype.slice.call(document.querySelectorAll(".row .title"));
-  titles.forEach(function (t) { update(t, true); });
-  if (window.ResizeObserver) {
-    var ro = new ResizeObserver(function (entries) { entries.forEach(function (e) { update(e.target); }); });
-    titles.forEach(function (t) { ro.observe(t); });
-  } else {
-    window.addEventListener("resize", function () { titles.forEach(function (t) { update(t); }); });
-  }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { titles.forEach(function (t) { update(t, true); }); });
-  }
 })();
 </script>
 </body>

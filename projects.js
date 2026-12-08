@@ -1,0 +1,142 @@
+(function () {
+  var magazinePages = [];
+  for (var page = 1; page <= 46; page++) magazinePages.push(page);
+
+  window.PROJECTS = [
+    {
+      id: "magazin",
+      title: { de: "AMIRACLES MAGAZIN N°1", en: "AMIRACLES MAGAZINE N°1" },
+      kind: { de: "Editorial Design", en: "Editorial Design" },
+      year: "2025",
+      summary: {
+        de: "Ein 46-seitiges Musikmagazin – vom Konzept bis zur druckfertigen Gestaltung.",
+        en: "A 46-page music magazine, developed from concept through to print-ready design."
+      },
+      fields: {
+        context: {
+          de: "Hochschulprojekt im Typografiekurs.",
+          en: "University project for a typography course."
+        },
+        briefing: {
+          de: "Für den Typografiekurs sollte ich ein Magazin erstellen und eigene Arbeiten darin einbetten. Weil ich mich beim Arbeiten ohnehin auf Musik konzentrierte, entwickelte ich ein Musikmagazin.",
+          en: "For a typography course, I was asked to create a magazine that brought together my work. Since I naturally focused on music while working, I developed a music magazine."
+        },
+        tools: { de: "InDesign, Photoshop", en: "InDesign, Photoshop" },
+        contribution: {
+          de: "Idee, Konzept und Gestaltung stammen von mir. Die Fotografien habe ich aus Online-Interviews und anderen Internetquellen recherchiert und ausgewählt.",
+          en: "I developed the idea, concept and design. I researched and selected the photographs from online interviews and other internet sources."
+        },
+        learning: {
+          de: "Die erste professionelle Magazinproduktion hat besonders beim Druck viel Aufmerksamkeit für technische Details verlangt. Gerade diese Herausforderung hat mir viel Spaß gemacht.",
+          en: "Preparing my first professionally produced magazine for print meant paying close attention to technical details. That challenge was also one of the most rewarding parts."
+        }
+      },
+      preview: "assets/images/magazine/28.10_AMIRACLES MAGAZIN N°1_page-0001.jpg",
+      media: {
+        flipbook: {
+          folder: "assets/images/magazine/",
+          name: "28.10_AMIRACLES MAGAZIN N°1_page-{n}.jpg",
+          pad: 4,
+          pages: magazinePages,
+          sound: ""
+        }
+      }
+    },
+    {
+      id: "enter-the-tub",
+      title: { de: "Enter the Tub", en: "Enter the Tub" },
+      kind: { de: "3D-Animation", en: "3D Animation" },
+      year: "2026",
+      summary: {
+        de: "Ein selbst entwickeltes Musikvideo – von den Skizzen und 3D-Modellen bis zu Schnitt und Sound.",
+        en: "A self-directed music video, from sketches and 3D modelling through to editing and sound."
+      },
+      fields: {
+        context: {
+          de: "Hochschulprojekt für einen Einführungskurs in 3D.",
+          en: "University project for an introductory 3D course."
+        },
+        briefing: {
+          de: "Für den Kurs sollte ein kurzes Video gerendert werden. Ich entschied mich für ein kleines Musikvideo.",
+          en: "The brief was to render a short video for the course. I chose to make a small music video."
+        },
+        tools: {
+          de: "Eigene Skizzen, Blender, DaVinci Resolve",
+          en: "Original sketches, Blender, DaVinci Resolve"
+        },
+        contribution: {
+          de: "Idee, Konzept, Modellierung, Rendering, Schnitt und Sound – ich habe alle Produktionsschritte selbst umgesetzt.",
+          en: "I handled the idea, concept, modelling, rendering, editing and sound, completing the entire production myself."
+        },
+        learning: {
+          de: "Die passenden Rendereinstellungen zu finden, war die größte Herausforderung. Manche Schritte dauerten lange – ein leistungsstarker Laptop hat dabei definitiv die Nerven geschont.",
+          en: "Finding the right render settings was the biggest challenge. Some steps took a long time, so having a powerful laptop definitely helped."
+        }
+      },
+      preview: "assets/images/projects/coverbildmm.png",
+      media: { video: "assets/videos/minimusicvideo.mp4" }
+    },
+    {
+      id: "change-process",
+      title: { de: "Change Process", en: "Change Process" },
+      kind: { de: "3D-Animation", en: "3D Animation" },
+      year: "2026",
+      summary: {
+        de: "Eine interaktive Installationsidee als Zugreise, die Besucher:innen zum Perspektivwechsel einlädt.",
+        en: "An interactive installation concept framed as a train journey, inviting visitors to shift perspective."
+      },
+      fields: {
+        context: {
+          de: "Hochschulprojekt, gemeinsam mit einer Kommilitonin entwickelt.",
+          en: "University project developed with a fellow student."
+        },
+        briefing: {
+          de: "Gesucht war eine Installation, die Besucher:innen einen Perspektivwechsel ermöglicht und sie mit einer neuen Erkenntnis entlässt. Inspiriert von Kokology – spielerischen japanischen Selbsttests, die mit kurzen Geschichten und Fragen Denk- und Verhaltensmuster erkunden – entwickelten wir eine Zugreise. Die Besucher:innen treffen darin Entscheidungen, angelehnt an Freuds erste Meditationstechnik.",
+          en: "We were asked to imagine an installation that would shift visitors' perspective and leave them with a new insight. Inspired by Kokology—playful Japanese self-tests that explore thought and behaviour through short stories and questions—we created a train journey where visitors make choices, drawing on Freud's first meditation technique."
+        },
+        tools: { de: "Blender, Adobe Premiere Pro", en: "Blender, Adobe Premiere Pro" },
+        contribution: {
+          de: "Die Animationen, der Sound sowie Teile der Konzeption und die Fragen stammen von mir.",
+          en: "I created the animations and sound, and contributed to parts of the concept and the questions."
+        }
+      },
+      preview: "assets/images/projects/web_changeprocess_bild.png",
+      media: { video: "assets/videos/web_Bahnhofvideo.mp4" }
+    },
+    {
+      id: "sans-repere",
+      title: { de: "Sans Repère", en: "Sans Repère" },
+      kind: { de: "Bewegtbild", en: "Moving Image" },
+      year: "2023",
+      summary: {
+        de: "Ein einminütiger Experimentalfilm über innere Unruhe und Orientierungslosigkeit im urbanen Raum.",
+        en: "A one-minute experimental film exploring inner unrest and disorientation in an urban landscape."
+      },
+      fields: {
+        context: { de: "Freies Projekt.", en: "Independent project." },
+        briefing: {
+          de: "Inspiriert vom berühmten Dolly-Zoom aus Mathieu Kassovitz’ La Haine untersucht der Film das Gefühl, im urbanen Raum die Orientierung zu verlieren. Ein Freund bewegt sich scheinbar ziellos durch die Szenerie.",
+          en: "Inspired by the famous dolly zoom in Mathieu Kassovitz's La Haine, the film explores the feeling of losing one's bearings in an urban space as a friend moves seemingly without direction."
+        },
+        tools: {
+          de: "Photoshop, Procreate, DaVinci Resolve",
+          en: "Photoshop, Procreate, DaVinci Resolve"
+        },
+        contribution: {
+          de: "Fotografie, Schnitt, Color Grading und Sound habe ich vollständig selbst umgesetzt.",
+          en: "I created the photography, edit, colour grade and sound."
+        },
+        implementation: {
+          de: "Ein einminütiger Schwarz-Weiß-Experimentalfilm aus Foto- und Videomaterial. Verschachtelte Ebenen, rhythmische Schnitte und kontraststarkes Grading mit gezielt eingesetzten Tonwerten und Körnung brechen die visuelle Wahrnehmung auf.",
+          en: "A one-minute black-and-white experimental film made from stills and video. Layering, rhythmic editing and high-contrast grading—with deliberate tonal range and grain—disrupt the viewer's perception."
+        },
+        learning: {
+          de: "Im Mittelpunkt stand das Experimentieren mit Bildrhythmus, Überlagerungen und der Wirkung reduzierter Tonwerte in DaVinci Resolve.",
+          en: "The project was an experiment in visual rhythm, layered images and the effect of reduced tonal values in DaVinci Resolve."
+        }
+      },
+      preview: "assets/images/projects/juniorintrotitelbild.png",
+      media: { video: "assets/videos/juniorintro.mp4" }
+    }
+  ];
+})();

@@ -7,11 +7,13 @@
 
 <style>
   :root {
-    --coffee: #503429;     /* Dark Coffee */
-    --ebony: #515335;      /* Ebony */
-    --rosewood: #ae5369;   /* Rosewood */
-    --sand: #a89c70;       /* Sand */
-    --rose: #d58198;       /* Old Rose */
+    --coffee: #2d1812;     /* Shadow Black */
+    --ebony: #652624;      /* Brick Red */
+    --rosewood: #dc141c;   /* Fire Truck Red */
+    --sand: #d2f078;       /* Electric Neon */
+    --rose: #ffffff;
+    --pinky: #f9d1df;      /* Pinky Skin */
+    --teal: #a0b5b6;       /* Reductive Teal */
   }
 
   * { box-sizing: border-box; }
@@ -25,7 +27,7 @@
   /* Transparentes Hintergrundbild */
   #bg-photo {
     position: fixed; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: 0.15; pointer-events: none; z-index: 1;
+    object-fit: cover; opacity: 0; pointer-events: none; z-index: 1;
   }
 
   .bar {
@@ -37,6 +39,13 @@
   }
   .bar a { color: inherit; text-decoration: none; }
   .bar a:hover { text-decoration: underline; }
+  .bar .brand { font-weight: 500; }
+  .bar-actions { display: flex; align-items: center; gap: 1.25rem; }
+  .language-toggle {
+    padding: 0; border: 0; background: none; color: inherit; font: inherit;
+    cursor: pointer;
+  }
+  .language-toggle:hover { text-decoration: underline; }
 
   /* Riesiges Ring Ring im Hintergrund */
   #big {
@@ -65,18 +74,25 @@
   #sound:hover { background: var(--sand); }
 
   #cursor { display: none; opacity: 0; }
+  #cursor span { display: none; }
   @media (hover: hover) and (pointer: fine) {
     body, a, button { cursor: none; }
     #cursor {
       display: grid; place-items: center;
       position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
-      width: 22px; height: 22px; margin: -11px 0 0 -11px;
-      border: 2px solid var(--coffee); border-radius: 50%;
+      width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+      border: 1px solid var(--coffee); border-radius: 50%; background: var(--coffee);
       font-size: 14px; font-weight: 700; color: var(--coffee);
-      transition: width .2s, height .2s, margin .2s, background .2s, border-color .2s;
+      transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s;
     }
-    #cursor.big  { width: 104px; height: 104px; margin: -52px 0 0 -52px; background: var(--sand); border-color: var(--coffee); }
-    #cursor.link { width: 50px; height: 50px; margin: -25px 0 0 -25px; background: var(--rosewood); border-color: var(--coffee); }
+    #cursor.big, #cursor.link {
+      width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px;
+      background: var(--rosewood); border-color: var(--coffee);
+    }
+    #cursor.pressed {
+      width: 18px; height: 18px; margin: -9px 0 0 -9px;
+      background: var(--coffee); border-color: var(--coffee);
+    }
   }
 
   /* Einstiegsbildschirm: der Klick darauf erlaubt dem Browser den Ton */
@@ -89,7 +105,7 @@
   #enter.gone { opacity: 0; pointer-events: none; }
   #enter button {
     font: inherit; font-weight: 800; font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -0.02em;
-    color: var(--rose); background: var(--ebony);
+    color: var(--coffee); background: var(--rosewood);
     border: none; border-radius: 999px; padding: .6rem 2.2rem; cursor: pointer;
   }
   #enter button:hover { background: var(--sand); color: var(--coffee); }
@@ -99,32 +115,40 @@
 </style>
 </head>
 
-<body>
+<body data-title="introTitle">
 
 <!-- Transparentes Hintergrundbild -->
 <img id="bg-photo" src="assets/images/site/loop1.png" alt="">
 
 <div class="bar">
-  <span>AMIRA</span>
-  <a href="arbeiten.html" id="skip">überspringen</a>
+  <a class="brand" href="home.html">Amira-Alzahra Naaiyess</a>
+  <span class="bar-actions">
+    <a href="home.html" id="skip" data-i18n="skip">überspringen</a>
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+  </span>
 </div>
 
 <h1 id="big">ring<br>ring…</h1>
 
-<p id="hint">tippe aufs Handy, um abzunehmen</p>
-<button id="sound" type="button">ton: an</button>
+<p id="hint" data-i18n="phoneHint">tippe aufs Handy, um abzunehmen</p>
+<button id="sound" type="button" data-i18n="soundOn">ton: an</button>
 <div id="enter">
-  <button id="enterBtn" type="button">Eintreten</button>
-  <p>mit Ton</p>
+  <button id="enterBtn" type="button" data-i18n="enter">Eintreten</button>
+  <p data-i18n="withSound">mit Ton</p>
 </div>
 <div id="cursor" aria-hidden="true"><span></span></div>
 
+<script src="site.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
 
   /* ---------- Text auf dem Handy ---------- */
-  var MESSAGE = "hey, ich bin amira, ich bin designstudentin und möchte mich euch gerne vorstellen. viel spaß beim durchstöbern. :)";
+  var messages = {
+    de: "hey, ich bin amira, ich bin designstudentin und möchte mich euch gerne vorstellen. viel spaß beim durchstöbern. :)",
+    en: "hey, i'm amira, a communication design student. i'd love to introduce myself. enjoy exploring. :)"
+  };
+  var MESSAGE = messages[window.siteLanguage()];
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Szene ---------- */
@@ -140,7 +164,7 @@
   var sun = new THREE.DirectionalLight(0xffffff, 0.9);
   sun.position.set(3, 5, 8);
   scene.add(sun);
-  var fill = new THREE.PointLight(0xffd9d6, 0.5);
+  var fill = new THREE.PointLight(0xffffff, 0.5);
   fill.position.set(-5, -2, 6);
   scene.add(fill);
 
@@ -223,10 +247,10 @@
     return new THREE.MeshPhongMaterial({ color: color, shininess: 70, specular: 0x555555 });
   }
 
-  var shellMat = phong(0x515335);   // Gehäuse: Ebony
-  var darkMat  = phong(0x503429);   // Dark Coffee
-  var navMat   = phong(0xae5369);   // Navigationstaste: Rosewood
-  var keyMat   = phong(0xd58198);   // Old Rose
+  var shellMat = phong(0xdc141c);   // Fire Truck Red
+  var darkMat  = phong(0x2d1812);   // Shadow Black
+  var navMat   = phong(0x2d1812);   // Shadow Black
+  var keyMat   = phong(0xffffff);   // White
 
   /* ---------- Klassisches Nokia Handy ---------- */
   var phone = new THREE.Group();
@@ -260,7 +284,7 @@
   /* Anruf-Lämpchen */
   var led = new THREE.Mesh(
     new THREE.SphereGeometry(0.075, 20, 20),
-    new THREE.MeshBasicMaterial({ color: 0xd58198 })
+    new THREE.MeshBasicMaterial({ color: 0xdc141c })
   );
   led.position.set(0.72, 2.0, z0 + 0.04);
   phone.add(led);
@@ -289,11 +313,11 @@
     navCtx.textAlign = "center";
     navCtx.textBaseline = "middle";
     if (ready) {
-      navCtx.fillStyle = "#fff5f7";
+      navCtx.fillStyle = "#ffffff";
       navCtx.font = "bold 40px Helvetica, Arial, sans-serif";
-      navCtx.fillText("arbeiten →", 160, 62);
+      navCtx.fillText(window.siteLanguage() === "en" ? "work →" : "arbeiten →", 160, 62);
     } else {
-      navCtx.fillStyle = "rgba(213, 129, 152, 0.85)";
+      navCtx.fillStyle = "rgba(45, 24, 18, 0.75)";
       navCtx.fillRect(112, 55, 96, 10);
     }
     navTex.needsUpdate = true;
@@ -306,11 +330,11 @@
     c.width = 160; c.height = 100;
     var g = c.getContext("2d");
     g.textAlign = "center";
-    g.fillStyle = "#503429";
+    g.fillStyle = "#2d1812";
     g.font = "bold 54px Helvetica, Arial, sans-serif";
     g.fillText(top, 80, bottom ? 58 : 66);
     if (bottom) {
-      g.fillStyle = "#515335";
+      g.fillStyle = "#2d1812";
       g.font = "bold 22px Helvetica, Arial, sans-serif";
       g.fillText(bottom, 80, 88);
     }
@@ -338,13 +362,13 @@
   }
 
   /* ---------- Display-Inhalte ---------- */
-  var INK = "#503429", LCD = "#a89c70";
+  var INK = "#2d1812", LCD = "#d2f078";
   var FONT = '"Courier New", Courier, monospace';
 
   function lcdBase() {
     sx.fillStyle = LCD;
     sx.fillRect(0, 0, 512, 360);
-    sx.fillStyle = "rgba(80,52,41,0.06)";
+    sx.fillStyle = "rgba(45,24,18,0.06)";
     for (var y = 0; y < 360; y += 4) sx.fillRect(0, y, 512, 1);
   }
 
@@ -384,6 +408,13 @@
     totalChars = lines.join("").length;
   }
   prepareText();
+  document.addEventListener("site:languagechange", function () {
+    MESSAGE = messages[window.siteLanguage()];
+    prepareText();
+    typed = 0;
+    updateNavLabel(state === "done");
+    soundBtn.textContent = window.siteTranslate(soundOn ? "soundOn" : "soundOff");
+  });
 
   function drawTyped(n, t) {
     lcdBase();
@@ -395,7 +426,7 @@
         var iw = profileImg.naturalWidth || profileImg.width, ih = profileImg.naturalHeight || profileImg.height;
         var side = Math.min(iw, ih);
         sx.drawImage(profileImg, (iw - side) / 2, (ih - side) / 2, side, side, 15, 25, 120, 120);
-        sx.fillStyle = "rgba(168, 156, 112, 0.15)";
+        sx.fillStyle = "rgba(210, 240, 120, 0.15)";
         for(let px = 15; px < 135; px += 4) {
           for(let py = 25; py < 145; py += 4) {
             sx.fillRect(px, py, 2, 2);
@@ -536,7 +567,7 @@
       return;
     }
     soundOn = !soundOn;
-    soundBtn.textContent = soundOn ? "ton: an" : "ton: aus";
+    soundBtn.textContent = window.siteTranslate(soundOn ? "soundOn" : "soundOff");
     if (soundOn) { ensureAudio(); if (state === "ringing") startRing(); }
     else stopRing();
   });
@@ -569,7 +600,7 @@
     navigating = true;
     navPressed = true;
     beep(1100, 0, 0.07); beep(1480, 0.07, 0.11);
-    setTimeout(function () { window.location.href = "arbeiten.html"; }, 140);
+    setTimeout(function () { window.location.href = "home.html"; }, 140);
   }
 
   /* ---------- Größe & Position ---------- */
@@ -622,6 +653,13 @@
       cursorEl.className = "";
       if (cursorText) cursorText.textContent = "";
     }
+  });
+
+  window.addEventListener("pointerdown", function () {
+    if (cursorEl) cursorEl.classList.add("pressed");
+  });
+  window.addEventListener("pointerup", function () {
+    if (cursorEl) cursorEl.classList.remove("pressed");
   });
 
   window.addEventListener("pointerdown", function (e) {
@@ -684,7 +722,7 @@
     }
     screenTex.needsUpdate = true;
     var ledOn = state === "ringing" ? Math.floor(t * 4) % 2 === 0 : true;
-    led.material.color.setHex(ledOn ? 0xd58198 : 0x503429);
+    led.material.color.setHex(ledOn ? 0xdc141c : 0x2d1812);
 
     var pulse = (state === "done" && !reduceMotion) ? (0.5 + 0.5 * Math.sin(t * 4)) : 0;
     var navTargetZ = z0 + 0.02 + (navPressed ? -0.025 : (navHovered ? 0.02 : 0));

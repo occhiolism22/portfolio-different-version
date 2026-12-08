@@ -1,0 +1,240 @@
+(function () {
+  var translations = {
+    de: {
+      homeTitle: "Amira-Alzahra Naaiyess – Kommunikationsdesign",
+      worksTitle: "Arbeiten – Amira-Alzahra Naaiyess",
+      introTitle: "Amira – ring ring",
+      homeDescription: "Portfolio von Amira-Alzahra Naaiyess, Kommunikationsdesignerin in Berlin.",
+      worksDescription: "Arbeiten von Amira-Alzahra Naaiyess: Editorial Design, Fotografie, Film und 3D.",
+      mainNavLabel: "Hauptnavigation",
+      skip: "überspringen",
+      enter: "Eintreten",
+      withSound: "mit Ton",
+      soundOn: "ton: an",
+      soundOff: "ton: aus",
+      phoneHint: "tippe aufs Handy, um abzunehmen",
+      navWorks: "Arbeiten",
+      navArchive: "Archiv",
+      navAbout: "Über mich",
+      navResume: "Lebenslauf",
+      navLanguage: "Sprache wechseln: Englisch",
+      selectedWorks: "Ausgewählte Arbeiten",
+      indexWorks: "Index meiner Arbeiten",
+      archiveTitle: "Archiv",
+      archiveCategories: "Archivkategorien",
+      archivePhotography: "Fotografie",
+      archiveVisual: "Visuelle Experimente",
+      archiveBlender: "Blender-Experimente",
+      archiveEmptyPhotography: "Weitere Fotografien folgen hier.",
+      archiveEmptyVisual: "Weitere visuelle Experimente folgen hier.",
+      archiveEmptyBlender: "Weitere Blender-Experimente folgen hier.",
+      magazineOverview: "Magazinübersicht",
+      pagesLabel: "Seiten",
+      allProjects: "Alle",
+      aboutTitle: "Über mich",
+      aboutIntro: "Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.",
+      aboutInspiration: "Mich inspirieren Begegnungen und die Interaktion zwischen Menschen. Ein Gespräch über Kunst ist mir besonders im Kopf geblieben: „Es gibt Farben und Formen, da hab ich das Gefühl, sie sind wie ein Du, als ob sie etwas sagen wollen. Kunst ist ein DU.“ – Manfred, Urbanstraße, Kreuzberg. Das lässt sich auch auf Design beziehen: Design funktioniert, wenn es bei einem DU ankommt und wirkt.",
+      aboutClosing: "Ich bin offen dafür, Neues auszuprobieren, Ideen einzubringen und gemeinsam zu wachsen. Danke, dass du dir Zeit nimmst, meine Arbeiten anzusehen.",
+      disciplines: "Arbeitsbereiche",
+      contact: "Kontakt",
+      contactCta: "Kontakt aufnehmen",
+      viewAllWorks: "Alle Arbeiten ansehen",
+      disciplineEditorial: "Editorial Design",
+      disciplinePhoto: "Fotografie & Film",
+      discipline3D: "3D & Blender",
+      disciplineCollage: "Collage & Mixed Media",
+      disciplineConcept: "Konzeption & Text",
+      resumeTitle: "Lebenslauf",
+      downloadResume: "Lebenslauf als PDF herunterladen",
+      education: "Bildung",
+      experience: "Erfahrung",
+      creativeWork: "Film, Kreatives und Praktikum",
+      otherJobs: "Weitere Jobs",
+      skills: "Kenntnisse",
+      programs: "Programme",
+      aiTools: "KI-Tools",
+      languages: "Sprachen",
+      interests: "Interessen",
+      film: "Film",
+      mixedMedia: "Mixed Media",
+      collage: "Collage",
+      cvHtw: "Kommunikationsdesign",
+      cvSinceHtw: "seit 10/2025",
+      cvSinceFilm: "seit 04/2026",
+      cvSinceHospitality: "seit 09/2019",
+      cvRheinMain: "Kommunikationsdesign",
+      cvArtCourse: "Mappen- und Kunstkurs im Studio Zeiler, München",
+      cvAbitur: "Allgemeines Abitur",
+      cvFilmGroup: "Filmgruppe, jeden Freitag – Aufnahmeleiterin und Postproduction",
+      cvFilmGroupDesc: "Zuständig für Aufnahmeleitung sowie Schnitt und Color Grading. In der Gruppe probieren wir außerdem Schauspiel, Regie, Kamera und Produktion aus. Aktuell entwickeln wir gemeinsam einen Film.",
+      cvEvents: "Events, Führung und Promotion",
+      cvEventsDesc: "Tourguide Bavaria Filmstadt · Spielleiterin im Escape Room „Smart Room“ · Promoterin bei Direct Result. Gruppen anleiten, Geschichten erzählen und vor Publikum sprechen.",
+      cvMarketing: "Praktikum Marketing bei Paradigm Capital",
+      cvHospitality: "Service in der Gastronomie",
+      cvHospitalityDesc: "Schwiliko Restaurant · Pizzaiolo · Baraka Restaurant · Restaurant Agadir · L’Osteria am Gasteig · Waitersclub. Teamarbeit unter Zeitdruck, mehrsprachiger Gästekontakt und Spontanität.",
+      cvRetail: "Verkauf und Aushilfen",
+      cvRetailDesc: "Søstrene Grene · Velomax · denns Biomarkt · Edeka · Bäckerei Hauer. Kundenkontakt und Verlässlichkeit.",
+      cvAiDesc: "Für erste Visualisierungen, wenn wenig Zeit ist, das Bild aus meinem Kopf in Blender umzusetzen.",
+      aiNames: "Claude und Adobe Firefly",
+      disciplineList: "Editorial Design · Fotografie & Film · 3D & Blender · Collage & Mixed Media · Konzeption & Text",
+      cvLanguages: "Deutsch, Darija (marokkanischer Dialekt) und irakisches Arabisch (Muttersprachen) · Englisch (C1) · Französisch (B2)",
+      cvFilmInterest: "Filmgruppe · Kurzfilm-AG während der Schulzeit",
+      cvMixedMedia: "Aquarell und Ölpastellkreide",
+      cvCollage: "Analog und digital, für Videoprojekte, Posterdesign und Editorial",
+      detailBack: "Zurück",
+      detailClose: "Arbeiten",
+      loadingMagazine: "Magazin wird geladen …",
+      missingMagazine: "Die Magazin-Seiten wurden nicht gefunden.",
+      magazineError: "Das Magazin konnte nicht geladen werden.",
+      flipSoundOn: "ton: an",
+      flipSoundOff: "ton: aus",
+      fullscreen: "vollbild",
+      fieldContext: "Kontext",
+      fieldBriefing: "Aufgabe / Briefing",
+      fieldTools: "Tools",
+      fieldContribution: "Mein Anteil",
+      fieldLearning: "Herausforderungen / Learnings",
+      fieldImplementation: "Umsetzung & Technik",
+      pageAlt: "Magazinseite",
+      pageLabel: "Seite",
+      workCardOpen: "Projekt ansehen"
+    },
+    en: {
+      homeTitle: "Amira-Alzahra Naaiyess – Communication Design",
+      worksTitle: "Work – Amira-Alzahra Naaiyess",
+      introTitle: "Amira – ring ring",
+      homeDescription: "Portfolio of Amira-Alzahra Naaiyess, communication designer based in Berlin.",
+      worksDescription: "Selected work by Amira-Alzahra Naaiyess: editorial design, photography, film and 3D.",
+      mainNavLabel: "Main navigation",
+      skip: "skip",
+      enter: "Enter",
+      withSound: "with sound",
+      soundOn: "sound: on",
+      soundOff: "sound: off",
+      phoneHint: "tap the phone to answer",
+      navWorks: "Work",
+      navArchive: "Archive",
+      navAbout: "About",
+      navResume: "Resume",
+      navLanguage: "Switch language: German",
+      selectedWorks: "Selected Works",
+      indexWorks: "Index of Works",
+      archiveTitle: "Archive",
+      archiveCategories: "Archive categories",
+      archivePhotography: "Photography",
+      archiveVisual: "Visual experiments",
+      archiveBlender: "Blender experiments",
+      archiveEmptyPhotography: "More photography will be added here.",
+      archiveEmptyVisual: "More visual experiments will be added here.",
+      archiveEmptyBlender: "More Blender experiments will be added here.",
+      magazineOverview: "Magazine overview",
+      pagesLabel: "Pages",
+      allProjects: "All",
+      aboutTitle: "About me",
+      aboutIntro: "My name is Amira-Alzahra Naaiyess. I study communication design and work across collage, photography, film, 3D and text.",
+      aboutInspiration: "I am inspired by encounters and the ways people interact. One conversation about art has stayed with me: “There are colours and shapes that feel like a you, as if they have something to say. Art is a YOU.” – Manfred, Urbanstraße, Kreuzberg. The same can be said of design: it works when it reaches and moves someone.",
+      aboutClosing: "I am open to trying new things, contributing ideas and growing together. Thank you for taking the time to look at my work.",
+      disciplines: "Areas of practice",
+      contact: "Get in touch",
+      contactCta: "Contact me",
+      viewAllWorks: "View all work",
+      disciplineEditorial: "Editorial design",
+      disciplinePhoto: "Photography & film",
+      discipline3D: "3D & Blender",
+      disciplineCollage: "Collage & mixed media",
+      disciplineConcept: "Concept & writing",
+      resumeTitle: "Resume",
+      downloadResume: "Download resume as PDF",
+      education: "Education",
+      experience: "Experience",
+      creativeWork: "Film, creative work and internship",
+      otherJobs: "Other work",
+      skills: "Skills",
+      programs: "Software",
+      aiTools: "AI tools",
+      languages: "Languages",
+      interests: "Interests",
+      film: "Film",
+      mixedMedia: "Mixed media",
+      collage: "Collage",
+      cvHtw: "Communication Design",
+      cvSinceHtw: "10/2025 – present",
+      cvSinceFilm: "04/2026 – present",
+      cvSinceHospitality: "09/2019 – present",
+      cvRheinMain: "Communication Design",
+      cvArtCourse: "Portfolio and art course at Studio Zeiler, Munich",
+      cvAbitur: "General university entrance qualification",
+      cvFilmGroup: "Film group, every Friday – assistant director and post-production",
+      cvFilmGroupDesc: "Responsible for assisting with direction, editing and colour grading. We also explore acting, directing, camera and production as a group. We are currently developing a film together.",
+      cvEvents: "Events, guiding and promotion",
+      cvEventsDesc: "Tour guide at Bavaria Filmstadt · Escape room game master at Smart Room · Promoter at Direct Result. Leading groups, telling stories and speaking to audiences.",
+      cvMarketing: "Marketing internship at Paradigm Capital",
+      cvHospitality: "Hospitality",
+      cvHospitalityDesc: "Schwiliko Restaurant · Pizzaiolo · Baraka Restaurant · Restaurant Agadir · L’Osteria am Gasteig · Waitersclub. Teamwork under pressure, multilingual guest service and adaptability.",
+      cvRetail: "Retail and temporary work",
+      cvRetailDesc: "Søstrene Grene · Velomax · denns Biomarkt · Edeka · Bäckerei Hauer. Customer service and reliability.",
+      cvAiDesc: "For early visualisations when there is little time to turn an idea into a Blender scene.",
+      aiNames: "Claude and Adobe Firefly",
+      disciplineList: "Editorial design · Photography & film · 3D & Blender · Collage & mixed media · Concept & writing",
+      cvLanguages: "German, Darija (Moroccan dialect) and Iraqi Arabic (native) · English (C1) · French (B2)",
+      cvFilmInterest: "Film group · school short-film club",
+      cvMixedMedia: "Watercolour and oil pastel",
+      cvCollage: "Analog and digital collage for video, posters and editorial design",
+      detailBack: "Back",
+      detailClose: "Work",
+      loadingMagazine: "Loading magazine …",
+      missingMagazine: "The magazine pages could not be found.",
+      magazineError: "The magazine could not be loaded.",
+      flipSoundOn: "sound: on",
+      flipSoundOff: "sound: off",
+      fullscreen: "fullscreen",
+      fieldContext: "Context",
+      fieldBriefing: "Brief",
+      fieldTools: "Tools",
+      fieldContribution: "My contribution",
+      fieldLearning: "Challenges / learnings",
+      fieldImplementation: "Process & technique",
+      pageAlt: "Magazine page",
+      pageLabel: "Page",
+      workCardOpen: "View project"
+    }
+  };
+
+  var language = localStorage.getItem("portfolio-language") === "en" ? "en" : "de";
+
+  function applyLanguage() {
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+      var key = element.getAttribute("data-i18n");
+      if (translations[language][key]) element.textContent = translations[language][key];
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
+      var key = element.getAttribute("data-i18n-aria-label");
+      if (translations[language][key]) element.setAttribute("aria-label", translations[language][key]);
+    });
+    document.querySelectorAll("[data-i18n-content]").forEach(function (element) {
+      var key = element.getAttribute("data-i18n-content");
+      if (translations[language][key]) element.setAttribute("content", translations[language][key]);
+    });
+    var titleKey = document.body.getAttribute("data-title");
+    if (titleKey && translations[language][titleKey]) document.title = translations[language][titleKey];
+    document.querySelectorAll(".language-toggle").forEach(function (button) {
+      button.textContent = language === "de" ? "EN" : "DE";
+      button.setAttribute("aria-label", translations[language].navLanguage);
+    });
+    document.dispatchEvent(new CustomEvent("site:languagechange", { detail: { language: language } }));
+  }
+
+  window.siteLanguage = function () { return language; };
+  window.siteTranslate = function (key) { return translations[language][key] || key; };
+  window.addEventListener("DOMContentLoaded", applyLanguage);
+  applyLanguage();
+
+  document.querySelectorAll(".language-toggle").forEach(function (button) {
+    button.addEventListener("click", function () {
+      language = language === "de" ? "en" : "de";
+      localStorage.setItem("portfolio-language", language);
+      applyLanguage();
+    });
+  });
+})();
