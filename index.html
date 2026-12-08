@@ -388,8 +388,9 @@
       sx.fillText("ring ring...", 256, 190);
     }
 
-    sx.fillRect(0, 295, 512, 65);
     sx.fillStyle = LCD;
+    sx.fillRect(0, 295, 512, 65);
+    sx.fillStyle = INK;
     sx.font = "bold 30px " + FONT;
     sx.fillText("annehmen", 256, 338);
   }
@@ -457,9 +458,9 @@
     }
 
     if (state === "done") {
-      sx.fillStyle = INK;
-      sx.fillRect(0, 295, 512, 65);
       sx.fillStyle = LCD;
+      sx.fillRect(0, 295, 512, 65);
+      sx.fillStyle = INK;
       sx.textAlign = "center";
       sx.font = "bold 24px " + FONT;
       var arrow = (!reduceMotion && Math.floor(t * 2.5) % 2 === 0) ? " ↓" : "";
