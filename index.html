@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amira – ring ring</title>
+
+<style>
+  :root {
+    --coffee: #503429;     /* Dark Coffee */
+    --ebony: #515335;      /* Ebony */
+    --rosewood: #ae5369;   /* Rosewood */
+    --sand: #a89c70;       /* Sand */
+    --rose: #d58198;       /* Old Rose */
+  }
+
+  * { box-sizing: border-box; }
+  ::selection { background: var(--sand); color: var(--coffee); }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: var(--rose); color: var(--coffee);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  /* Transparentes Hintergrundbild */
+  #bg-photo {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.15; pointer-events: none; z-index: 1;
+  }
+
+  .bar {
+    position: fixed; top: 0; left: 0; right: 0; height: 30px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.5rem; font-size: 15px;
+    border-bottom: 1px solid var(--coffee);
+    background: var(--rose); z-index: 5;
+  }
+  .bar a { color: inherit; text-decoration: none; }
+  .bar a:hover { text-decoration: underline; }
+
+  /* Riesiges Ring Ring im Hintergrund */
+  #big {
+    position: fixed; left: 1.5rem; top: 44px; margin: 0;
+    font-weight: 800; font-size: clamp(4.5rem, 17vw, 17rem);
+    line-height: 0.85; letter-spacing: -0.055em;
+    color: var(--coffee); z-index: 1; pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  #big.hide { opacity: 0; }
+
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; display: block; }
+
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 1.2rem; text-align: center;
+    font-size: 15px; z-index: 4; pointer-events: none; transition: opacity .4s;
+  }
+  #hint.off { opacity: 0; }
+
+  #sound {
+    position: fixed; left: 1.5rem; bottom: 1.2rem; z-index: 6;
+    font: inherit; font-size: 15px; color: var(--coffee);
+    background: var(--rose); border: 1px solid var(--coffee);
+    border-radius: 999px; padding: .35rem .9rem; cursor: pointer;
+  }
+  #sound:hover { background: var(--sand); }
+
+  #cursor { display: none; opacity: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    body, a, button { cursor: none; }
+    #cursor {
+      display: grid; place-items: center;
+      position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
+      width: 22px; height: 22px; margin: -11px 0 0 -11px;
+      border: 2px solid var(--coffee); border-radius: 50%;
+      font-size: 14px; font-weight: 700; color: var(--coffee);
+      transition: width .2s, height .2s, margin .2s, background .2s, border-color .2s;
+    }
+    #cursor.big  { width: 104px; height: 104px; margin: -52px 0 0 -52px; background: var(--sand); border-color: var(--coffee); }
+    #cursor.link { width: 50px; height: 50px; margin: -25px 0 0 -25px; background: var(--rosewood); border-color: var(--coffee); }
+  }
+
+  /* Einstiegsbildschirm: der Klick darauf erlaubt dem Browser den Ton */
+  #enter {
+    position: fixed; inset: 0; z-index: 40;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    background: var(--rose); color: var(--coffee);
+    transition: opacity .5s;
+  }
+  #enter.gone { opacity: 0; pointer-events: none; }
+  #enter button {
+    font: inherit; font-weight: 800; font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -0.02em;
+    color: var(--rose); background: var(--ebony);
+    border: none; border-radius: 999px; padding: .6rem 2.2rem; cursor: pointer;
+  }
+  #enter button:hover { background: var(--sand); color: var(--coffee); }
+  #enter p { margin: 0; font-size: 15px; }
+
+  :focus-visible { outline: 3px solid var(--ebony); outline-offset: 3px; }
+</style>
+</head>
+
+<body>
+
+<!-- Transparentes Hintergrundbild -->
+<img id="bg-photo" src="assets/images/site/loop1.png" alt="">
+
+<div class="bar">
+  <span>AMIRA</span>
+  <a href="arbeiten.html" id="skip">überspringen</a>
+</div>
+
+<h1 id="big">ring<br>ring…</h1>
+
+<p id="hint">tippe aufs Handy, um abzunehmen</p>
+<button id="sound" type="button">ton: an</button>
+<div id="enter">
+  <button id="enterBtn" type="button">Eintreten</button>
+  <p>mit Ton</p>
+</div>
+<div id="cursor" aria-hidden="true"><span></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+
+  /* ---------- Text auf dem Handy ---------- */
+  var MESSAGE = "hey, ich bin amira, ich bin designstudentin und möchte mich euch gerne vorstellen. viel spaß beim durchstöbern. :)";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Szene ---------- */
+  var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  camera.position.set(0, 0, 13);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+  var sun = new THREE.DirectionalLight(0xffffff, 0.9);
+  sun.position.set(3, 5, 8);
+  scene.add(sun);
+  var fill = new THREE.PointLight(0xffd9d6, 0.5);
+  fill.position.set(-5, -2, 6);
+  scene.add(fill);
+
+  /* ---------- Profilbild laden ---------- */
+  var profileImg = new Image();
+  profileImg.src = "assets/images/site/loop1.png";
+  var imgLoaded = false;
+  profileImg.onload = function() { imgLoaded = true; };
+
+  /* ---------- Hilfsfunktionen für das Modell ---------- */
+  /* Abgerundete Platte mit glatter Fase. Eigene Geometrie statt ExtrudeGeometry:
+     durchgehend glatte Normalen, kein Nahtpunkt (kein Zipfel), keine Knicke. */
+  function slab(w, h, r, depth, bevel, material, cornerSeg, bevelSeg) {
+    cornerSeg = cornerSeg || 16;
+    bevelSeg = bevelSeg || 6;
+    r = Math.min(r, w / 2, h / 2);
+    var b = bevel, hz = depth / 2;
+
+    // Kontur (gegen den Uhrzeigersinn) mit Außennormalen
+    var cx = [w / 2 - r, -(w / 2 - r), -(w / 2 - r), w / 2 - r];
+    var cy = [h / 2 - r, h / 2 - r, -(h / 2 - r), -(h / 2 - r)];
+    var pts = [];
+    for (var c = 0; c < 4; c++) {
+      for (var s = 0; s <= cornerSeg; s++) {
+        var th = (c + s / cornerSeg) * Math.PI / 2;
+        var nx = Math.cos(th), ny = Math.sin(th);
+        pts.push({ x: cx[c] + r * nx, y: cy[c] + r * ny, nx: nx, ny: ny });
+      }
+    }
+    var N = pts.length;
+
+    // Profil: Vorderseite -> Fase -> Seitenwand -> Fase -> Rückseite
+    var prof = [], k, a;
+    for (k = 0; k <= bevelSeg; k++) {
+      a = (k / bevelSeg) * Math.PI / 2;
+      prof.push({ o: b * Math.sin(a), z: hz + b * Math.cos(a), no: Math.sin(a), nz: Math.cos(a) });
+    }
+    for (k = bevelSeg; k >= 0; k--) {
+      a = (k / bevelSeg) * Math.PI / 2;
+      prof.push({ o: b * Math.sin(a), z: -hz - b * Math.cos(a), no: Math.sin(a), nz: -Math.cos(a) });
+    }
+    var P = prof.length;
+
+    var pos = [], nor = [], idx = [], i, j;
+    for (j = 0; j < P; j++) {
+      for (i = 0; i < N; i++) {
+        var p = pts[i], q = prof[j];
+        pos.push(p.x + p.nx * q.o, p.y + p.ny * q.o, q.z);
+        nor.push(p.nx * q.no, p.ny * q.no, q.nz);
+      }
+    }
+    for (j = 0; j < P - 1; j++) {
+      for (i = 0; i < N; i++) {
+        var i2 = (i + 1) % N;
+        var A = j * N + i, B = j * N + i2, C = (j + 1) * N + i2, D = (j + 1) * N + i;
+        idx.push(A, C, B, A, D, C);
+      }
+    }
+    // Deckel (konvex -> Fächer um die Mitte)
+    function cap(z, nz) {
+      var base = pos.length / 3;
+      pos.push(0, 0, z); nor.push(0, 0, nz);
+      for (i = 0; i < N; i++) { pos.push(pts[i].x, pts[i].y, z); nor.push(0, 0, nz); }
+      for (i = 0; i < N; i++) {
+        var i2 = (i + 1) % N;
+        if (nz > 0) idx.push(base, base + 1 + i, base + 1 + i2);
+        else idx.push(base, base + 1 + i2, base + 1 + i);
+      }
+    }
+    cap(hz + b, 1);
+    cap(-hz - b, -1);
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    geo.setIndex(idx);
+    return new THREE.Mesh(geo, material);
+  }
+  function phong(color) {
+    return new THREE.MeshPhongMaterial({ color: color, shininess: 70, specular: 0x555555 });
+  }
+
+  var shellMat = phong(0x515335);   // Gehäuse: Ebony
+  var darkMat  = phong(0x503429);   // Dark Coffee
+  var navMat   = phong(0xae5369);   // Navigationstaste: Rosewood
+  var keyMat   = phong(0xd58198);   // Old Rose
+
+  /* ---------- Klassisches Nokia Handy ---------- */
+  var phone = new THREE.Group();
+  phone.rotation.order = "YXZ";
+  scene.add(phone);
+
+  var body = slab(2.0, 4.6, 0.7, 0.5, 0.12, shellMat, 28, 10);
+  phone.add(body);
+  var z0 = 0.37;
+
+  var speaker = slab(0.55, 0.07, 0.035, 0.02, 0.01, darkMat);
+  speaker.position.set(0, 2.0, z0 + 0.01);
+  phone.add(speaker);
+
+  var bezel = slab(1.62, 1.18, 0.18, 0.02, 0.02, darkMat);
+  bezel.position.set(0, 1.2, z0 + 0.02);
+  phone.add(bezel);
+
+  /* Display als Canvas-Textur */
+  var sc = document.createElement("canvas");
+  sc.width = 512; sc.height = 360;
+  var sx = sc.getContext("2d");
+  var screenTex = new THREE.CanvasTexture(sc);
+  var screenMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.4, 0.97),
+    new THREE.MeshBasicMaterial({ map: screenTex })
+  );
+  screenMesh.position.set(0, 1.2, z0 + 0.075);
+  phone.add(screenMesh);
+
+  /* Anruf-Lämpchen */
+  var led = new THREE.Mesh(
+    new THREE.SphereGeometry(0.075, 20, 20),
+    new THREE.MeshBasicMaterial({ color: 0xd58198 })
+  );
+  led.position.set(0.72, 2.0, z0 + 0.04);
+  phone.add(led);
+
+  /* Navigationstaste */
+  var navGroup = new THREE.Group();
+  navGroup.position.set(0, 0.25, z0 + 0.02);
+  phone.add(navGroup);
+
+  var nav = slab(0.8, 0.34, 0.17, 0.04, 0.03, navMat);
+  navGroup.add(nav);
+
+  var navCanvas = document.createElement("canvas");
+  navCanvas.width = 320; navCanvas.height = 120;
+  var navCtx = navCanvas.getContext("2d");
+  var navTex = new THREE.CanvasTexture(navCanvas);
+  var navLab = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.68, 0.25),
+    new THREE.MeshBasicMaterial({ map: navTex, transparent: true, depthWrite: false })
+  );
+  navLab.position.set(0, 0, 0.02 + 0.03 + 0.006);
+  navGroup.add(navLab);
+
+  function updateNavLabel(ready) {
+    navCtx.clearRect(0, 0, 320, 120);
+    navCtx.textAlign = "center";
+    navCtx.textBaseline = "middle";
+    if (ready) {
+      navCtx.fillStyle = "#fff5f7";
+      navCtx.font = "bold 40px Helvetica, Arial, sans-serif";
+      navCtx.fillText("arbeiten →", 160, 62);
+    } else {
+      navCtx.fillStyle = "rgba(213, 129, 152, 0.85)";
+      navCtx.fillRect(112, 55, 96, 10);
+    }
+    navTex.needsUpdate = true;
+  }
+  updateNavLabel(false);
+
+  /* Tastatur */
+  function keyLabel(top, bottom) {
+    var c = document.createElement("canvas");
+    c.width = 160; c.height = 100;
+    var g = c.getContext("2d");
+    g.textAlign = "center";
+    g.fillStyle = "#503429";
+    g.font = "bold 54px Helvetica, Arial, sans-serif";
+    g.fillText(top, 80, bottom ? 58 : 66);
+    if (bottom) {
+      g.fillStyle = "#515335";
+      g.font = "bold 22px Helvetica, Arial, sans-serif";
+      g.fillText(bottom, 80, 88);
+    }
+    return new THREE.CanvasTexture(c);
+  }
+  var labels = [
+    ["1", ""], ["2", "abc"], ["3", "def"],
+    ["4", "ghi"], ["5", "jkl"], ["6", "mno"],
+    ["7", "pqrs"], ["8", "tuv"], ["9", "wxyz"],
+    ["*", ""], ["0", "+"], ["#", ""]
+  ];
+  for (var i = 0; i < 12; i++) {
+    var col = i % 3, row = Math.floor(i / 3);
+    var x = (col - 1) * 0.62;
+    var y = -0.25 - row * 0.47;
+    var key = slab(0.5, 0.32, 0.1, 0.04, 0.03, keyMat);
+    key.position.set(x, y, z0 + 0.02);
+    phone.add(key);
+    var lab = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.42, 0.26),
+      new THREE.MeshBasicMaterial({ map: keyLabel(labels[i][0], labels[i][1]), transparent: true, depthWrite: false })
+    );
+    lab.position.set(x, y, z0 + 0.02 + 0.02 + 0.03 + 0.006);
+    phone.add(lab);
+  }
+
+  /* ---------- Display-Inhalte ---------- */
+  var INK = "#503429", LCD = "#a89c70";
+  var FONT = '"Courier New", Courier, monospace';
+
+  function lcdBase() {
+    sx.fillStyle = LCD;
+    sx.fillRect(0, 0, 512, 360);
+    sx.fillStyle = "rgba(80,52,41,0.06)";
+    for (var y = 0; y < 360; y += 4) sx.fillRect(0, y, 512, 1);
+  }
+
+  function drawRinging(t) {
+    lcdBase();
+    sx.fillStyle = INK;
+    sx.textAlign = "center";
+    
+    sx.font = "bold 22px " + FONT;
+    sx.fillText("eingehender anruf:", 256, 55);
+    
+    sx.font = "bold 24px " + FONT;
+    sx.fillText("bewerberin amira naaiyess", 256, 95);
+
+    if (Math.floor(t * 3) % 2 === 0) {
+      sx.font = "bold 38px " + FONT;
+      sx.fillText("ring ring...", 256, 190);
+    }
+
+    sx.fillRect(0, 295, 512, 65);
+    sx.fillStyle = LCD;
+    sx.font = "bold 30px " + FONT;
+    sx.fillText("annehmen", 256, 338);
+  }
+
+  var wrapped = null, totalChars = 0;
+  function prepareText() {
+    sx.font = "bold 18px " + FONT;
+    var words = MESSAGE.split(" "), lines = [], cur = "";
+    words.forEach(function (w) {
+      var test = cur ? cur + " " + w : w;
+      if (sx.measureText(test).width > 320 && cur) { lines.push(cur); cur = w; }
+      else cur = test;
+    });
+    if (cur) lines.push(cur);
+    wrapped = lines;
+    totalChars = lines.join("").length;
+  }
+  prepareText();
+
+  function drawTyped(n, t) {
+    lcdBase();
+    
+    // Großes Profilbild links
+    if (imgLoaded) {
+      try {
+        // Quadratischer Ausschnitt aus der Bildmitte (cover), nichts wird verzerrt
+        var iw = profileImg.naturalWidth || profileImg.width, ih = profileImg.naturalHeight || profileImg.height;
+        var side = Math.min(iw, ih);
+        sx.drawImage(profileImg, (iw - side) / 2, (ih - side) / 2, side, side, 15, 25, 120, 120);
+        sx.fillStyle = "rgba(168, 156, 112, 0.15)";
+        for(let px = 15; px < 135; px += 4) {
+          for(let py = 25; py < 145; py += 4) {
+            sx.fillRect(px, py, 2, 2);
+          }
+        }
+      } catch(e) {}
+    }
+
+    // Sprechblase / Chat-Bubble
+    sx.fillStyle = "rgba(255, 255, 255, 0.88)";
+    sx.fillRect(145, 20, 352, 265);
+    sx.strokeStyle = INK;
+    sx.lineWidth = 2;
+    sx.strokeRect(145, 20, 352, 265);
+
+    // Text in der Sprechblase
+    sx.fillStyle = INK;
+    sx.textAlign = "left";
+    sx.font = "bold 18px " + FONT;
+    var remaining = Math.floor(n), y = 52;
+    for (var i = 0; i < wrapped.length; i++) {
+      var line = wrapped[i];
+      var lastLen = Math.min(line.length, Math.max(0, remaining));
+      sx.fillText(line.slice(0, lastLen), 160, y);
+      remaining -= line.length;
+      y += 28;
+      if (remaining <= 0) break;
+    }
+
+    if (state === "done") {
+      sx.fillStyle = INK;
+      sx.fillRect(0, 295, 512, 65);
+      sx.fillStyle = LCD;
+      sx.textAlign = "center";
+      sx.font = "bold 24px " + FONT;
+      var arrow = (!reduceMotion && Math.floor(t * 2.5) % 2 === 0) ? " ↓" : "";
+      sx.fillText("weiter zu den arbeiten" + arrow, 256, 336);
+    }
+  }
+
+  /* ---------- Sound ---------- */
+  var actx = null, soundOn = true, ringTimer = null, ringBase = 0;
+  function ensureAudio() {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+  }
+  function ringOnce() {
+    if (!actx) return;
+    var now = actx.currentTime;
+    var g = actx.createGain();
+    g.gain.value = 0;
+    g.connect(actx.destination);
+    var o = actx.createOscillator();
+    o.type = "square";
+    o.frequency.value = 1050;
+    o.connect(g);
+    [0, 0.5].forEach(function (b) {
+      for (var i = 0; i < 10; i++) g.gain.setValueAtTime(i % 2 === 0 ? 0.025 : 0, now + b + i * 0.04);
+      g.gain.setValueAtTime(0, now + b + 0.4);
+    });
+    o.start(now);
+    o.stop(now + 1.0);
+  }
+  /* Eigener Klingelton: Datei neben die HTML legen. Fehlt sie, läuft der Piep-Ton. */
+  var RINGTONE = "assets/audio/ringtone.mp3";
+  var ringAudio = new Audio(RINGTONE);
+  ringAudio.loop = true;      // Dauerschleife
+  ringAudio.volume = 0.35;
+  ringAudio.preload = "auto";
+  var ringFileOk = true, ringPlaying = false;
+  ringAudio.addEventListener("error", function () { ringFileOk = false; });
+
+  function startRing() {
+    if (!soundOn || ringPlaying || state !== "ringing") return;
+    ensureAudio();
+    ringBase = clock.getElapsedTime();
+    ringPlaying = true;
+    function fallback() {
+      if (ringTimer) return;
+      ringOnce();
+      ringTimer = setInterval(ringOnce, 1600);
+    }
+    if (ringFileOk) {
+      ringAudio.currentTime = 0;
+      var pr = ringAudio.play();
+      if (pr && pr.catch) pr.catch(function (err) {
+        if (err && err.name === "NotAllowedError") {
+          // Browser blockt Autoplay: beim ersten Tippen/Klick starten
+          ringPlaying = false;
+          waitForGesture();
+        } else {
+          ringFileOk = false;
+          if (ringPlaying) fallback();
+        }
+      });
+    } else {
+      fallback();
+    }
+  }
+  function stopRing() {
+    ringPlaying = false;
+    ringAudio.pause();
+    clearInterval(ringTimer);
+    ringTimer = null;
+  }
+  function beep(freq, delay, dur) {
+    if (!soundOn || !actx) return;
+    var now = actx.currentTime + delay;
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = "square"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.025, now);
+    g.gain.setValueAtTime(0, now + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(now); o.stop(now + dur + 0.02);
+  }
+
+  /* Ton ist standardmäßig an. Browser erlauben Ton erst nach einer Geste:
+     dann startet der Klingelton beim ersten Tippen/Klick/Tastendruck. */
+  var gestureArmed = false;
+  function waitForGesture() {
+    if (gestureArmed) return;
+    gestureArmed = true;
+    function go(e) {
+      if (e.target && e.target.closest && e.target.closest("#sound")) return;
+      gestureArmed = false;
+      ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { window.removeEventListener(ev, go, true); });
+      if (soundOn && state === "ringing") startRing();
+    }
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { window.addEventListener(ev, go, true); });
+  }
+
+  var soundBtn = document.getElementById("sound");
+  soundBtn.addEventListener("click", function () {
+    if (soundOn && gestureArmed) {          // Ton "an", aber vom Browser noch blockiert
+      gestureArmed = false;
+      ensureAudio();
+      if (state === "ringing") startRing();
+      return;
+    }
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? "ton: an" : "ton: aus";
+    if (soundOn) { ensureAudio(); if (state === "ringing") startRing(); }
+    else stopRing();
+  });
+
+  /* ---------- Ablauf ---------- */
+  var state = "ringing"; // ringing -> typing -> done
+  var typed = 0;
+  var navHovered = false, navPressed = false, navigating = false;
+  var big = document.getElementById("big");
+  var hint = document.getElementById("hint");
+
+  function answer() {
+    if (state !== "ringing") return;
+    stopRing();
+    state = "typing";
+    beep(880, 0, 0.08); beep(1320, 0.1, 0.12);
+    big.classList.add("hide");
+    hint.classList.add("off");
+    if (cursorEl) cursorEl.className = "";
+  }
+
+  function finishTyping() {
+    typed = totalChars;
+    state = "done";
+    updateNavLabel(true);
+  }
+
+  function openPortfolio() {
+    if (navigating) return;
+    navigating = true;
+    navPressed = true;
+    beep(1100, 0, 0.07); beep(1480, 0.07, 0.11);
+    setTimeout(function () { window.location.href = "arbeiten.html"; }, 140);
+  }
+
+  /* ---------- Größe & Position ---------- */
+  var baseX = 0, baseY = 0, baseScale = 1;
+  function resize() {
+    var w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    var wide = camera.aspect > 1.1;
+    camera.position.z = wide ? 13 : 15;
+    camera.updateProjectionMatrix();
+    var visW = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+    baseX = wide ? Math.min(3.8, visW * 0.22) : 0;
+    baseY = wide ? -0.15 : -1.2;
+    baseScale = wide ? 1 : 0.95;
+  }
+  window.addEventListener("resize", resize);
+
+  /* ---------- Maus / Touch & Gefixte Links ---------- */
+  var mx = 0, my = 0;
+  var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  var cursorEl = document.getElementById("cursor");
+  var cursorText = cursorEl ? cursorEl.querySelector("span") : null;
+
+  function hitTest(e, obj) {
+    ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
+    ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    ray.setFromCamera(ndc, camera);
+    return ray.intersectObject(obj, true).length > 0;
+  }
+
+  window.addEventListener("pointermove", function (e) {
+    mx = (e.clientX / window.innerWidth) * 2 - 1;
+    my = (e.clientY / window.innerHeight) * 2 - 1;
+    navHovered = entered && state === "done" && hitTest(e, navGroup);
+    if (!cursorEl) return;
+    cursorEl.style.opacity = 1;
+    cursorEl.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+
+    if (entered && state === "ringing" && hitTest(e, phone)) {
+      cursorEl.className = "big";
+      if (cursorText) cursorText.textContent = "abnehmen";
+    } else if (navHovered) {
+      cursorEl.className = "big";
+      if (cursorText) cursorText.textContent = "arbeiten";
+    } else if (e.target.closest && e.target.closest("a, button")) {
+      cursorEl.className = "link";
+      if (cursorText) cursorText.textContent = "";
+    } else {
+      cursorEl.className = "";
+      if (cursorText) cursorText.textContent = "";
+    }
+  });
+
+  window.addEventListener("pointerdown", function (e) {
+    // Links & Buttons verlinken normal, ohne dass das 3D-Handy dazwischenfunkt
+    if (e.target.closest && e.target.closest("a, button")) return;
+    if (!entered) return;
+
+    if (state === "ringing" && hitTest(e, phone)) answer();
+    else if (state === "typing" && hitTest(e, navGroup)) finishTyping();
+    else if (state === "done" && hitTest(e, navGroup)) openPortfolio();
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (!entered || state !== "done") return;
+    if (e.target && e.target.closest && e.target.closest("a, button")) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openPortfolio();
+    }
+  });
+
+  /* ---------- Animation ---------- */
+  var clock = new THREE.Clock();
+  var cur = { rx: 0.12, ry: -0.4, scale: 1, x: 0, y: 0 };
+
+  function tick() {
+    requestAnimationFrame(tick);
+    var dt = Math.min(clock.getDelta(), 0.05);
+    var t = clock.getElapsedTime();
+
+    var targetRy, targetRx, targetScale, targetX, targetY;
+    var shakeX = 0, shakeZ = 0;
+
+    if (state === "ringing") {
+      targetRy = -0.4 + mx * 0.15;
+      targetRx = 0.12 + my * 0.08;
+      targetScale = 1;
+      targetX = baseX;
+      targetY = baseY;
+
+      var phase = (t - ringBase) % 1.6;
+      if (phase < 1.0 && !reduceMotion) {
+        shakeX = Math.sin(t * 95) * 0.07;
+        shakeZ = Math.sin(t * 75) * 0.06;
+      }
+      drawRinging(t);
+    } else {
+      // Starker Zoom & Fokus exakt auf das Display in der Mitte
+      targetRy = mx * 0.05;
+      targetRx = my * 0.03;
+      targetScale = 2.4; // Extrem nah heran gezoomt!
+      targetX = 0;       // Perfekt zentriert
+      targetY = -1.45;   // Richtet den Fokus genau auf den LCD-Bildschirm aus
+
+      if (state === "typing") {
+        typed += dt * 30;
+        if (typed >= totalChars) finishTyping();
+      }
+      drawTyped(typed, t);
+    }
+    screenTex.needsUpdate = true;
+    var ledOn = state === "ringing" ? Math.floor(t * 4) % 2 === 0 : true;
+    led.material.color.setHex(ledOn ? 0xd58198 : 0x503429);
+
+    var pulse = (state === "done" && !reduceMotion) ? (0.5 + 0.5 * Math.sin(t * 4)) : 0;
+    var navTargetZ = z0 + 0.02 + (navPressed ? -0.025 : (navHovered ? 0.02 : 0));
+    var navTargetScale = navPressed ? 0.96 : (navHovered ? 1.07 : (1 + pulse * 0.035));
+    navGroup.position.z += (navTargetZ - navGroup.position.z) * 0.25;
+    navGroup.scale.setScalar(navGroup.scale.x + (navTargetScale - navGroup.scale.x) * 0.25);
+    navMat.emissive.setHex(navHovered ? 0x3b131c : (state === "done" ? 0x1e090e : 0x000000));
+    navMat.emissiveIntensity = navHovered ? 1 : (0.5 + pulse * 0.7);
+
+    var k = 1 - Math.pow(0.0015, dt);
+    cur.ry += (targetRy - cur.ry) * k;
+    cur.rx += (targetRx - cur.rx) * k;
+    cur.scale += (targetScale - cur.scale) * k;
+    cur.x += (targetX - cur.x) * k;
+    cur.y += (targetY - cur.y) * k;
+
+    phone.rotation.y = cur.ry;
+    phone.rotation.x = cur.rx;
+    phone.rotation.z = shakeZ;
+    phone.position.x = cur.x + shakeX;
+    phone.position.y = cur.y + (reduceMotion ? 0 : Math.sin(t * 1.4) * 0.08);
+    phone.scale.setScalar(cur.scale * baseScale);
+
+    renderer.render(scene, camera);
+  }
+
+  resize();
+  tick();
+  // Eintreten: dieser Klick ist die Geste, die dem Browser den Ton erlaubt
+  var enterEl = document.getElementById("enter");
+  var entered = false;
+  document.getElementById("enterBtn").addEventListener("click", function () {
+    entered = true;
+    enterEl.classList.add("gone");
+    setTimeout(function () { enterEl.style.display = "none"; }, 600);
+    gestureArmed = false;
+    ensureAudio();
+    if (state === "ringing") startRing();
+  });
+
+})();
+</script>
+
+</body>
+</html>
