@@ -22,6 +22,7 @@
   body {
     margin: 0; background: var(--rose); color: var(--coffee);
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    height: 100vh; overflow: hidden;
   }
   a { color: inherit; }
   button { font: inherit; color: inherit; }
@@ -37,10 +38,15 @@
   .bar a { text-decoration: none; }
   .bar a:hover { text-decoration: underline; }
   .bar nav { display: flex; gap: 2rem; }
+  .bar nav a.active { text-decoration: underline; }
+
+  /* ---------- Seitenansicht: Bereiche werden per Navigation gewechselt ---------- */
+  main { height: calc(100vh - 30px); margin-top: 30px; overflow: hidden; }
+  main > .page { height: 100%; }
 
   /* ---------- Split: Vorschau links, Liste rechts ---------- */
   .split {
-    margin-top: 30px; height: calc(100vh - 30px);
+    height: 100%;
     display: grid; grid-template-columns: 1fr 1fr;
     border-bottom: 1px solid var(--coffee);
   }
@@ -121,7 +127,7 @@
   .list .row:hover, .list .row:focus-visible { opacity: 1; background: var(--sand); }
 
   /* ---------- Über mich / Kontakt ---------- */
-  .section { padding: 4rem 1.5rem; border-bottom: 1px solid var(--coffee); }
+  .section { height: 100%; overflow-y: auto; padding: 4rem 1.5rem; border-bottom: 1px solid var(--coffee); }
   .section h2 {
     margin: 0 0 2rem; font-weight: 500; letter-spacing: -0.04em; line-height: .95;
     font-size: clamp(2.4rem, 5vw, 5rem);
@@ -220,7 +226,7 @@
   }
 
   @media (max-width: 800px) {
-    .split { grid-template-columns: 1fr; height: auto; }
+    .split { grid-template-columns: 1fr; height: 100%; overflow-y: auto; }
     .preview { display: none; }
     .index { height: auto; overflow: visible; }
     .index-head { top: 30px; }
@@ -239,15 +245,15 @@
 <div class="bar">
   <a href="index.html">AMIRA</a>
   <nav aria-label="Hauptnavigation">
-    <a href="#arbeiten">Arbeiten</a>
-    <a href="#ueber-mich">Über mich</a>
-    <a href="#lebenslauf">Lebenslauf</a>
-    <a href="#kontakt">Kontakt</a>
+    <a href="#arbeiten" data-page="arbeiten">Arbeiten</a>
+    <a href="#ueber-mich" data-page="ueber-mich">Über mich</a>
+    <a href="#lebenslauf" data-page="lebenslauf">Lebenslauf</a>
+    <a href="#kontakt" data-page="kontakt">Kontakt</a>
   </nav>
 </div>
 
 <main>
-  <section class="split" id="arbeiten">
+  <section class="split page" id="arbeiten">
     <div class="preview" id="preview" aria-hidden="true">
       <span class="empty" id="empty">hover over project »</span>
     </div>
@@ -269,7 +275,7 @@
     </div>
   </section>
 
-  <section class="section" id="ueber-mich">
+  <section class="section page" id="ueber-mich" hidden>
     <h2>Über mich</h2>
     <div class="about-grid">
       <div>
@@ -284,7 +290,7 @@
     </div>
   </section>
 
-  <section class="section" id="lebenslauf">
+  <section class="section page" id="lebenslauf" hidden>
     <h2>Lebenslauf</h2>
 
     <div class="cv-block">
@@ -361,12 +367,11 @@
     </div>
 
     <p class="cv-actions">
-      <a class="cv-btn is-off" id="cv-btn" href="assets/documents/lebenslauf_amiranaaiyess_2026.pdf" download aria-disabled="true">Lebenslauf als PDF herunterladen</a>
-      <span class="cv-note" id="cv-note">kommt bald</span>
+      <a class="cv-btn" id="cv-btn" href="assets/documents/lebenslauf_amiranaaiyess_2026.pdf" download>Lebenslauf als PDF herunterladen</a>
     </p>
   </section>
 
-  <section class="section" id="kontakt">
+  <section class="section page" id="kontakt" hidden>
     <h2>Kontakt</h2>
     <a class="mail" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
     <div class="links">
@@ -375,7 +380,7 @@
     </div>
   </section>
 
-  <section id="impressum">
+  <section id="impressum" hidden>
     <h2>Impressum</h2>
     <p>Angaben gemäß § 5 DDG</p>
     <p>Amira Naaiyess<br>Elsenstr. 5<br>12435 Berlin Treptow</p>
@@ -905,6 +910,30 @@
 })();
 </script>
 
+<script>
+/* Navigation als separate Seitenansichten */
+(function () {
+  var allowed = ["arbeiten", "ueber-mich", "lebenslauf", "kontakt"];
+  var pages = Array.prototype.slice.call(document.querySelectorAll("main > .page"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".bar nav a[data-page]"));
+
+  function showPage(id) {
+    if (allowed.indexOf(id) === -1) id = "arbeiten";
+    pages.forEach(function (page) { page.hidden = page.id !== id; });
+    links.forEach(function (link) {
+      var active = link.getAttribute("data-page") === id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function route() { showPage(window.location.hash.replace("#", "")); }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
 
 <script>
 /* Lange Projekttitel als nahtlose Endlosschleife */
