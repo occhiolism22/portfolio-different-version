@@ -107,8 +107,12 @@
   .about-entry small { display: block; margin-top: .2rem; color: rgba(0,0,0,.65); font-size: .75rem; }
   .about-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
   .about-tags span { padding: .35rem .6rem; border: 1px solid var(--coffee); background: var(--pinky); font-size: .78rem; }
-  .about-tags.tools span:nth-child(even) { background: var(--teal); }
-  .about-tags.fields span:nth-child(odd) { background: var(--sand); }
+  .about-tags.tools .tool-indesign { background: var(--pinky); }
+  .about-tags.tools .tool-photoshop { background: #a0ddec; }
+  .about-tags.tools .tool-blender { background: #f2c276; }
+  .about-tags.tools .tool-davinci { background: var(--teal); }
+  .about-media-heading { margin-top: 1.5rem !important; }
+  .about-tags.fields span { background: var(--pinky); }
   .section p { max-width: 38em; margin: 0 0 1em; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; }
   .mail { font-size: clamp(1.4rem, 4.4vw, 3.5rem); font-weight: 500; letter-spacing: -0.045em; overflow-wrap: anywhere; text-decoration: none; }
   .mail:hover { color: var(--rosewood); }
@@ -145,26 +149,6 @@
   .project-field h3 { margin: 0 0 .35rem; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
   .project-field p { margin: 0; font-size: 1rem; line-height: 1.45; }
   .d-extra { padding: 0 1.5rem 3rem; display: grid; gap: 1rem; }
-
-  /* ---------- Lebenslauf ---------- */
-  .cv-block { margin-bottom: 3.5rem; max-width: 62rem; }
-  .cv-block h3 { margin: 0 0 1rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-size: clamp(1.8rem, 3.4vw, 3.2rem); }
-  .cv-block h4 { margin: 2rem 0 .5rem; font-size: .8rem; font-weight: 500; text-transform: uppercase; }
-  .cv-row { display: grid; grid-template-columns: 11rem 1fr; gap: .4rem 1.5rem; padding: .8rem 0; border-top: 1px solid var(--coffee); }
-  .cv-row:last-child { border-bottom: 1px solid var(--coffee); }
-  .cv-row .when { font-size: .85rem; font-weight: 500; text-transform: uppercase; padding-top: .35rem; }
-  .cv-row .what { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
-  .cv-row .what small { display: block; margin-top: .3rem; font-size: 1rem; line-height: 1.35; }
-  .cv-row .what a:hover { color: var(--rosewood); }
-  .cv-actions { margin: 0; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; max-width: none; }
-  .cv-btn {
-    display: inline-block; padding: .6rem 1.4rem; text-decoration: none;
-    border: 2px solid var(--coffee); border-radius: 999px; background: var(--sand);
-    font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em;
-  }
-  .cv-btn:hover { background: var(--ebony); color: var(--rose); }
-  .cv-btn.is-off { background: none; border-style: dashed; pointer-events: none; }
-  .cv-note { font-size: 1rem; }
 
   /* ---------- Magazin zum Durchblättern ---------- */
   .detail-body.wide { grid-template-columns: minmax(0, 1fr); }
@@ -232,7 +216,6 @@
     .about-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flip-overview-spreads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .cv-row { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .bar { height: auto; min-height: 46px; padding: .6rem 1rem; align-items: flex-start; }
@@ -257,7 +240,6 @@
     <a href="#arbeiten" data-page="arbeiten" data-i18n="navWorks">Arbeiten</a>
     <a href="#archiv" data-page="archiv" data-i18n="navArchive">Archiv</a>
     <a href="#ueber-mich" data-page="ueber-mich" data-i18n="navAbout">Über mich</a>
-    <a href="#lebenslauf" data-page="lebenslauf" data-i18n="navResume">Lebenslauf</a>
     <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
   </nav>
 </header>
@@ -340,98 +322,25 @@
             <div class="about-entry"><strong>Paradigm Capital</strong><span data-i18n="cvMarketing">Praktikum Marketing</span><small>10/2021 – 04/2022</small></div>
           </section>
           <section>
-            <h3 data-i18n="aboutToolsMedia">Tools &amp; Medien</h3>
+            <h3 data-i18n="aboutTools">Tools</h3>
             <div class="about-tags tools">
-              <span>InDesign</span><span>Photoshop</span><span>Blender</span><span>DaVinci Resolve</span>
+              <span class="tool-indesign">InDesign</span>
+              <span class="tool-photoshop">Photoshop</span>
+              <span class="tool-blender">Blender</span>
+              <span class="tool-davinci">DaVinci Resolve</span>
             </div>
+            <h3 class="about-media-heading" data-i18n="aboutMedia">Medien</h3>
             <div class="about-tags fields">
-              <span data-i18n="disciplineEditorial">Editorial Design</span><span data-i18n="disciplineCollage">Collage &amp; Mixed Media</span><span data-i18n="profilePhotography">Fotografie</span><span data-i18n="film">Film</span><span data-i18n="discipline3D">3D &amp; Blender</span>
+              <span data-i18n="disciplineEditorial">Editorial Design</span>
+              <span data-i18n="disciplineCollage">Collage &amp; Mixed Media</span>
+              <span data-i18n="profilePhotography">Fotografie</span>
+              <span data-i18n="film">Film</span>
+              <span data-i18n="aboutMedia3D">3D</span>
             </div>
           </section>
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="section page" id="lebenslauf" hidden>
-    <h2 data-i18n="resumeTitle">Lebenslauf</h2>
-
-    <div class="cv-block">
-      <h3 data-i18n="education">Bildung</h3>
-      <div class="cv-row"><span class="when" data-i18n="cvSinceHtw">seit 10/2025</span><span class="what"><strong>HTW Berlin</strong> – <span data-i18n="cvHtw">Kommunikationsdesign</span></span></div>
-      <div class="cv-row"><span class="when">10/2024 – 09/2025</span><span class="what"><strong>Hochschule RheinMain</strong> – <span data-i18n="cvRheinMain">Kommunikationsdesign</span></span></div>
-      <div class="cv-row"><span class="when">02/2024 – 06/2024</span><span class="what" data-i18n="cvArtCourse">Mappen- und Kunstkurs im Studio Zeiler, München</span></div>
-      <div class="cv-row"><span class="when">06/2020</span><span class="what"><strong>Gymnasium Grünwald</strong> – <span data-i18n="cvAbitur">Allgemeines Abitur</span></span></div>
-    </div>
-
-    <div class="cv-block">
-      <h3 data-i18n="experience">Erfahrung</h3>
-
-      <h4 data-i18n="creativeWork">Film, Kreatives und Praktikum</h4>
-      <div class="cv-row">
-        <span class="when" data-i18n="cvSinceFilm">seit 04/2026</span>
-        <span class="what"><span data-i18n="cvFilmGroup">Filmgruppe, jeden Freitag – Aufnahmeleiterin und Postproduction</span>
-          <small data-i18n="cvFilmGroupDesc">Zuständig für Aufnahmeleitung sowie Schnitt und Color Grading. In der Gruppe probieren wir außerdem Schauspiel, Regie, Kamera und Produktion aus. Aktuell entwickeln wir gemeinsam einen Film.</small></span>
-      </div>
-      <div class="cv-row">
-        <span class="when">05/2022 – 09/2024</span>
-        <span class="what"><strong data-i18n="cvEvents">Events, Führung und Promotion</strong>
-          <small data-i18n="cvEventsDesc">Tourguide Bavaria Filmstadt · Spielleiterin im Escape Room „Smart Room“ · Promoterin bei Direct Result. Gruppen anleiten, Geschichten erzählen und vor Publikum sprechen.</small></span>
-      </div>
-      <div class="cv-row">
-        <span class="when">10/2021 – 04/2022</span>
-        <span class="what" data-i18n="cvMarketing">Praktikum Marketing bei Paradigm Capital</span>
-      </div>
-
-      <h4 data-i18n="otherJobs">Weitere Jobs</h4>
-      <div class="cv-row">
-        <span class="when" data-i18n="cvSinceHospitality">seit 09/2019</span>
-        <span class="what"><strong data-i18n="cvHospitality">Service in der Gastronomie</strong>
-          <small data-i18n="cvHospitalityDesc">Schwiliko Restaurant · Pizzaiolo · Baraka Restaurant · Restaurant Agadir · L’Osteria am Gasteig · Waitersclub. Teamarbeit unter Zeitdruck, mehrsprachiger Gästekontakt und Spontanität.</small></span>
-      </div>
-      <div class="cv-row">
-        <span class="when">10/2017 – 01/2025</span>
-        <span class="what"><strong data-i18n="cvRetail">Verkauf und Aushilfen</strong>
-          <small data-i18n="cvRetailDesc">Søstrene Grene · Velomax · denns Biomarkt · Edeka · Bäckerei Hauer. Kundenkontakt und Verlässlichkeit.</small></span>
-      </div>
-    </div>
-
-    <div class="cv-block">
-      <h3 data-i18n="skills">Kenntnisse</h3>
-      <div class="cv-row">
-        <span class="when" data-i18n="programs">Programme</span>
-        <span class="what">Blender, DaVinci Resolve, Photoshop, InDesign</span>
-      </div>
-      <div class="cv-row">
-        <span class="when" data-i18n="aiTools">KI-Tools</span>
-        <span class="what"><span data-i18n="aiNames">Claude und Adobe Firefly</span>
-          <small data-i18n="cvAiDesc">Für erste Visualisierungen, wenn wenig Zeit ist, das Bild aus meinem Kopf in Blender umzusetzen.</small></span>
-      </div>
-      <div class="cv-row">
-        <span class="when" data-i18n="languages">Sprachen</span>
-        <span class="what" data-i18n="cvLanguages">Deutsch, Darija (marokkanischer Dialekt) und irakisches Arabisch (Muttersprachen) · Englisch (C1) · Französisch (B2)</span>
-      </div>
-    </div>
-
-    <div class="cv-block">
-      <h3 data-i18n="interests">Interessen</h3>
-      <div class="cv-row">
-        <span class="when" data-i18n="film">Film</span>
-        <span class="what" data-i18n="cvFilmInterest">Filmgruppe · Kurzfilm-AG während der Schulzeit</span>
-      </div>
-      <div class="cv-row">
-        <span class="when" data-i18n="mixedMedia">Mixed Media</span>
-        <span class="what" data-i18n="cvMixedMedia">Aquarell und Ölpastellkreide</span>
-      </div>
-      <div class="cv-row">
-        <span class="when" data-i18n="collage">Collage</span>
-        <span class="what" data-i18n="cvCollage">Analog und digital, für Videoprojekte, Posterdesign und Editorial</span>
-      </div>
-    </div>
-
-    <p class="cv-actions">
-      <a class="cv-btn" id="cv-btn" href="assets/documents/lebenslauf_amiranaaiyess_2026.pdf" download data-i18n="downloadResume">Lebenslauf als PDF herunterladen</a>
-    </p>
   </section>
 
   <section id="impressum" hidden>
@@ -956,7 +865,7 @@
 <script>
 /* Navigation als separate Seitenansichten */
 (function () {
-  var allowed = ["arbeiten", "archiv", "ueber-mich", "lebenslauf"];
+  var allowed = ["arbeiten", "archiv", "ueber-mich"];
   var pages = Array.prototype.slice.call(document.querySelectorAll("main > .page"));
   var links = Array.prototype.slice.call(document.querySelectorAll(".bar nav a[data-page]"));
 
@@ -976,6 +885,7 @@
 
   function route() {
     var hash = window.location.hash.slice(1);
+    if (hash === "lebenslauf") hash = "ueber-mich";
     if (hash.indexOf("project-") === 0) {
       showPage("arbeiten");
       window.openPortfolioProject(hash.slice(8));
