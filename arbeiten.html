@@ -9,13 +9,13 @@
 <style>
   :root {
     --coffee: #000000;     /* Shadow Black */
-    --ebony: #652624;      /* Brick Red */
-    --rosewood: #dc141c;   /* Fire Truck Red */
-    --sand: #d2f078;       /* Electric Neon */
+    --ebony: #123c2e;      /* Deep Green */
+    --rosewood: #e83e8c;   /* Pink */
+    --sand: #f8dce8;       /* Light Pink */
     --rose: #ffffff;
     --paper: #ffffff;
-    --pinky: #f9d1df;      /* Pinky Skin */
-    --teal: #a0b5b6;       /* Reductive Teal */
+    --pinky: #fceaf1;
+    --teal: #123c2e;
   }
 
   * { box-sizing: border-box; }
@@ -62,10 +62,10 @@
     padding: .45rem .8rem; font-size: .85rem; font-weight: 500; cursor: pointer;
     transition: background .2s, color .2s;
   }
-  .filter-btn:hover, .filter-btn.active { background: var(--coffee); color: var(--rose); }
+  .filter-btn:hover, .filter-btn.active { background: var(--teal); color: var(--rose); }
   .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
   .work-card { display: block; min-width: 0; padding: 0; border: 1px solid var(--coffee); background: var(--rose); text-align: left; color: inherit; cursor: pointer; }
-  .work-card:hover, .work-card:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+  .work-card:hover, .work-card:focus-visible { outline: 2px solid var(--rosewood); outline-offset: -2px; }
   .work-card img { display: block; width: 100%; aspect-ratio: 1.35; object-fit: cover; background: #f4f4f4; }
   .work-card-copy { display: block; padding: .9rem 1rem 1rem; }
   .work-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .72rem; text-transform: uppercase; font-weight: 600; letter-spacing: .04em; }
@@ -73,7 +73,12 @@
   .work-summary { display: block; margin-top: .55rem; font-size: .95rem; line-height: 1.4; max-width: 40em; }
   .is-hidden { display: none !important; }
   .archive-gallery[hidden] { display: none; }
-  .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .archive-gallery { margin-bottom: 2rem; }
+  .archive-gallery-title { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 500; letter-spacing: -.03em; }
+  .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .archive-item { min-width: 0; margin: 0; border: 1px solid var(--coffee); background: var(--rose); }
+  .archive-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--pinky); }
+  .archive-item figcaption { padding: .5rem .6rem; border-top: 1px solid var(--coffee); font-size: .78rem; line-height: 1.3; }
   .archive-empty { margin: 0; color: rgba(0, 0, 0, .65); font-size: .95rem; }
 
   /* ---------- Über mich / Kontakt ---------- */
@@ -83,7 +88,7 @@
     font-size: clamp(2.4rem, 5vw, 5rem);
   }
   .about-layout { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 5rem); max-width: 1500px; margin: 0 auto; align-items: start; }
-  .about-profile { padding: 1rem; border: 1px solid var(--coffee); background: #fff; box-shadow: .45rem .45rem 0 rgba(220,20,28,.16); transform: rotate(-1deg); }
+  .about-profile { padding: 1rem; border: 1px solid var(--coffee); background: #fff; box-shadow: .45rem .45rem 0 rgba(232,62,140,.16); transform: rotate(-1deg); }
   .profile-label { display: block; margin-bottom: .8rem; padding: .45rem .65rem; border: 1px solid var(--coffee); background: var(--pinky); font-family: Georgia, serif; font-size: 1rem; font-style: italic; text-align: center; }
   .profile-image { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; border: 1px solid var(--coffee); }
   .profile-facts { margin: 1rem 0; display: grid; gap: .55rem; }
@@ -107,10 +112,10 @@
   .about-entry small { display: block; margin-top: .2rem; color: rgba(0,0,0,.65); font-size: .75rem; }
   .about-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
   .about-tags span { padding: .35rem .6rem; border: 1px solid var(--coffee); background: var(--pinky); font-size: .78rem; }
-  .about-tags.tools .tool-indesign { background: var(--pinky); }
-  .about-tags.tools .tool-photoshop { background: #a0ddec; }
-  .about-tags.tools .tool-blender { background: #f2c276; }
-  .about-tags.tools .tool-davinci { background: var(--teal); }
+  .about-tags.tools .tool-indesign { background: var(--sand); }
+  .about-tags.tools .tool-photoshop { background: var(--pinky); }
+  .about-tags.tools .tool-blender { background: var(--teal); color: #fff; }
+  .about-tags.tools .tool-davinci { background: var(--rosewood); }
   .about-media-heading { margin-top: 1.5rem !important; }
   .about-tags.fields span { background: var(--pinky); }
   .section p { max-width: 38em; margin: 0 0 1em; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; }
@@ -224,6 +229,7 @@
     main { height: calc(100dvh - 46px); margin-top: 46px; }
     .page-head { align-items: flex-start; flex-direction: column; gap: 1rem; }
     .work-grid { grid-template-columns: 1fr; }
+    .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .detail-bar { padding: 0 1rem; }
     .about-layout { grid-template-columns: 1fr; }
     .about-profile { max-width: 20rem; margin: 0 auto 1rem; transform: none; }
@@ -265,20 +271,36 @@
       </div>
     </div>
     <div class="filter-bar" id="archive-categories" data-i18n-aria-label="archiveCategories" aria-label="Archivkategorien">
-      <button type="button" class="filter-btn active" data-category="photography" aria-pressed="true" data-i18n="archivePhotography">Fotografie</button>
+      <button type="button" class="filter-btn active" data-category="all" aria-pressed="true" data-i18n="archiveAll">Alles</button>
+      <button type="button" class="filter-btn" data-category="photography" aria-pressed="false" data-i18n="archivePhotography">Fotografie</button>
       <button type="button" class="filter-btn" data-category="visual" aria-pressed="false" data-i18n="archiveVisual">Visuelle Experimente</button>
       <button type="button" class="filter-btn" data-category="blender" aria-pressed="false" data-i18n="archiveBlender">Blender-Experimente</button>
+      <button type="button" class="filter-btn" data-category="poster" aria-pressed="false" data-i18n="archivePosters">Poster</button>
+      <button type="button" class="filter-btn" data-category="album-covers" aria-pressed="false" data-i18n="archiveAlbumCovers">Albumcover</button>
     </div>
     <section class="archive-gallery" data-gallery="photography">
+      <h2 class="archive-gallery-title" data-i18n="archivePhotography">Fotografie</h2>
       <p class="archive-empty" data-i18n="archiveEmptyPhotography">Weitere Fotografien folgen hier.</p>
       <div class="archive-grid"></div>
     </section>
-    <section class="archive-gallery" data-gallery="visual" hidden>
+    <section class="archive-gallery" data-gallery="visual">
+      <h2 class="archive-gallery-title" data-i18n="archiveVisual">Visuelle Experimente</h2>
       <p class="archive-empty" data-i18n="archiveEmptyVisual">Weitere visuelle Experimente folgen hier.</p>
       <div class="archive-grid"></div>
     </section>
-    <section class="archive-gallery" data-gallery="blender" hidden>
+    <section class="archive-gallery" data-gallery="blender">
+      <h2 class="archive-gallery-title" data-i18n="archiveBlender">Blender-Experimente</h2>
       <p class="archive-empty" data-i18n="archiveEmptyBlender">Weitere Blender-Experimente folgen hier.</p>
+      <div class="archive-grid"></div>
+    </section>
+    <section class="archive-gallery" data-gallery="poster">
+      <h2 class="archive-gallery-title" data-i18n="archivePosters">Poster</h2>
+      <p class="archive-empty" data-i18n="archiveEmptyPosters">Weitere Poster kommen hierhin.</p>
+      <div class="archive-grid"></div>
+    </section>
+    <section class="archive-gallery" data-gallery="album-covers">
+      <h2 class="archive-gallery-title" data-i18n="archiveAlbumCovers">Albumcover</h2>
+      <p class="archive-empty" data-i18n="archiveEmptyAlbumCovers">Weitere Albumcover kommen hierhin.</p>
       <div class="archive-grid"></div>
     </section>
   </section>
@@ -428,6 +450,34 @@
     });
   }
 
+  function renderArchive() {
+    var galleries = {};
+    document.querySelectorAll(".archive-gallery").forEach(function (gallery) {
+      galleries[gallery.getAttribute("data-gallery")] = gallery;
+      gallery.querySelector(".archive-grid").innerHTML = "";
+    });
+    window.ARCHIVE_ITEMS.forEach(function (item) {
+      var gallery = galleries[item.category];
+      if (!gallery) throw new Error("Unknown archive category: " + item.category);
+      var figure = document.createElement("figure");
+      figure.className = "archive-item";
+      var image = document.createElement("img");
+      image.src = item.src;
+      image.alt = localize(item.title);
+      image.loading = "lazy";
+      image.decoding = "async";
+      var caption = document.createElement("figcaption");
+      caption.textContent = localize(item.title);
+      figure.appendChild(image);
+      figure.appendChild(caption);
+      gallery.querySelector(".archive-grid").appendChild(figure);
+    });
+    document.querySelectorAll(".archive-gallery").forEach(function (gallery) {
+      var empty = gallery.querySelector(".archive-empty");
+      empty.hidden = gallery.querySelector(".archive-grid").children.length > 0;
+    });
+  }
+
   archiveCategories.querySelectorAll("[data-category]").forEach(function (button) {
     button.addEventListener("click", function () {
       var category = button.getAttribute("data-category");
@@ -437,13 +487,15 @@
         item.setAttribute("aria-pressed", active ? "true" : "false");
       });
       document.querySelectorAll(".archive-gallery").forEach(function (gallery) {
-        gallery.hidden = gallery.getAttribute("data-gallery") !== category;
+        gallery.hidden = category !== "all" && gallery.getAttribute("data-gallery") !== category;
       });
     });
   });
 
+  renderArchive();
   renderProjects();
   document.addEventListener("site:languagechange", function () {
+    renderArchive();
     renderProjects();
     if (activeProjectIndex !== null && !detail.hidden) openDetail(activeProjectIndex, lastFocus, false);
   });

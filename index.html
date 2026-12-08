@@ -8,12 +8,12 @@
 <style>
   :root {
     --coffee: #000000;     /* Shadow Black */
-    --ebony: #652624;      /* Brick Red */
-    --rosewood: #dc141c;   /* Fire Truck Red */
-    --sand: #d2f078;       /* Electric Neon */
+    --ebony: #123c2e;      /* Deep Green */
+    --rosewood: #e83e8c;   /* Pink */
+    --sand: #f8dce8;       /* Light Pink */
     --rose: #ffffff;
-    --pinky: #f9d1df;      /* Pinky Skin */
-    --teal: #a0b5b6;       /* Reductive Teal */
+    --pinky: #fceaf1;
+    --teal: #123c2e;
   }
 
   * { box-sizing: border-box; }
@@ -247,10 +247,10 @@
     return new THREE.MeshPhongMaterial({ color: color, shininess: 70, specular: 0x555555 });
   }
 
-  var shellMat = phong(0xdc141c);   // Fire Truck Red
-  var darkMat  = phong(0x000000);   // Shadow Black
-  var navMat   = phong(0x000000);   // Shadow Black
-  var keyMat   = phong(0xffffff);   // White
+  var shellMat = phong(0xe83e8c);   // Pink
+  var darkMat  = phong(0x123c2e);   // Deep Green
+  var navMat   = phong(0x123c2e);   // Deep Green
+  var keyMat   = phong(0xfceaf1);   // Light Pink
 
   /* ---------- Klassisches Nokia Handy ---------- */
   var phone = new THREE.Group();
@@ -284,7 +284,7 @@
   /* Anruf-Lämpchen */
   var led = new THREE.Mesh(
     new THREE.SphereGeometry(0.075, 20, 20),
-    new THREE.MeshBasicMaterial({ color: 0xdc141c })
+    new THREE.MeshBasicMaterial({ color: 0xe83e8c })
   );
   led.position.set(0.72, 2.0, z0 + 0.04);
   phone.add(led);
@@ -359,7 +359,7 @@
   }
 
   /* ---------- Display-Inhalte ---------- */
-  var INK = "#000000", LCD = "#d2f078";
+  var INK = "#000000", LCD = "#f8dce8";
   var FONT = '"Courier New", Courier, monospace';
 
   function lcdBase() {
@@ -720,14 +720,14 @@
     }
     screenTex.needsUpdate = true;
     var ledOn = state === "ringing" ? Math.floor(t * 4) % 2 === 0 : true;
-    led.material.color.setHex(ledOn ? 0xdc141c : 0x000000);
+    led.material.color.setHex(ledOn ? 0xe83e8c : 0x000000);
 
     var pulse = (state === "done" && !reduceMotion) ? (0.5 + 0.5 * Math.sin(t * 4)) : 0;
     var navTargetZ = z0 + 0.02 + (navPressed ? -0.025 : (navHovered ? 0.02 : 0));
     var navTargetScale = navPressed ? 0.96 : (navHovered ? 1.07 : (1 + pulse * 0.035));
     navGroup.position.z += (navTargetZ - navGroup.position.z) * 0.25;
     navGroup.scale.setScalar(navGroup.scale.x + (navTargetScale - navGroup.scale.x) * 0.25);
-    navMat.emissive.setHex(navHovered ? 0x3b131c : (state === "done" ? 0x1e090e : 0x000000));
+    navMat.emissive.setHex(navHovered ? 0x1c634b : (state === "done" ? 0x0d2a20 : 0x000000));
     navMat.emissiveIntensity = navHovered ? 1 : (0.5 + pulse * 0.7);
 
     var k = 1 - Math.pow(0.0015, dt);

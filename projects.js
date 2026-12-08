@@ -139,4 +139,32 @@
       media: { video: "assets/videos/juniorintro.mp4" }
     }
   ];
+
+  window.ARCHIVE_ITEMS = [];
+  function addArchiveSeries(category, title, sourcePrefix, count) {
+    for (var index = 1; index <= count; index++) {
+      var number = ("0" + index).slice(-2);
+      window.ARCHIVE_ITEMS.push({
+        category: category,
+        title: { de: title + " " + number, en: title + " " + number },
+        src: "assets/images/archive/" + sourcePrefix + number + ".jpg"
+      });
+    }
+  }
+
+  addArchiveSeries("photography", "Die Verwandlung", "photo-verwandlung-", 12);
+  addArchiveSeries("visual", "Briefe an Milena", "photo-briefe-", 12);
+  addArchiveSeries("blender", "Star", "blender-star-", 7);
+  addArchiveSeries("blender", "Ornaments", "blender-ornaments-", 16);
+  addArchiveSeries("blender", "Gothic Window", "blender-gothic-window-", 4);
+  addArchiveSeries("blender", "Button Start", "blender-button-start-", 1);
+  addArchiveSeries("blender", "Martini Matcha", "blender-martini-matcha-", 2);
+  addArchiveSeries("blender", "While U Were Gone", "blender-while-u-were-gone-", 5);
+  window.ARCHIVE_ITEMS.push(
+    { category: "visual", title: { de: "Illusion", en: "Illusion" }, src: "assets/images/archive/visual-illusion-01.jpg" },
+    { category: "poster", title: { de: "WeHear You – Poster", en: "WeHear You – Poster" }, src: "assets/images/archive/visual-wehear-01.jpg" },
+    { category: "album-covers", title: { de: "Albumcover – Entwurf 1", en: "Album cover – Draft 1" }, src: "assets/images/archive/visual-album-01.jpg" },
+    { category: "album-covers", title: { de: "Albumcover – Entwurf 2", en: "Album cover – Draft 2" }, src: "assets/images/archive/visual-album-02.jpg" },
+    { category: "album-covers", title: { de: "Jorja Smith – Albumcover", en: "Jorja Smith – Album cover" }, src: "assets/images/archive/album-cover-jorja.jpg" }
+  );
 })();
