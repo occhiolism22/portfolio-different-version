@@ -8,7 +8,7 @@
 
 <style>
   :root {
-    --coffee: #2d1812;     /* Shadow Black */
+    --coffee: #000000;     /* Shadow Black */
     --ebony: #652624;      /* Brick Red */
     --rosewood: #dc141c;   /* Fire Truck Red */
     --sand: #d2f078;       /* Electric Neon */
@@ -74,7 +74,7 @@
   .is-hidden { display: none !important; }
   .archive-gallery[hidden] { display: none; }
   .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-  .archive-empty { margin: 0; color: rgba(45, 24, 18, .65); font-size: .95rem; }
+  .archive-empty { margin: 0; color: rgba(0, 0, 0, .65); font-size: .95rem; }
 
   /* ---------- Über mich / Kontakt ---------- */
   .section { height: 100%; overflow-y: auto; padding: 4rem 1.5rem; border-bottom: 1px solid var(--coffee); }
@@ -82,10 +82,36 @@
     margin: 0 0 2rem; font-weight: 500; letter-spacing: -0.04em; line-height: .95;
     font-size: clamp(2.4rem, 5vw, 5rem);
   }
-  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem 4rem; }
+  .about-layout { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 5rem); max-width: 1500px; margin: 0 auto; align-items: start; }
+  .about-profile { padding: 1rem; border: 1px solid var(--coffee); background: #fff; box-shadow: .45rem .45rem 0 rgba(220,20,28,.16); transform: rotate(-1deg); }
+  .profile-label { display: block; margin-bottom: .8rem; padding: .45rem .65rem; border: 1px solid var(--coffee); background: var(--pinky); font-family: Georgia, serif; font-size: 1rem; font-style: italic; text-align: center; }
+  .profile-image { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; border: 1px solid var(--coffee); }
+  .profile-facts { margin: 1rem 0; display: grid; gap: .55rem; }
+  .profile-fact { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .5rem; font-size: .76rem; line-height: 1.35; }
+  .profile-fact dt { font-weight: 700; text-transform: uppercase; }
+  .profile-fact dd { margin: 0; overflow-wrap: anywhere; }
+  .profile-links { display: grid; gap: .4rem; font-size: .8rem; }
+  .profile-links a { width: fit-content; text-decoration: none; }
+  .profile-links a:hover { color: var(--rosewood); }
+  .about-main { min-width: 0; }
+  .about-main .about-greeting { margin: 0 0 1.3rem; font-size: clamp(3rem, 7vw, 7rem); line-height: .88; font-weight: 600; letter-spacing: -.075em; }
+  .about-main .about-greeting em { color: var(--rosewood); font-family: Georgia, serif; font-weight: 400; }
+  .about-main .about-intro p { max-width: 54em; margin: 0 0 1rem; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.5; }
+  .about-intro .about-quote { padding-left: 1rem; border-left: 2px solid var(--rosewood); }
+  .about-download { display: inline-block; margin: .4rem 0 2.5rem; padding: .65rem 1rem; border: 1px solid var(--coffee); background: var(--sand); font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .about-download:hover { background: var(--rosewood); color: #fff; }
+  .about-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,.2); }
+  .about-columns h3 { margin: 0 0 1rem; font-size: 1rem; }
+  .about-entry { margin-bottom: 1rem; font-size: .88rem; line-height: 1.35; }
+  .about-entry strong, .about-entry span { display: block; }
+  .about-entry small { display: block; margin-top: .2rem; color: rgba(0,0,0,.65); font-size: .75rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+  .about-tags span { padding: .35rem .6rem; border: 1px solid var(--coffee); background: var(--pinky); font-size: .78rem; }
+  .about-tags.tools span:nth-child(even) { background: var(--teal); }
+  .about-tags.fields span:nth-child(odd) { background: var(--sand); }
   .section p { max-width: 38em; margin: 0 0 1em; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; }
   .mail { font-size: clamp(1.4rem, 4.4vw, 3.5rem); font-weight: 500; letter-spacing: -0.045em; overflow-wrap: anywhere; text-decoration: none; }
-  .mail:hover { color: var(--ebony); }
+  .mail:hover { color: var(--rosewood); }
   .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 1.4rem; letter-spacing: -0.02em; }
 
   #impressum { padding: 3rem 1.5rem 4rem; }
@@ -108,11 +134,11 @@
     display: grid; grid-template-columns: 2fr 1fr; gap: 2rem 2.5rem;
     padding: 1.5rem clamp(1.25rem, 4vw, 4rem); align-items: start;
   }
-  .d-media { aspect-ratio: 16 / 9; background: rgba(45, 24, 18, .08); display: flex; justify-content: center; align-items: center; }
+  .d-media { aspect-ratio: 16 / 9; background: rgba(0, 0, 0, .08); display: flex; justify-content: center; align-items: center; }
   .d-media.is-image { aspect-ratio: auto; background: none; }
   .d-media iframe { width: 100%; height: 100%; border: 0; display: block; }
   .d-media img, .d-extra img { width: 100%; display: block; }
-  .d-media .none { height: 100%; display: grid; place-items: center; color: rgba(45,24,18,.5); }
+  .d-media .none { height: 100%; display: grid; place-items: center; color: rgba(0,0,0,.5); }
   .d-text h2 { margin: 0 0 .6rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-size: clamp(2rem, 3.6vw, 3.6rem); }
   .d-meta { display: inline-block; margin: 0 0 1.5rem; padding: .2rem .6rem; font-size: .85rem; text-transform: uppercase; background: var(--sand); border: 1px solid var(--coffee); border-radius: 999px; }
   .d-desc { margin: 0; display: grid; gap: 1.2rem; max-width: 34em; }
@@ -129,7 +155,7 @@
   .cv-row .when { font-size: .85rem; font-weight: 500; text-transform: uppercase; padding-top: .35rem; }
   .cv-row .what { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
   .cv-row .what small { display: block; margin-top: .3rem; font-size: 1rem; line-height: 1.35; }
-  .cv-row .what a:hover { color: var(--ebony); }
+  .cv-row .what a:hover { color: var(--rosewood); }
   .cv-actions { margin: 0; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; max-width: none; }
   .cv-btn {
     display: inline-block; padding: .6rem 1.4rem; text-decoration: none;
@@ -149,7 +175,7 @@
   .flip-book { max-width: 100%; margin: 0 auto; }
   .flip-book .page { background: #fff; overflow: hidden; }
   .flip-book .pg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-repeat: no-repeat; }
-  .flip-msg { padding: 3rem 1rem; text-align: center; color: rgba(45, 24, 18, .7); }
+  .flip-msg { padding: 3rem 1rem; text-align: center; color: rgba(0, 0, 0, .7); }
   .flip-nav { position: absolute; top: 0; z-index: 5; width: 50%; height: 100%; padding: 0; border: 0; background: transparent; opacity: 0; cursor: none; }
   .flip-nav:focus-visible { opacity: .06; outline: 3px solid var(--rosewood); }
   .flip-prev { left: 0; }
@@ -162,11 +188,11 @@
   }
   .flip-bar button:hover { background: var(--sand); }
   .flip-bar .fb-arrow { font-size: 20px; padding: .05rem .9rem .15rem; }
-  .flip-gallery { max-width: 1500px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(45,24,18,.25); }
+  .flip-gallery { max-width: 1500px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,.25); }
   .flip-gallery h3 { margin: 0 0 1rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .flip-overview-covers { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
   .flip-overview-spreads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .flip-thumb { min-width: 0; padding: .5rem; border: 1px solid rgba(45,24,18,.25); background: #fff; text-align: center; cursor: pointer; }
+  .flip-thumb { min-width: 0; padding: .5rem; border: 1px solid rgba(0,0,0,.25); background: #fff; text-align: center; cursor: pointer; }
   .flip-overview-covers .flip-thumb { flex: 0 1 180px; }
   .flip-spread-images { display: flex; gap: 2px; overflow: hidden; }
   .flip-thumb img { display: block; width: 100%; min-width: 0; aspect-ratio: .7; object-fit: cover; }
@@ -202,6 +228,8 @@
     .bar nav { gap: .9rem; }
     .work-grid { gap: .9rem; }
     .detail-body { grid-template-columns: 1fr; }
+    .about-layout { grid-template-columns: minmax(190px, .7fr) minmax(0, 1.5fr); gap: 1.5rem; }
+    .about-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flip-overview-spreads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cv-row { grid-template-columns: 1fr; }
@@ -214,6 +242,9 @@
     .page-head { align-items: flex-start; flex-direction: column; gap: 1rem; }
     .work-grid { grid-template-columns: 1fr; }
     .detail-bar { padding: 0 1rem; }
+    .about-layout { grid-template-columns: 1fr; }
+    .about-profile { max-width: 20rem; margin: 0 auto 1rem; transform: none; }
+    .about-columns { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -271,21 +302,52 @@
   </section>
 
   <section class="section page" id="ueber-mich" hidden>
-    <h2 data-i18n="aboutTitle">Über mich</h2>
-    <div class="about-grid">
-      <div>
-        <p data-i18n="aboutIntro">Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
-        <p data-i18n="aboutInspiration">Mich inspirieren Begegnungen und die Interaktion zwischen Menschen.</p>
-        <p data-i18n="aboutClosing">Ich bin offen dafür, Neues auszuprobieren, Ideen einzubringen und gemeinsam zu wachsen.</p>
-      </div>
-      <div>
-        <h3 data-i18n="disciplines">Arbeitsbereiche</h3>
-        <p>Editorial Design · Fotografie &amp; Film · 3D &amp; Blender · Collage &amp; Mixed Media · Konzeption &amp; Text</p>
-        <h3 data-i18n="contact">Kontakt</h3>
-        <a class="mail" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
-        <div class="links">
+    <div class="about-layout">
+      <aside class="about-profile">
+        <span class="profile-label">Amira's Archive</span>
+        <img class="profile-image" src="assets/images/site/loop1.png" alt="Amira">
+        <dl class="profile-facts">
+          <div class="profile-fact"><dt data-i18n="profileName">Name</dt><dd>Amira-Alzahra Naaiyess</dd></div>
+          <div class="profile-fact"><dt data-i18n="profileBase">Ort</dt><dd>Berlin</dd></div>
+          <div class="profile-fact"><dt data-i18n="profileFocus">Fokus</dt><dd data-i18n="profileFocusValue">Editorial, Fotografie, Film &amp; 3D</dd></div>
+          <div class="profile-fact"><dt data-i18n="profileStatus">Status</dt><dd data-i18n="profileStatusValue">Kommunikationsdesign an der HTW Berlin</dd></div>
+        </dl>
+        <div class="profile-links">
+          <a href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
           <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
           <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ↗</a>
+        </div>
+      </aside>
+      <div class="about-main">
+        <div class="about-intro">
+          <h2 class="about-greeting"><span data-i18n="aboutGreeting">Ich bin</span> <em>Amira!</em></h2>
+          <p data-i18n="aboutIntro">Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
+          <p class="about-quote" data-i18n="aboutInspiration">Mich inspirieren Begegnungen und die Interaktion zwischen Menschen. Ein Gespräch über Kunst ist mir besonders im Kopf geblieben: „Es gibt Farben und Formen, da hab ich das Gefühl, sie sind wie ein Du, als ob sie etwas sagen wollen. Kunst ist ein DU.“ – Manfred, Urbanstraße, Kreuzberg.</p>
+          <p data-i18n="aboutClosing">Ich bin offen dafür, Neues auszuprobieren, Ideen einzubringen und gemeinsam zu wachsen.</p>
+        </div>
+        <a class="about-download" href="assets/documents/lebenslauf_amiranaaiyess_2026.pdf" download data-i18n="downloadResume">Lebenslauf als PDF herunterladen</a>
+        <div class="about-columns">
+          <section>
+            <h3 data-i18n="education">Bildung</h3>
+            <div class="about-entry"><strong>HTW Berlin</strong><span data-i18n="cvHtw">Kommunikationsdesign</span><small data-i18n="cvSinceHtw">seit 10/2025</small></div>
+            <div class="about-entry"><strong>Hochschule RheinMain</strong><span data-i18n="cvRheinMain">Kommunikationsdesign</span><small>10/2024 – 09/2025</small></div>
+            <div class="about-entry"><strong>Studio Zeiler, München</strong><span data-i18n="cvArtCourse">Mappen- und Kunstkurs</span><small>02/2024 – 06/2024</small></div>
+          </section>
+          <section>
+            <h3 data-i18n="experience">Erfahrung</h3>
+            <div class="about-entry"><strong data-i18n="aboutFilmGroup">Filmgruppe Berlin</strong><span data-i18n="aboutFilmGroupRole">Aufnahmeleitung, Schnitt &amp; Color Grading</span><small data-i18n="cvSinceFilm">seit 04/2026</small></div>
+            <div class="about-entry"><strong>Bavaria Filmstadt &amp; Events</strong><span data-i18n="aboutEventsRole">Tourguide und Spielleiterin</span><small>05/2022 – 09/2024</small></div>
+            <div class="about-entry"><strong>Paradigm Capital</strong><span data-i18n="cvMarketing">Praktikum Marketing</span><small>10/2021 – 04/2022</small></div>
+          </section>
+          <section>
+            <h3 data-i18n="aboutToolsMedia">Tools &amp; Medien</h3>
+            <div class="about-tags tools">
+              <span>InDesign</span><span>Photoshop</span><span>Blender</span><span>DaVinci Resolve</span>
+            </div>
+            <div class="about-tags fields">
+              <span data-i18n="disciplineEditorial">Editorial Design</span><span data-i18n="disciplineCollage">Collage &amp; Mixed Media</span><span data-i18n="profilePhotography">Fotografie</span><span data-i18n="film">Film</span><span data-i18n="discipline3D">3D &amp; Blender</span>
+            </div>
+          </section>
         </div>
       </div>
     </div>

@@ -7,7 +7,7 @@
 
 <style>
   :root {
-    --coffee: #2d1812;     /* Shadow Black */
+    --coffee: #000000;     /* Shadow Black */
     --ebony: #652624;      /* Brick Red */
     --rosewood: #dc141c;   /* Fire Truck Red */
     --sand: #d2f078;       /* Electric Neon */
@@ -248,8 +248,8 @@
   }
 
   var shellMat = phong(0xdc141c);   // Fire Truck Red
-  var darkMat  = phong(0x2d1812);   // Shadow Black
-  var navMat   = phong(0x2d1812);   // Shadow Black
+  var darkMat  = phong(0x000000);   // Shadow Black
+  var navMat   = phong(0x000000);   // Shadow Black
   var keyMat   = phong(0xffffff);   // White
 
   /* ---------- Klassisches Nokia Handy ---------- */
@@ -316,9 +316,6 @@
       navCtx.fillStyle = "#ffffff";
       navCtx.font = "bold 40px Helvetica, Arial, sans-serif";
       navCtx.fillText(window.siteLanguage() === "en" ? "work →" : "arbeiten →", 160, 62);
-    } else {
-      navCtx.fillStyle = "rgba(45, 24, 18, 0.75)";
-      navCtx.fillRect(112, 55, 96, 10);
     }
     navTex.needsUpdate = true;
   }
@@ -330,11 +327,11 @@
     c.width = 160; c.height = 100;
     var g = c.getContext("2d");
     g.textAlign = "center";
-    g.fillStyle = "#2d1812";
+    g.fillStyle = "#000000";
     g.font = "bold 54px Helvetica, Arial, sans-serif";
     g.fillText(top, 80, bottom ? 58 : 66);
     if (bottom) {
-      g.fillStyle = "#2d1812";
+      g.fillStyle = "#000000";
       g.font = "bold 22px Helvetica, Arial, sans-serif";
       g.fillText(bottom, 80, 88);
     }
@@ -362,13 +359,13 @@
   }
 
   /* ---------- Display-Inhalte ---------- */
-  var INK = "#2d1812", LCD = "#d2f078";
+  var INK = "#000000", LCD = "#d2f078";
   var FONT = '"Courier New", Courier, monospace';
 
   function lcdBase() {
     sx.fillStyle = LCD;
     sx.fillRect(0, 0, 512, 360);
-    sx.fillStyle = "rgba(45,24,18,0.06)";
+    sx.fillStyle = "rgba(0,0,0,0.06)";
     for (var y = 0; y < 360; y += 4) sx.fillRect(0, y, 512, 1);
   }
 
@@ -723,7 +720,7 @@
     }
     screenTex.needsUpdate = true;
     var ledOn = state === "ringing" ? Math.floor(t * 4) % 2 === 0 : true;
-    led.material.color.setHex(ledOn ? 0xdc141c : 0x2d1812);
+    led.material.color.setHex(ledOn ? 0xdc141c : 0x000000);
 
     var pulse = (state === "done" && !reduceMotion) ? (0.5 + 0.5 * Math.sin(t * 4)) : 0;
     var navTargetZ = z0 + 0.02 + (navPressed ? -0.025 : (navHovered ? 0.02 : 0));
