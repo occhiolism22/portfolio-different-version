@@ -253,7 +253,7 @@
     return new THREE.MeshPhongMaterial({ color: color, shininess: 70, specular: 0x555555 });
   }
 
-  var shellMat = phong(0x111111);
+  var shellMat = phong(0x222222);
   var darkMat  = phong(0x000000);
   var navMat   = phong(0xffffff);
   var keyMat   = phong(0xffffff);
@@ -322,14 +322,6 @@
       navCtx.fillStyle = "#111111";
       navCtx.font = "bold 40px Helvetica, Arial, sans-serif";
       navCtx.fillText(window.siteLanguage() === "en" ? "work →" : "arbeiten →", 160, 62);
-    } else {
-      navCtx.strokeStyle = "#111111";
-      navCtx.lineWidth = 10;
-      navCtx.lineCap = "round";
-      navCtx.beginPath();
-      navCtx.moveTo(132, 60);
-      navCtx.lineTo(188, 60);
-      navCtx.stroke();
     }
     navTex.needsUpdate = true;
   }
@@ -628,7 +620,7 @@
     camera.position.z = wide ? 13 : 15;
     camera.updateProjectionMatrix();
     var visW = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
-    baseX = wide ? Math.min(3.8, visW * 0.22) + 0.2 : 0;
+    baseX = wide ? Math.min(3.8, visW * 0.22) + 0.4 : 0;
     baseY = wide ? -0.15 : -1.2;
     baseScale = wide ? 1 : 0.95;
   }
