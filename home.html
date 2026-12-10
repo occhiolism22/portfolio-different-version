@@ -24,7 +24,8 @@
     #cursor {
       position: fixed; z-index: 100; left: 0; top: 0; width: 9px; height: 9px;
       margin: -4.5px 0 0 -4.5px; border: 1px solid currentColor; border-radius: 50%;
-      background: currentColor; pointer-events: none; opacity: 0;
+      background: currentColor; color: #fff; mix-blend-mode: difference;
+      pointer-events: none; opacity: 0;
       transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s, color .15s;
     }
     #cursor.link { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; background: currentColor; }
@@ -262,19 +263,9 @@
   render();
   window.addEventListener("pointermove", function (event) {
     var target = event.target;
-    var colorTarget = target.closest && target.closest(".filter-btn, .work-card-copy, .archive-item-copy, .about-greeting em, .about-tags span, .about-download, .d-meta");
-    var card = target.closest && target.closest(".work-card, .archive-item");
-    if (!colorTarget && card) colorTarget = card.querySelector(".work-card-copy, .archive-item-copy") || card;
-    if (!colorTarget) colorTarget = target.closest && target.closest("a, button") || target;
     cursor.style.opacity = "1";
     cursor.style.transform = "translate(" + event.clientX + "px," + event.clientY + "px)";
     cursor.className = target.closest && target.closest("a, button") ? "link" : "";
-    window.requestAnimationFrame(function () {
-      var color = window.getComputedStyle(colorTarget).color;
-      cursor.style.color = color;
-      cursor.style.backgroundColor = color;
-      cursor.style.borderColor = color;
-    });
   });
   window.addEventListener("pointerdown", function () { cursor.classList.add("pressed"); });
   window.addEventListener("pointerup", function () { cursor.classList.remove("pressed"); });

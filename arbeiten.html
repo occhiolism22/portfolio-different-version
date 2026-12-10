@@ -193,12 +193,12 @@
   .d-extra { padding: 0 1.5rem 3rem; display: grid; gap: 1rem; }
 
   /* ---------- Magazin zum Durchblättern ---------- */
-  .detail-body.wide { grid-template-columns: minmax(0, 1fr); }
+  .detail-body.wide { grid-template-columns: minmax(0, 1fr); padding-top: .375rem; }
   .d-media.is-flip { aspect-ratio: auto; background: none; min-width: 0; }
-  .flip-ui { display: flex; flex-direction: column; gap: .9rem; width: 100%; min-width: 0; align-items: center; }
+  .flip-ui { display: flex; flex-direction: column; gap: .5rem; width: 100%; min-width: 0; align-items: center; }
   .flip-ui:fullscreen { background: var(--rose); padding: 1rem; justify-content: center; }
   .flip-stage { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; min-width: 0; overflow: hidden; padding: clamp(.5rem, 2vw, 1.5rem); background: #fff; text-align: center; }
-  .flip-book { max-width: 100%; margin: 0 auto; }
+  .flip-book { width: var(--flip-book-width, 100%) !important; max-width: 100%; margin: 0 auto; visibility: hidden; }
   .flip-book { background: #fff; filter: none; }
   .flip-book .page { background: #fff; overflow: hidden; }
   .flip-book .pg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-repeat: no-repeat; }
@@ -241,7 +241,7 @@
       position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
       width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
       border: 1px solid currentColor; border-radius: 50%; background: currentColor;
-      font-size: 14px; font-weight: 700; color: var(--coffee);
+      font-size: 14px; font-weight: 700; color: #fff; mix-blend-mode: difference;
       transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s, color .15s;
     }
     #cursor.big, #cursor.link { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; background: currentColor; border-color: currentColor; }
@@ -800,6 +800,7 @@
       vd.controls = true;
       vd.playsInline = true;
       vd.preload = "metadata";
+      if (typeof m.volume === "number") vd.volume = m.volume;
       if (p.preview) vd.poster = encodeURI(p.preview);
       vd.setAttribute("aria-label", title);
       dMedia.appendChild(vd);
@@ -1116,11 +1117,14 @@
 
       function fit() {
         var full = !!document.fullscreenElement;
-        var availH = full ? window.innerHeight - 90 : Math.min(window.innerHeight - 210, 820);
+        var availH = full ? window.innerHeight - 90 : Math.min(Math.round(window.innerHeight * 0.79), 820);
         availH = Math.max(availH, 300);
-        var availW = stage.clientWidth || host.clientWidth || window.innerWidth;
+        var availW = stage.clientWidth;
+        if (!availW) return false;
         var w = Math.min(availW, Math.round(availH * 2 * ratio));
-        book.style.width = Math.round(w) + "px";
+        book.style.setProperty("--flip-book-width", Math.round(w) + "px");
+        book.style.visibility = "visible";
+        return true;
       }
       fit();
 
@@ -1212,7 +1216,7 @@
 
       flipResize = function () {
         if (activeFlip !== pf) return;
-        fit();
+        if (!fit()) return;
         try { pf.update(); } catch (e) {}
         updatePageState(currentPageIndex);
       };
@@ -1233,30 +1237,18 @@
   window.addEventListener("pointermove", function (e) {
     if (!cursorEl) return;
     var target = e.target;
-    var colorTarget = target.closest && target.closest(".filter-btn, .work-card-copy, .archive-item-copy, .about-greeting em, .about-tags span, .about-download, .d-meta");
-    var card = target.closest && target.closest(".work-card, .archive-item");
-    if (!colorTarget && card) colorTarget = card.querySelector(".work-card-copy, .archive-item-copy") || card;
-    if (!colorTarget) colorTarget = target.closest && target.closest("a, button") || target;
     cursorEl.style.opacity = 1;
     cursorEl.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
     var flipStage = target.closest && target.closest(".flip-stage");
     var archiveStage = activeArchiveGroup && activeArchiveGroup.items.length > 1 && target.closest && target.closest(".archive-detail-image-wrap");
     var arrowStage = flipStage || archiveStage;
-    window.requestAnimationFrame(function () {
-      var color = window.getComputedStyle(colorTarget).color;
-      cursorEl.style.color = color;
-      if (arrowStage) {
-        cursorEl.textContent = e.clientX < arrowStage.getBoundingClientRect().left + arrowStage.clientWidth / 2 ? "←" : "→";
-        cursorEl.className = "flip-arrow";
-        cursorEl.style.backgroundColor = "transparent";
-        cursorEl.style.borderColor = "transparent";
-      } else {
-        cursorEl.textContent = "";
-        cursorEl.style.backgroundColor = color;
-        cursorEl.style.borderColor = color;
-        cursorEl.className = target.closest && target.closest("a, button") ? "link" : "";
-      }
-    });
+    if (arrowStage) {
+      cursorEl.textContent = e.clientX < arrowStage.getBoundingClientRect().left + arrowStage.clientWidth / 2 ? "←" : "→";
+      cursorEl.className = "flip-arrow";
+    } else {
+      cursorEl.textContent = "";
+      cursorEl.className = target.closest && target.closest("a, button") ? "link" : "";
+    }
   });
   window.addEventListener("pointerdown", function () { if (cursorEl) cursorEl.classList.add("pressed"); });
   window.addEventListener("pointerup", function () { if (cursorEl) cursorEl.classList.remove("pressed"); });

@@ -136,7 +136,7 @@
         }
       },
       preview: "assets/images/projects/juniorintrotitelbild.png",
-      media: { video: "assets/videos/juniorintro.mp4" }
+      media: { video: "assets/videos/juniorintro.mp4", volume: 0.5 }
     }
   ];
 
