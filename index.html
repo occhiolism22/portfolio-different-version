@@ -78,7 +78,7 @@
   #cursor { display: none; opacity: 0; }
   #cursor span { display: none; }
   @media (hover: hover) and (pointer: fine) {
-    body, a, button { cursor: none; }
+    body, body * { cursor: none !important; }
     #cursor {
       display: grid; place-items: center;
       position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;

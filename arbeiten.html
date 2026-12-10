@@ -111,7 +111,7 @@
   .archive-detail-close { flex: 0 0 auto; padding: .5rem .8rem; border: 1px solid var(--coffee); background: transparent; cursor: pointer; }
   .archive-detail-close:hover { background: var(--coffee); color: var(--rose); }
   .archive-detail-image-wrap { display: grid; width: 100%; max-width: 76rem; height: min(52vh, 38rem); min-height: 15rem; margin: 0 auto; place-items: center; padding: 1.25rem 0 0; }
-  .archive-detail-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .archive-detail-image { display: block; width: auto; height: auto; max-width: min(100%, 70rem); max-height: min(45vh, 32rem); object-fit: contain; }
   .archive-detail-controls { display: flex; justify-content: center; align-items: center; gap: 1rem; padding: .75rem 0; border-top: 1px solid rgba(29,27,25,.3); }
   .archive-detail-controls button { display: grid; place-items: center; width: 3.75rem; height: 3.5rem; padding: 0; border: 0; background: transparent; color: var(--coffee); font-size: 2.2rem; line-height: 1; text-shadow: 0 0 .45rem rgba(255,255,255,.85); box-shadow: none; cursor: pointer; transition: color .18s, transform .18s; }
   .archive-detail-controls button:hover:not(:disabled) { background: transparent; color: var(--rosewood); transform: scale(1.1); }
@@ -199,7 +199,7 @@
   .flip-ui:fullscreen { background: var(--rose); padding: 1rem; justify-content: center; }
   .flip-stage { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; min-width: 0; overflow: hidden; padding: clamp(.5rem, 2vw, 1.5rem); background: #fff; text-align: center; }
   .flip-book { max-width: 100%; margin: 0 auto; }
-  .flip-book { filter: drop-shadow(0 1rem 1.5rem rgba(29,27,25,.16)); }
+  .flip-book { background: #fff; filter: none; }
   .flip-book .page { background: #fff; overflow: hidden; }
   .flip-book .pg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-repeat: no-repeat; }
   .flip-msg { padding: 3rem 1rem; text-align: center; color: rgba(0, 0, 0, .7); }
@@ -235,7 +235,7 @@
   #cursor { display: none; opacity: 0; }
   #cursor span { display: none; }
   @media (hover: hover) and (pointer: fine) {
-    body, a, button { cursor: none; }
+    body, body * { cursor: none !important; }
     #cursor {
       display: grid; place-items: center;
       position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
@@ -453,6 +453,7 @@
   var archiveDialogTitle = document.getElementById("archive-detail-title");
   var archiveDialogMeta = document.getElementById("archive-detail-meta");
   var archiveDialogImage = document.getElementById("archive-detail-image");
+  var archiveDialogImageWrap = document.querySelector(".archive-detail-image-wrap");
   var archiveDialogPosition = document.getElementById("archive-detail-position");
   var archiveDialogClose = document.getElementById("archive-detail-close");
   var archiveDialogPrevious = document.getElementById("archive-detail-prev");
@@ -745,6 +746,11 @@
   archiveDialogClose.addEventListener("click", closeArchiveGroup);
   archiveDialogPrevious.addEventListener("click", function () { showAdjacentArchiveImage(-1); });
   archiveDialogNext.addEventListener("click", function () { showAdjacentArchiveImage(1); });
+  archiveDialogImageWrap.addEventListener("click", function (event) {
+    if (!activeArchiveGroup || activeArchiveGroup.items.length < 2) return;
+    var bounds = archiveDialogImageWrap.getBoundingClientRect();
+    showAdjacentArchiveImage(event.clientX < bounds.left + bounds.width / 2 ? -1 : 1);
+  });
   archiveDialog.addEventListener("click", function (event) {
     if (event.target === archiveDialog) closeArchiveGroup();
   });
@@ -1234,11 +1240,13 @@
     cursorEl.style.opacity = 1;
     cursorEl.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
     var flipStage = target.closest && target.closest(".flip-stage");
+    var archiveStage = activeArchiveGroup && activeArchiveGroup.items.length > 1 && target.closest && target.closest(".archive-detail-image-wrap");
+    var arrowStage = flipStage || archiveStage;
     window.requestAnimationFrame(function () {
       var color = window.getComputedStyle(colorTarget).color;
       cursorEl.style.color = color;
-      if (flipStage) {
-        cursorEl.textContent = e.clientX < flipStage.getBoundingClientRect().left + flipStage.clientWidth / 2 ? "←" : "→";
+      if (arrowStage) {
+        cursorEl.textContent = e.clientX < arrowStage.getBoundingClientRect().left + arrowStage.clientWidth / 2 ? "←" : "→";
         cursorEl.className = "flip-arrow";
         cursorEl.style.backgroundColor = "transparent";
         cursorEl.style.borderColor = "transparent";

@@ -20,7 +20,7 @@
   a { color: inherit; }
   button { font: inherit; }
   @media (hover: hover) and (pointer: fine) {
-    body, a, button { cursor: none; }
+    body, body * { cursor: none !important; }
     #cursor {
       position: fixed; z-index: 100; left: 0; top: 0; width: 9px; height: 9px;
       margin: -4.5px 0 0 -4.5px; border: 1px solid currentColor; border-radius: 50%;
