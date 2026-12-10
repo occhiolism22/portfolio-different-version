@@ -38,7 +38,7 @@
           name: "28.10_AMIRACLES MAGAZIN N°1_page-{n}.jpg",
           pad: 4,
           pages: magazinePages,
-          sound: ""
+          sound: "assets/audio/magazine-page-turn.mp3"
         }
       }
     },
