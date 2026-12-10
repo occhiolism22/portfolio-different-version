@@ -61,7 +61,7 @@
     position: sticky; top: 0; z-index: 5;
     display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem);
     flex-wrap: nowrap; overflow-x: auto; padding: .55rem clamp(1.25rem, 2.4vw, 2.4rem);
-    background: #e8e4de; border-bottom: 1px solid rgba(29,27,25,.2);
+    background: var(--rose); border-bottom: 1px solid rgba(29,27,25,.2);
     scrollbar-width: none;
   }
   .filter-bar::-webkit-scrollbar { display: none; }
@@ -223,6 +223,7 @@
   .flip-spread-images { display: flex; gap: 1px; overflow: hidden; }
   .flip-thumb img { display: block; width: 100%; min-width: 0; aspect-ratio: .7; object-fit: cover; }
   .flip-spread-images img { width: 50%; }
+  .flip-overview-covers .flip-spread-images img { width: 100%; }
   .flip-thumb.active { border: 2px solid var(--rosewood); }
 
   /* ---------- Eingebettetes Video (mittig) ---------- */
@@ -910,7 +911,7 @@
 
   var FLIP_SRC = "https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js";
   var flipLoading = null, activeFlip = null, flipResize = null, flipFs = null;
-  var flipSoundOn = true, audioCtx = null;
+  var flipSoundOn = true, audioCtx = null, flipAudio = null, flipAudioSource = "";
 
   function flipUrl(cfg, n) {
     var num = String(n);
@@ -939,8 +940,15 @@
   function playFlipSound(cfg) {
     if (!flipSoundOn) return;
     if (cfg.sound) {
-      var a = new Audio(cfg.sound); a.volume = 0.7;
-      a.play().catch(function (error) { console.error("Could not play page-turn sound.", error); });
+      if (!flipAudio || flipAudioSource !== cfg.sound) {
+        flipAudio = new Audio(cfg.sound);
+        flipAudio.preload = "auto";
+        flipAudio.volume = 0.55;
+        flipAudioSource = cfg.sound;
+      }
+      if (flipAudio.currentTime > 0) flipAudio.currentTime = 0;
+      var playback = flipAudio.play();
+      if (playback && playback.catch) playback.catch(function (error) { console.error("Could not play page-turn sound.", error); });
       return;
     }
     try {
@@ -1128,6 +1136,7 @@
       activeFlip = pf;
 
       var currentPageIndex = 0;
+      var soundPlayedDuringFlip = false;
       var thumbnails = Array.prototype.slice.call(gallery.querySelectorAll(".flip-thumb"));
       function updatePageState(i) {
         currentPageIndex = i;
@@ -1142,7 +1151,16 @@
       updatePageState(0);
 
       pf.on("flip", function (e) { updatePageState(e.data); ensure(e.data); });
-      pf.on("changeState", function (e) { if (e.data === "flipping") playFlipSound(cfg); });
+      pf.on("changeState", function (e) {
+        if (e.data === "flipping") {
+          if (!soundPlayedDuringFlip) {
+            soundPlayedDuringFlip = true;
+            playFlipSound(cfg);
+          }
+        } else {
+          soundPlayedDuringFlip = false;
+        }
+      });
 
       previousButton.addEventListener("click", function () { pf.flipPrev(); });
       nextButton.addEventListener("click", function () { pf.flipNext(); });
@@ -1153,6 +1171,10 @@
       updateSoundLabel();
       soundBtn.addEventListener("click", function () {
         flipSoundOn = !flipSoundOn;
+        if (!flipSoundOn && flipAudio) {
+          flipAudio.pause();
+          flipAudio.currentTime = 0;
+        }
         updateSoundLabel();
       });
       host.querySelector(".fb-full").textContent = window.siteTranslate("fullscreen");
