@@ -7,13 +7,13 @@
 
 <style>
   :root {
-    --coffee: #000000;     /* Shadow Black */
-    --ebony: #123c2e;      /* Deep Green */
-    --rosewood: #e83e8c;   /* Pink */
-    --sand: #f8dce8;       /* Light Pink */
-    --rose: #ffffff;
-    --pinky: #fceaf1;
-    --teal: #123c2e;
+    --coffee: #161616;
+    --ebony: #111111;
+    --rosewood: #111111;
+    --sand: #e7e7e7;
+    --rose: #f5f5f5;
+    --pinky: #eeeeee;
+    --teal: #111111;
   }
 
   * { box-sizing: border-box; }
@@ -27,8 +27,10 @@
   /* Transparentes Hintergrundbild */
   #bg-photo {
     position: fixed; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: 0; pointer-events: none; z-index: 1;
+    object-fit: cover; opacity: .38; filter: grayscale(1); pointer-events: none; z-index: 1;
+    transition: opacity .5s;
   }
+  body.answered #bg-photo { opacity: 0; }
 
   .bar {
     position: fixed; top: 0; left: 0; right: 0; height: 30px;
@@ -67,7 +69,7 @@
 
   #sound {
     position: fixed; left: 1.5rem; bottom: 1.2rem; z-index: 6;
-    font: inherit; font-size: 15px; color: var(--coffee);
+    font: inherit;     font-size: 15px; color: var(--coffee);
     background: var(--rose); border: 1px solid var(--coffee);
     border-radius: 999px; padding: .35rem .9rem; cursor: pointer;
   }
@@ -105,10 +107,13 @@
   #enter.gone { opacity: 0; pointer-events: none; }
   #enter button {
     font: inherit; font-weight: 800; font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -0.02em;
-    color: var(--coffee); background: var(--rosewood);
-    border: none; border-radius: 999px; padding: .6rem 2.2rem; cursor: pointer;
+    color: var(--rose); background: var(--ebony);
+    border: 1px solid var(--coffee); border-radius: 999px; padding: .6rem 2.2rem; cursor: pointer;
+    box-shadow: 0 .35rem 0 var(--coffee), inset 0 2px 0 rgba(255,255,255,.3);
+    transition: transform .15s, box-shadow .15s, background .15s;
   }
-  #enter button:hover { background: var(--sand); color: var(--coffee); }
+  #enter button:hover { background: #333; color: var(--rose); }
+  #enter button:active { transform: translateY(3px); box-shadow: 0 .05rem 0 var(--coffee), inset 0 2px 0 rgba(255,255,255,.2); }
   #enter p { margin: 0; font-size: 15px; }
 
   :focus-visible { outline: 3px solid var(--ebony); outline-offset: 3px; }
@@ -160,11 +165,11 @@
   var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0, 13);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-  var sun = new THREE.DirectionalLight(0xffffff, 0.9);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+  var sun = new THREE.DirectionalLight(0xffffff, 0.5);
   sun.position.set(3, 5, 8);
   scene.add(sun);
-  var fill = new THREE.PointLight(0xffffff, 0.5);
+  var fill = new THREE.PointLight(0xffffff, 0.25);
   fill.position.set(-5, -2, 6);
   scene.add(fill);
 
@@ -244,13 +249,13 @@
     return new THREE.Mesh(geo, material);
   }
   function phong(color) {
-    return new THREE.MeshPhongMaterial({ color: color, shininess: 70, specular: 0x555555 });
+    return new THREE.MeshPhongMaterial({ color: color, shininess: 60, specular: 0x333333 });
   }
 
-  var shellMat = phong(0xe83e8c);   // Pink
-  var darkMat  = phong(0x123c2e);   // Deep Green
-  var navMat   = phong(0x123c2e);   // Deep Green
-  var keyMat   = phong(0xfceaf1);   // Light Pink
+  var shellMat = phong(0x74714c);
+  var darkMat  = phong(0x4b3028);
+  var navMat   = phong(0xff83bd);
+  var keyMat   = phong(0xff83bd);
 
   /* ---------- Klassisches Nokia Handy ---------- */
   var phone = new THREE.Group();
@@ -284,7 +289,7 @@
   /* Anruf-Lämpchen */
   var led = new THREE.Mesh(
     new THREE.SphereGeometry(0.075, 20, 20),
-    new THREE.MeshBasicMaterial({ color: 0xe83e8c })
+    new THREE.MeshBasicMaterial({ color: 0x4b3028 })
   );
   led.position.set(0.72, 2.0, z0 + 0.04);
   phone.add(led);
@@ -313,7 +318,7 @@
     navCtx.textAlign = "center";
     navCtx.textBaseline = "middle";
     if (ready) {
-      navCtx.fillStyle = "#ffffff";
+      navCtx.fillStyle = "#4b3028";
       navCtx.font = "bold 40px Helvetica, Arial, sans-serif";
       navCtx.fillText(window.siteLanguage() === "en" ? "work →" : "arbeiten →", 160, 62);
     }
@@ -322,44 +327,44 @@
   updateNavLabel(false);
 
   /* Tastatur */
-  function keyLabel(top, bottom) {
+  function keyLabel(top, bottom, color) {
     var c = document.createElement("canvas");
     c.width = 160; c.height = 100;
     var g = c.getContext("2d");
     g.textAlign = "center";
-    g.fillStyle = "#000000";
+    g.fillStyle = color || "#f8f5ed";
     g.font = "bold 54px Helvetica, Arial, sans-serif";
     g.fillText(top, 80, bottom ? 58 : 66);
     if (bottom) {
-      g.fillStyle = "#000000";
+      g.fillStyle = color || "#f8f5ed";
       g.font = "bold 22px Helvetica, Arial, sans-serif";
       g.fillText(bottom, 80, 88);
     }
     return new THREE.CanvasTexture(c);
   }
   var labels = [
-    ["1", ""], ["2", "abc"], ["3", "def"],
-    ["4", "ghi"], ["5", "jkl"], ["6", "mno"],
-    ["7", "pqrs"], ["8", "tuv"], ["9", "wxyz"],
+    ["1", "abc"], ["2", "def"], ["3", "ghi"],
+    ["4", "jkl"], ["5", "mno"], ["6", "pqrs"],
+    ["7", "tuv"], ["8", "wxyz"], ["9", ""],
     ["*", ""], ["0", "+"], ["#", ""]
   ];
   for (var i = 0; i < 12; i++) {
     var col = i % 3, row = Math.floor(i / 3);
     var x = (col - 1) * 0.62;
     var y = -0.25 - row * 0.47;
-    var key = slab(0.5, 0.32, 0.1, 0.04, 0.03, keyMat);
-    key.position.set(x, y, z0 + 0.02);
+    var key = slab(0.5, 0.32, 0.1, 0.065, 0.045, keyMat);
+    key.position.set(x, y, z0 + 0.035);
     phone.add(key);
     var lab = new THREE.Mesh(
       new THREE.PlaneGeometry(0.42, 0.26),
-      new THREE.MeshBasicMaterial({ map: keyLabel(labels[i][0], labels[i][1]), transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: keyLabel(labels[i][0], labels[i][1], "#4b3028"), transparent: true, depthWrite: false })
     );
-    lab.position.set(x, y, z0 + 0.02 + 0.02 + 0.03 + 0.006);
+    lab.position.set(x, y, z0 + 0.035 + 0.0325 + 0.045 + 0.006);
     phone.add(lab);
   }
 
   /* ---------- Display-Inhalte ---------- */
-  var INK = "#000000", LCD = "#f8dce8";
+  var INK = "#4b3028", LCD = "#c6bd8b";
   var FONT = '"Courier New", Courier, monospace';
 
   function lcdBase() {
@@ -385,9 +390,9 @@
       sx.fillText("ring ring...", 256, 190);
     }
 
-    sx.fillStyle = LCD;
-    sx.fillRect(0, 295, 512, 65);
     sx.fillStyle = INK;
+    sx.fillRect(0, 295, 512, 65);
+    sx.fillStyle = LCD;
     sx.font = "bold 30px " + FONT;
     sx.fillText("annehmen", 256, 338);
   }
@@ -455,9 +460,9 @@
     }
 
     if (state === "done") {
-      sx.fillStyle = LCD;
-      sx.fillRect(0, 295, 512, 65);
       sx.fillStyle = INK;
+      sx.fillRect(0, 295, 512, 65);
+      sx.fillStyle = LCD;
       sx.textAlign = "center";
       sx.font = "bold 24px " + FONT;
       var arrow = (!reduceMotion && Math.floor(t * 2.5) % 2 === 0) ? " ↓" : "";
@@ -581,6 +586,7 @@
     if (state !== "ringing") return;
     stopRing();
     state = "typing";
+    document.body.classList.add("answered");
     beep(880, 0, 0.08); beep(1320, 0.1, 0.12);
     big.classList.add("hide");
     hint.classList.add("off");
@@ -720,7 +726,7 @@
     }
     screenTex.needsUpdate = true;
     var ledOn = state === "ringing" ? Math.floor(t * 4) % 2 === 0 : true;
-    led.material.color.setHex(ledOn ? 0xe83e8c : 0x000000);
+    led.material.color.setHex(ledOn ? 0x4b3028 : 0x000000);
 
     var pulse = (state === "done" && !reduceMotion) ? (0.5 + 0.5 * Math.sin(t * 4)) : 0;
     var navTargetZ = z0 + 0.02 + (navPressed ? -0.025 : (navHovered ? 0.02 : 0));
