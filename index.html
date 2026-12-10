@@ -14,10 +14,11 @@
     --rose: #fff;
     --pinky: #fff;
     --teal: #111111;
+    --olive: #626b25;
   }
 
   * { box-sizing: border-box; }
-  ::selection { background: var(--sand); color: var(--coffee); }
+  ::selection { background: #ff1680; color: #000; }
   html, body {
     margin: 0; height: 100%; overflow: hidden;
     background: var(--rose); color: var(--coffee);
@@ -112,7 +113,7 @@
     box-shadow: 0 .35rem 0 var(--coffee), inset 0 2px 0 rgba(255,255,255,.3);
     transition: transform .15s, box-shadow .15s, background .15s;
   }
-  #enter button:hover { background: #333; color: var(--rose); }
+  #enter button:hover { background: var(--olive); color: #fff; }
   #enter button:active { transform: translateY(3px); box-shadow: 0 .05rem 0 var(--coffee), inset 0 2px 0 rgba(255,255,255,.2); }
   #enter p { margin: 0; font-size: 15px; }
 
@@ -249,13 +250,13 @@
     return new THREE.Mesh(geo, material);
   }
   function phong(color) {
-    return new THREE.MeshPhongMaterial({ color: color, shininess: 60, specular: 0x333333 });
+    return new THREE.MeshPhongMaterial({ color: color, shininess: 70, specular: 0x555555 });
   }
 
-  var shellMat = phong(0x74714c);
-  var darkMat  = phong(0x4b3028);
-  var navMat   = phong(0xff0000);
-  var keyMat   = phong(0xff0000);
+  var shellMat = phong(0x111111);
+  var darkMat  = phong(0x000000);
+  var navMat   = phong(0xffffff);
+  var keyMat   = phong(0xffffff);
 
   /* ---------- Klassisches Nokia Handy ---------- */
   var phone = new THREE.Group();
@@ -289,7 +290,7 @@
   /* Anruf-Lämpchen */
   var led = new THREE.Mesh(
     new THREE.SphereGeometry(0.075, 20, 20),
-    new THREE.MeshBasicMaterial({ color: 0x4b3028 })
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
   );
   led.position.set(0.72, 2.0, z0 + 0.04);
   phone.add(led);
@@ -318,25 +319,33 @@
     navCtx.textAlign = "center";
     navCtx.textBaseline = "middle";
     if (ready) {
-      navCtx.fillStyle = "#000000";
+      navCtx.fillStyle = "#111111";
       navCtx.font = "bold 40px Helvetica, Arial, sans-serif";
       navCtx.fillText(window.siteLanguage() === "en" ? "work →" : "arbeiten →", 160, 62);
+    } else {
+      navCtx.strokeStyle = "#111111";
+      navCtx.lineWidth = 10;
+      navCtx.lineCap = "round";
+      navCtx.beginPath();
+      navCtx.moveTo(132, 60);
+      navCtx.lineTo(188, 60);
+      navCtx.stroke();
     }
     navTex.needsUpdate = true;
   }
   updateNavLabel(false);
 
   /* Tastatur */
-  function keyLabel(top, bottom, color) {
+  function keyLabel(top, bottom) {
     var c = document.createElement("canvas");
     c.width = 160; c.height = 100;
     var g = c.getContext("2d");
     g.textAlign = "center";
-    g.fillStyle = color || "#f8f5ed";
+    g.fillStyle = "#111111";
     g.font = "bold 54px Helvetica, Arial, sans-serif";
     g.fillText(top, 80, bottom ? 58 : 66);
     if (bottom) {
-      g.fillStyle = color || "#f8f5ed";
+      g.fillStyle = "#111111";
       g.font = "bold 22px Helvetica, Arial, sans-serif";
       g.fillText(bottom, 80, 88);
     }
@@ -357,14 +366,14 @@
     phone.add(key);
     var lab = new THREE.Mesh(
       new THREE.PlaneGeometry(0.42, 0.26),
-      new THREE.MeshBasicMaterial({ map: keyLabel(labels[i][0], labels[i][1], "#000000"), transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: keyLabel(labels[i][0], labels[i][1]), transparent: true, depthWrite: false })
     );
     lab.position.set(x, y, z0 + 0.035 + 0.0325 + 0.045 + 0.006);
     phone.add(lab);
   }
 
   /* ---------- Display-Inhalte ---------- */
-  var INK = "#4b3028", LCD = "#c6bd8b";
+  var INK = "#111111", LCD = "#ffffff";
   var FONT = '"Courier New", Courier, monospace';
 
   function lcdBase() {
@@ -428,8 +437,10 @@
         // Quadratischer Ausschnitt aus der Bildmitte (cover), nichts wird verzerrt
         var iw = profileImg.naturalWidth || profileImg.width, ih = profileImg.naturalHeight || profileImg.height;
         var side = Math.min(iw, ih);
+        sx.filter = "grayscale(1)";
         sx.drawImage(profileImg, (iw - side) / 2, (ih - side) / 2, side, side, 15, 25, 120, 120);
-        sx.fillStyle = "rgba(210, 240, 120, 0.15)";
+        sx.filter = "none";
+        sx.fillStyle = "rgba(0, 0, 0, 0.12)";
         for(let px = 15; px < 135; px += 4) {
           for(let py = 25; py < 145; py += 4) {
             sx.fillRect(px, py, 2, 2);
@@ -493,11 +504,11 @@
     o.start(now);
     o.stop(now + 1.0);
   }
-  /* Eigener Klingelton: Datei neben die HTML legen. Fehlt sie, läuft der Piep-Ton. */
+  /* Fehlt die Klingeltondatei, läuft der Piep-Ton. */
   var RINGTONE = "assets/audio/ringtone.mp3";
   var ringAudio = new Audio(RINGTONE);
   ringAudio.loop = true;      // Dauerschleife
-  ringAudio.volume = 0.35;
+  ringAudio.volume = 0.08;
   ringAudio.preload = "auto";
   var ringFileOk = true, ringPlaying = false;
   ringAudio.addEventListener("error", function () { ringFileOk = false; });
@@ -726,14 +737,14 @@
     }
     screenTex.needsUpdate = true;
     var ledOn = state === "ringing" ? Math.floor(t * 4) % 2 === 0 : true;
-    led.material.color.setHex(ledOn ? 0x4b3028 : 0x000000);
+    led.material.color.setHex(ledOn ? 0xffffff : 0x000000);
 
     var pulse = (state === "done" && !reduceMotion) ? (0.5 + 0.5 * Math.sin(t * 4)) : 0;
     var navTargetZ = z0 + 0.02 + (navPressed ? -0.025 : (navHovered ? 0.02 : 0));
     var navTargetScale = navPressed ? 0.96 : (navHovered ? 1.07 : (1 + pulse * 0.035));
     navGroup.position.z += (navTargetZ - navGroup.position.z) * 0.25;
     navGroup.scale.setScalar(navGroup.scale.x + (navTargetScale - navGroup.scale.x) * 0.25);
-    navMat.emissive.setHex(navHovered ? 0x4a0000 : (state === "done" ? 0x180000 : 0x000000));
+    navMat.emissive.setHex(navHovered ? 0x333333 : (state === "done" ? 0x111111 : 0x000000));
     navMat.emissiveIntensity = navHovered ? 1 : (0.5 + pulse * 0.7);
 
     var k = 1 - Math.pow(0.0015, dt);

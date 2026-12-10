@@ -12,9 +12,11 @@
     --red: #652624;
     --neon: #fff;
     --teal: #244b3b;
+    --olive: #626b25;
     --paper: #fff;
   }
   * { box-sizing: border-box; }
+  ::selection { background: #ff1680; color: #000; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
   a { color: inherit; }
@@ -61,6 +63,8 @@
   .work-card-link { display: block; color: inherit; text-decoration: none; }
   .work-card:hover .work-image, .work-card:focus-within .work-image { outline: 1px solid rgba(29,27,25,.16); outline-offset: -1px; }
   .work-image { display: block; width: 100%; aspect-ratio: 1.25; object-fit: cover; background: #fff; }
+  .work-card-copy { display: block; min-height: 5rem; padding: .65rem .75rem .8rem; transition: color .22s, background-color .22s; }
+  .work-card:hover .work-card-copy, .work-card:focus-within .work-card-copy { background: var(--ink); color: #fff; }
   .work-preview { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 1.25; overflow: hidden; background: var(--paper); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility 0s linear .15s; }
   .work-card.show-preview .work-preview { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
   .work-preview-pages { display: flex; width: 100%; height: 100%; gap: 1px; background: var(--neon); }
@@ -69,11 +73,11 @@
   .work-preview-arrow:hover { background: transparent; }
   .work-preview-prev { left: .55rem; }
   .work-preview-next { right: .55rem; }
-  .work-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: .75rem; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .work-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
   .work-title { display: block; margin-top: .25rem; font-size: clamp(1.5rem, 2.8vw, 3rem); letter-spacing: -.055em; line-height: .98; }
   .work-summary { max-width: 34em; margin: .55rem 0 0; font-size: .95rem; line-height: 1.4; }
-  .more-work { display: inline-block; margin-top: 2rem; padding: .7rem 1rem; background: var(--brick); color: var(--paper); text-decoration: none; font-size: .9rem; transition: background .2s; }
-  .more-work:hover { background: var(--red); color: var(--paper); }
+  .more-work { display: inline-block; margin-top: 2rem; padding: .7rem 1rem; background: var(--ink); color: var(--paper); text-decoration: none; font-size: .9rem; transition: background .2s; }
+  .more-work:hover { background: var(--olive); color: var(--paper); }
   @media (max-width: 760px) {
     .bar { padding: .7rem 1rem; align-items: flex-start; }
     .bar nav { justify-content: flex-end; gap: .8rem 1rem; flex-wrap: wrap; font-size: .78rem; }
@@ -113,8 +117,6 @@
         <li data-i18n="disciplineConcept">Konzeption &amp; Text</li>
       </ul>
       <div class="intro-links">
-        <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
-        <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ↗</a>
         <a href="mailto:amira.alzahra@aol.com">Email ↗</a>
       </div>
     </aside>
@@ -249,10 +251,13 @@
       var summary = document.createElement("span");
       summary.className = "work-summary";
       summary.textContent = localize(project.summary);
+      var copy = document.createElement("div");
+      copy.className = "work-card-copy";
       link.appendChild(image);
-      link.appendChild(meta);
-      link.appendChild(title);
-      link.appendChild(summary);
+      copy.appendChild(meta);
+      copy.appendChild(title);
+      copy.appendChild(summary);
+      link.appendChild(copy);
       card.appendChild(link);
       if (project.media && project.media.flipbook) attachMagazinePreview(card, project.media.flipbook);
       grid.appendChild(card);
