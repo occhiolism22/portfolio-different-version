@@ -16,6 +16,7 @@
     --paper: #fbfaf7;
     --pinky: #f0ede6;
     --blush: #eea3b8;
+    --hot-pink: #ff1680;
     --olive: #626b25;
     --teal: #244b3b;
     --bar-height: 46px;
@@ -73,7 +74,7 @@
     font-style: italic; font-weight: 400; white-space: nowrap; cursor: pointer;
     transition: color .2s, border-color .2s;
   }
-  .filter-btn:hover, .filter-btn.active { color: #a52e2b; border-color: #a52e2b; }
+  .filter-btn:hover, .filter-btn.active { color: var(--hot-pink); border-color: var(--hot-pink); }
   .work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(29,27,25,.16); }
   .work-card { position: relative; display: block; min-width: 0; padding: 0; border: 0; background: var(--rose); text-align: left; color: inherit; cursor: pointer; }
   .work-card:focus-visible { outline: 2px solid var(--rosewood); outline-offset: -2px; z-index: 2; }
@@ -92,19 +93,14 @@
   .work-title { display: block; margin-top: .35rem; font-family: Georgia, serif; font-size: clamp(.95rem, 1.2vw, 1.15rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 400; }
   .work-summary { display: none; }
   .is-hidden { display: none !important; }
-  .archive-gallery[hidden] { display: none; }
-  .archive-gallery { margin: 0 0 clamp(2rem, 4vw, 3.5rem); }
-  .archive-gallery-title { margin: 0; padding: .75rem clamp(1.25rem, 2.4vw, 2.4rem); border-bottom: 1px solid rgba(29,27,25,.2); font-family: Georgia, serif; font-size: 1rem; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-  .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; }
-  .archive-item { position: relative; display: block; min-width: 0; padding: 0; overflow: hidden; border: 0; background: #eeeae2; color: inherit; text-align: left; cursor: pointer; }
-  .archive-item img { display: block; width: 100%; aspect-ratio: 1.16; object-fit: contain; background: #eeeae2; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .archive-item { position: relative; display: block; min-width: 0; padding: 0; overflow: hidden; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+  .archive-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: transparent; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .archive-item:hover img, .archive-item:focus-visible img { transform: scale(1.025); }
   .archive-item-copy { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .7rem .8rem .8rem; background: var(--rose); }
   .archive-item:hover .archive-item-count, .archive-item:focus-visible .archive-item-count { color: rgba(255,255,255,.72); }
   .archive-item-title { font-size: .95rem; line-height: 1.25; }
   .archive-item-count { flex: 0 0 auto; color: rgba(29,27,25,.65); font-size: .72rem; font-variant-numeric: tabular-nums; }
-  .archive-empty { margin: 0; color: rgba(0, 0, 0, .65); font-size: .95rem; }
-
   .archive-detail { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 1.25rem clamp(1rem, 4vw, 4rem); background: var(--rose); }
   .archive-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(29,27,25,.3); }
   .archive-detail-heading { margin: 0; font-family: Georgia, serif; font-size: clamp(1.8rem, 4vw, 3.5rem); font-weight: 400; line-height: 1; letter-spacing: -.04em; }
@@ -141,7 +137,7 @@
   .about-main .about-greeting em { color: var(--olive); font-family: Georgia, serif; font-weight: 400; }
   .about-main .about-intro p { max-width: 54em; margin: 0 0 1rem; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.5; }
   .about-intro .about-quote { padding-left: 1rem; border-left: 2px solid var(--olive); }
-  .about-download { display: inline-block; margin: .4rem 0 2.5rem; padding: .65rem 1rem; border: 1px solid var(--coffee); background: var(--sand); font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .about-download { display: inline-block; margin: .4rem 0 2.5rem; padding: .65rem 1rem; border: 1px solid var(--coffee); background: var(--coffee); color: #fff; font-size: .9rem; font-weight: 600; text-decoration: none; }
   .about-download:hover { background: var(--olive); color: #fff; }
   .about-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,.2); }
   .about-columns h3 { margin: 0 0 1rem; font-size: 1rem; }
@@ -150,7 +146,7 @@
   .about-entry small { display: block; margin-top: .2rem; color: rgba(0,0,0,.65); font-size: .75rem; }
   .about-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
   .about-tags span { padding: .35rem .6rem; border: 1px solid var(--coffee); background: var(--pinky); font-size: .78rem; }
-  .about-tags.tools span { background: var(--teal); color: #fff; }
+  .about-tags.tools span { border-color: var(--olive); background: rgba(98,107,37,.12); color: var(--olive); }
   .about-media-heading { margin-top: 1.5rem !important; }
   .about-tags.fields span { background: var(--blush); }
   .section p { max-width: 38em; margin: 0 0 1em; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; }
@@ -238,14 +234,14 @@
       display: grid; place-items: center;
       position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
       width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
-      border: 1px solid var(--coffee); border-radius: 50%; background: var(--coffee);
+      border: 1px solid currentColor; border-radius: 50%; background: currentColor;
       font-size: 14px; font-weight: 700; color: var(--coffee);
-      transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s;
+      transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s, color .15s;
     }
-    #cursor.big, #cursor.link { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; background: var(--rosewood); border-color: var(--coffee); }
-    #cursor.pressed { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: var(--coffee); border-color: var(--coffee); }
-    #cursor.flip-arrow { width: auto; height: auto; margin: -1rem 0 0 -1rem; border: 0; border-radius: 0; background: none; color: var(--rosewood); font-size: 2rem; font-weight: 900; line-height: 1; -webkit-text-stroke: 1px var(--rosewood); }
-    #cursor.flip-arrow.pressed { width: auto; height: auto; margin: -1rem 0 0 -1rem; border: 0; background: none; color: var(--rosewood); }
+    #cursor.big, #cursor.link { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; background: currentColor; border-color: currentColor; }
+    #cursor.pressed { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: currentColor; border-color: currentColor; }
+    #cursor.flip-arrow { width: auto; height: auto; margin: -1rem 0 0 -1rem; border: 0; border-radius: 0; background: none; color: currentColor; font-size: 2rem; font-weight: 900; line-height: 1; -webkit-text-stroke: 1px currentColor; }
+    #cursor.flip-arrow.pressed { width: auto; height: auto; margin: -1rem 0 0 -1rem; border: 0; background: none; color: currentColor; }
   }
 
   @media (max-width: 800px) {
@@ -319,31 +315,7 @@
       <button type="button" class="filter-btn" data-category="poster" aria-pressed="false" data-i18n="archivePosters">Poster</button>
       <button type="button" class="filter-btn" data-category="album-covers" aria-pressed="false" data-i18n="archiveAlbumCovers">Albumcover</button>
     </div>
-    <section class="archive-gallery" data-gallery="photography">
-      <h2 class="archive-gallery-title" data-i18n="archivePhotography">Fotografie</h2>
-      <p class="archive-empty" data-i18n="archiveEmptyPhotography">Weitere Fotografien folgen hier.</p>
-      <div class="archive-grid"></div>
-    </section>
-    <section class="archive-gallery" data-gallery="visual">
-      <h2 class="archive-gallery-title" data-i18n="archiveVisual">Visuelle Experimente</h2>
-      <p class="archive-empty" data-i18n="archiveEmptyVisual">Weitere visuelle Experimente folgen hier.</p>
-      <div class="archive-grid"></div>
-    </section>
-    <section class="archive-gallery" data-gallery="blender">
-      <h2 class="archive-gallery-title" data-i18n="archiveBlender">Blender-Experimente</h2>
-      <p class="archive-empty" data-i18n="archiveEmptyBlender">Weitere Blender-Experimente folgen hier.</p>
-      <div class="archive-grid"></div>
-    </section>
-    <section class="archive-gallery" data-gallery="poster">
-      <h2 class="archive-gallery-title" data-i18n="archivePosters">Poster</h2>
-      <p class="archive-empty" data-i18n="archiveEmptyPosters">Weitere Poster kommen hierhin.</p>
-      <div class="archive-grid"></div>
-    </section>
-    <section class="archive-gallery" data-gallery="album-covers">
-      <h2 class="archive-gallery-title" data-i18n="archiveAlbumCovers">Albumcover</h2>
-      <p class="archive-empty" data-i18n="archiveEmptyAlbumCovers">Weitere Albumcover kommen hierhin.</p>
-      <div class="archive-grid"></div>
-    </section>
+    <div class="archive-grid" id="archive-grid"></div>
   </section>
 
   <section class="section page" id="ueber-mich" hidden>
@@ -458,6 +430,7 @@
   var selectedGrid = document.getElementById("selected-projects");
   var workCategories = document.getElementById("work-categories");
   var archiveCategories = document.getElementById("archive-categories");
+  var archiveGrid = document.getElementById("archive-grid");
   var activeProjectIndex = null;
   var activeArchiveGroup = null;
   var activeArchiveIndex = 0;
@@ -633,16 +606,16 @@
   }
 
   function renderArchive() {
-    var galleries = {};
-    document.querySelectorAll(".archive-gallery").forEach(function (gallery) {
-      galleries[gallery.getAttribute("data-gallery")] = gallery;
-      gallery.querySelector(".archive-grid").innerHTML = "";
+    var categories = {};
+    archiveCategories.querySelectorAll("[data-category]").forEach(function (button) {
+      var category = button.getAttribute("data-category");
+      if (category !== "all") categories[category] = true;
     });
+    archiveGrid.innerHTML = "";
     var groups = [];
     var groupMap = {};
     window.ARCHIVE_ITEMS.forEach(function (item) {
-      var gallery = galleries[item.category];
-      if (!gallery) throw new Error("Unknown archive category: " + item.category);
+      if (!categories[item.category]) throw new Error("Unknown archive category: " + item.category);
       var titleDe = item.title.de.replace(/\s+\d{1,2}$/, "");
       var groupKey = item.category + ":" + titleDe;
       if (!groupMap[groupKey]) {
@@ -659,10 +632,10 @@
       groupMap[groupKey].items.push(item);
     });
     groups.forEach(function (group) {
-      var gallery = galleries[group.category];
       var card = document.createElement("button");
       card.type = "button";
       card.className = "archive-item";
+      card.setAttribute("data-category", group.category);
       card.setAttribute("aria-label", window.siteTranslate("workCardOpen") + ": " + localize(group.title));
       var image = document.createElement("img");
       image.src = group.items[0].src;
@@ -687,11 +660,7 @@
         attachPreview(card, image, group.items.map(function (item) { return item.src; }));
       }
       card.addEventListener("click", function () { openArchiveGroup(group, card); });
-      gallery.querySelector(".archive-grid").appendChild(card);
-    });
-    document.querySelectorAll(".archive-gallery").forEach(function (gallery) {
-      var empty = gallery.querySelector(".archive-empty");
-      empty.hidden = gallery.querySelector(".archive-grid").children.length > 0;
+      archiveGrid.appendChild(card);
     });
   }
 
@@ -753,8 +722,8 @@
         item.classList.toggle("active", active);
         item.setAttribute("aria-pressed", active ? "true" : "false");
       });
-      document.querySelectorAll(".archive-gallery").forEach(function (gallery) {
-        gallery.hidden = category !== "all" && gallery.getAttribute("data-gallery") !== category;
+      archiveGrid.querySelectorAll(".archive-item").forEach(function (card) {
+        card.hidden = category !== "all" && card.getAttribute("data-category") !== category;
       });
     });
   });
@@ -942,7 +911,7 @@
       if (!flipAudio || flipAudioSource !== cfg.sound) {
         flipAudio = new Audio(cfg.sound);
         flipAudio.preload = "auto";
-        flipAudio.volume = 0.55;
+        flipAudio.volume = 0.715;
         flipAudioSource = cfg.sound;
       }
       if (flipAudio.currentTime > 0) flipAudio.currentTime = 0;
@@ -1204,16 +1173,29 @@
   var cursorEl = document.getElementById("cursor");
   window.addEventListener("pointermove", function (e) {
     if (!cursorEl) return;
+    var target = e.target;
+    var colorTarget = target.closest && target.closest(".filter-btn, .work-card-copy, .archive-item-copy, .about-greeting em, .about-tags span, .about-download, .d-meta");
+    var card = target.closest && target.closest(".work-card, .archive-item");
+    if (!colorTarget && card) colorTarget = card.querySelector(".work-card-copy, .archive-item-copy") || card;
+    if (!colorTarget) colorTarget = target.closest && target.closest("a, button") || target;
     cursorEl.style.opacity = 1;
     cursorEl.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
-    var flipStage = e.target.closest && e.target.closest(".flip-stage");
-    if (flipStage) {
-      cursorEl.textContent = e.clientX < flipStage.getBoundingClientRect().left + flipStage.clientWidth / 2 ? "←" : "→";
-      cursorEl.className = "flip-arrow";
-    } else {
-      cursorEl.textContent = "";
-      cursorEl.className = e.target.closest && e.target.closest("a, button") ? "link" : "";
-    }
+    var flipStage = target.closest && target.closest(".flip-stage");
+    window.requestAnimationFrame(function () {
+      var color = window.getComputedStyle(colorTarget).color;
+      cursorEl.style.color = color;
+      if (flipStage) {
+        cursorEl.textContent = e.clientX < flipStage.getBoundingClientRect().left + flipStage.clientWidth / 2 ? "←" : "→";
+        cursorEl.className = "flip-arrow";
+        cursorEl.style.backgroundColor = "transparent";
+        cursorEl.style.borderColor = "transparent";
+      } else {
+        cursorEl.textContent = "";
+        cursorEl.style.backgroundColor = color;
+        cursorEl.style.borderColor = color;
+        cursorEl.className = target.closest && target.closest("a, button") ? "link" : "";
+      }
+    });
   });
   window.addEventListener("pointerdown", function () { if (cursorEl) cursorEl.classList.add("pressed"); });
   window.addEventListener("pointerup", function () { if (cursorEl) cursorEl.classList.remove("pressed"); });

@@ -83,17 +83,17 @@
       display: grid; place-items: center;
       position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
       width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
-      border: 1px solid var(--coffee); border-radius: 50%; background: var(--coffee);
+      border: 1px solid currentColor; border-radius: 50%; background: currentColor;
       font-size: 14px; font-weight: 700; color: var(--coffee);
-      transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s;
+      transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s, color .15s;
     }
     #cursor.big, #cursor.link {
       width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px;
-      background: var(--rosewood); border-color: var(--coffee);
+      background: currentColor; border-color: currentColor;
     }
     #cursor.pressed {
       width: 18px; height: 18px; margin: -9px 0 0 -9px;
-      background: var(--coffee); border-color: var(--coffee);
+      background: currentColor; border-color: currentColor;
     }
   }
 
@@ -657,6 +657,14 @@
       cursorEl.className = "";
       if (cursorText) cursorText.textContent = "";
     }
+    var colorTarget = e.target.closest && e.target.closest("a, button");
+    colorTarget = colorTarget || e.target;
+    window.requestAnimationFrame(function () {
+      var cursorColor = window.getComputedStyle(colorTarget).color;
+      cursorEl.style.color = cursorColor;
+      cursorEl.style.backgroundColor = cursorColor;
+      cursorEl.style.borderColor = cursorColor;
+    });
   });
 
   window.addEventListener("pointerdown", function () {
