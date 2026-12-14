@@ -165,6 +165,24 @@
     { category: "poster", title: { de: "WeHear You – Poster", en: "WeHear You – Poster" }, src: "assets/images/archive/visual-wehear-01.jpg" },
     { category: "album-covers", title: { de: "Albumcover – Entwurf 1", en: "Album cover – Draft 1" }, src: "assets/images/archive/visual-album-01.jpg" },
     { category: "album-covers", title: { de: "Albumcover – Entwurf 2", en: "Album cover – Draft 2" }, src: "assets/images/archive/visual-album-02.jpg" },
-    { category: "album-covers", title: { de: "Jorja Smith – Albumcover", en: "Jorja Smith – Album cover" }, src: "assets/images/archive/album-cover-jorja.jpg" }
+    { category: "album-covers", title: { de: "Jorja Smith – Albumcover", en: "Jorja Smith – Album cover" }, src: "assets/images/archive/album-cover-jorja.jpg" },
+    { category: "blender", title: { de: "Ornaments 17", en: "Ornaments 17" }, src: "assets/videos/ornaments-loop.mp4", type: "video" },
+    { category: "blender", title: { de: "Martini Matcha 03", en: "Martini Matcha 03" }, src: "assets/videos/martini-matcha.mp4", type: "video" },
+    {
+      category: "visual",
+      title: { de: "Blühende Pflanze", en: "Blooming Plant" },
+      src: "assets/videos/blooming-plant-touchdesigner.mp4",
+      type: "video",
+      poster: "assets/images/archive/visual-blooming-plant.png",
+      tools: "TouchDesigner"
+    },
+    {
+      category: "visual",
+      title: { de: "Spidernet", en: "Spidernet" },
+      src: "assets/videos/spidernet-touchdesigner.mp4",
+      type: "video",
+      poster: "assets/images/archive/visual-spidernet.png",
+      tools: "TouchDesigner"
+    }
   );
 })();

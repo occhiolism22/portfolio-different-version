@@ -110,6 +110,8 @@
   .archive-detail-close:hover { background: var(--coffee); color: var(--rose); }
   .archive-detail-image-wrap { display: grid; width: 100%; max-width: 76rem; height: min(52vh, 38rem); min-height: 15rem; margin: 0 auto; place-items: center; padding: 1.25rem 0 0; }
   .archive-detail-image { display: block; width: auto; height: auto; max-width: min(100%, 70rem); max-height: min(45vh, 32rem); object-fit: contain; }
+  .archive-detail-video { display: block; width: auto; height: auto; max-width: min(100%, 70rem); max-height: min(45vh, 32rem); background: #000; cursor: auto !important; }
+  .archive-detail-credit { margin: .4rem 0 0; font-size: .8rem; color: rgba(29,27,25,.7); }
   .archive-detail-controls { display: flex; justify-content: center; align-items: center; gap: 1rem; padding: .75rem 0; border-top: 1px solid rgba(29,27,25,.3); }
   .archive-detail-controls button { display: grid; place-items: center; width: 3.75rem; height: 3.5rem; padding: 0; border: 0; background: transparent; color: var(--coffee); font-size: 2.2rem; line-height: 1; text-shadow: 0 0 .45rem rgba(255,255,255,.85); box-shadow: none; cursor: pointer; transition: color .18s, transform .18s; }
   .archive-detail-controls button:hover:not(:disabled) { background: transparent; color: var(--rosewood); transform: scale(1.1); }
@@ -159,6 +161,17 @@
   .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 1.4rem; letter-spacing: -0.02em; }
 
   #impressum { padding: 4rem clamp(1.25rem, 4.8vw, 5rem); }
+  .impressum-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .7fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); max-width: 1100px; margin: 0 auto; }
+  .impressum-copy a { text-decoration: none; }
+  .impressum-copy a:hover { color: var(--rosewood); }
+  .impressum-star { width: 100%; max-width: 18rem; margin: 0 auto; text-align: center; }
+  .model-viewer { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; touch-action: pan-y; }
+  .model-viewer canvas { display: block; width: 100%; height: 100%; }
+  .impressum-star-viewer { aspect-ratio: 1; transition: transform .35s cubic-bezier(.2,.7,.2,1), filter .35s; transform-origin: center; }
+  .impressum-star-viewer.is-popped { transform: translateY(-.45rem) scale(1.06); filter: drop-shadow(0 .8rem 1rem rgba(29,27,25,.18)); }
+  .impressum-star figcaption { display: grid; gap: .25rem; font-size: .85rem; }
+  .impressum-star figcaption span { font-family: Georgia, serif; font-size: 1.15rem; }
+  .impressum-star figcaption small { color: rgba(29,27,25,.65); font-size: .72rem; }
   #impressum h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0 0 1.5rem; font-weight: 500; letter-spacing: -.04em; }
   #impressum p { font-size: 1rem; line-height: 1.6; max-width: 36em; }
   .site-footer {
@@ -266,6 +279,7 @@
     .about-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flip-overview-spreads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .impressum-layout { grid-template-columns: minmax(0, 1fr) minmax(12rem, .7fr); gap: 1.5rem; }
   }
   @media (max-width: 560px) {
     :root { --bar-height: 74px; }
@@ -285,6 +299,9 @@
     .about-layout { grid-template-columns: 1fr; }
     .about-profile { max-width: 20rem; margin: 0 auto 1rem; transform: none; }
     .about-columns { grid-template-columns: 1fr; }
+    .impressum-layout { grid-template-columns: 1fr; }
+    .impressum-star { max-width: 14rem; }
+    .impressum-star-viewer.is-popped { transform: translateY(-.25rem) scale(1.04); }
   }
 </style>
 </head>
@@ -408,10 +425,21 @@
   </section>
 
   <section class="section page" id="impressum" hidden>
-    <h2 data-i18n="navImpressum">Impressum</h2>
-    <p>Angaben gemäß § 5 DDG</p>
-    <p>Amira Naaiyess<br>Elsenstr. 5<br>12435 Berlin Treptow</p>
-    <p>E-Mail: amira.alzahra@aol.com</p>
+    <div class="impressum-layout">
+      <div class="impressum-copy">
+        <h2 data-i18n="navImpressum">Impressum</h2>
+        <p>Angaben gemäß § 5 DDG</p>
+        <p>Amira Naaiyess<br>Elsenstr. 5<br>12435 Berlin Treptow</p>
+        <p>E-Mail: <a id="impressum-email" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a></p>
+      </div>
+      <figure class="impressum-star">
+        <div class="model-viewer impressum-star-viewer" data-model-src="assets/models/nurstern.glb" data-rotate-trigger="#impressum-email" role="img" aria-label="3D-Stern" data-i18n-aria-label="starModelLabel"></div>
+        <figcaption>
+          <span data-i18n="starModelTitle">Nurstern</span>
+          <small data-i18n="starModelHint">Fährt beim Hover leicht heraus</small>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 </main>
 
@@ -425,12 +453,14 @@
   </header>
   <div class="archive-detail-image-wrap">
     <img class="archive-detail-image" id="archive-detail-image" alt="">
+    <video class="archive-detail-video" id="archive-detail-video" controls playsinline preload="metadata" hidden></video>
   </div>
   <nav class="archive-detail-controls" aria-label="Archive project images">
     <button id="archive-detail-prev" type="button" aria-label="Previous image">←</button>
     <span class="archive-detail-position" id="archive-detail-position" aria-live="polite"></span>
     <button id="archive-detail-next" type="button" aria-label="Next image">→</button>
   </nav>
+  <p class="archive-detail-credit" id="archive-detail-credit" hidden></p>
 </section>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
@@ -469,6 +499,8 @@
   var archiveDialogTitle = document.getElementById("archive-detail-title");
   var archiveDialogMeta = document.getElementById("archive-detail-meta");
   var archiveDialogImage = document.getElementById("archive-detail-image");
+  var archiveDialogVideo = document.getElementById("archive-detail-video");
+  var archiveDialogCredit = document.getElementById("archive-detail-credit");
   var archiveDialogImageWrap = document.querySelector(".archive-detail-image-wrap");
   var archiveDialogPosition = document.getElementById("archive-detail-position");
   var archiveDialogClose = document.getElementById("archive-detail-close");
@@ -710,8 +742,9 @@
       card.className = "archive-item";
       card.setAttribute("data-category", group.category);
       card.setAttribute("aria-label", window.siteTranslate("workCardOpen") + ": " + localize(group.title));
+      var cover = group.items.find(function (item) { return item.type !== "video"; }) || group.items[0];
       var image = document.createElement("img");
-      image.src = group.items[0].src;
+      image.src = cover.poster || cover.src;
       image.alt = localize(group.title);
       image.loading = "lazy";
       image.decoding = "async";
@@ -722,16 +755,28 @@
       title.textContent = localize(group.title);
       var count = document.createElement("span");
       count.className = "archive-item-count";
-      count.textContent = group.items.length === 1
-        ? (window.siteLanguage() === "en" ? "1 image" : "1 Bild")
-        : String(group.items.length).padStart(2, "0") + (window.siteLanguage() === "en" ? " images" : " Bilder");
+      var imageCount = group.items.filter(function (item) { return item.type !== "video"; }).length;
+      var videoCount = group.items.length - imageCount;
+      if (videoCount && imageCount) {
+        count.textContent = window.siteLanguage() === "en"
+          ? imageCount + (imageCount === 1 ? " image" : " images") + " · " + videoCount + (videoCount === 1 ? " video" : " videos")
+          : imageCount + (imageCount === 1 ? " Bild" : " Bilder") + " · " + videoCount + (videoCount === 1 ? " Video" : " Videos");
+      } else if (videoCount) {
+        count.textContent = videoCount === 1
+          ? (window.siteLanguage() === "en" ? "1 video" : "1 Video")
+          : String(videoCount).padStart(2, "0") + (window.siteLanguage() === "en" ? " videos" : " Videos");
+      } else {
+        count.textContent = imageCount === 1
+          ? (window.siteLanguage() === "en" ? "1 image" : "1 Bild")
+          : String(imageCount).padStart(2, "0") + (window.siteLanguage() === "en" ? " images" : " Bilder");
+      }
+      if (group.items.length === 1 && group.items[0].tools) count.textContent += " · " + group.items[0].tools;
       copy.appendChild(title);
       copy.appendChild(count);
       card.appendChild(image);
       card.appendChild(copy);
-      if (group.items.length > 1) {
-        attachPreview(card, image, group.items.map(function (item) { return item.src; }));
-      }
+      var imageSources = group.items.filter(function (item) { return item.type !== "video"; }).map(function (item) { return item.src; });
+      if (imageSources.length > 1) attachPreview(card, image, imageSources);
       card.addEventListener("click", function () { openArchiveGroup(group, card); });
       archiveGrid.appendChild(card);
     });
@@ -739,8 +784,28 @@
 
   function updateArchiveImage() {
     var item = activeArchiveGroup.items[activeArchiveIndex];
-    archiveDialogImage.src = item.src;
-    archiveDialogImage.alt = localize(item.title);
+    if (item.type === "video") {
+      archiveDialogImage.hidden = true;
+      archiveDialogVideo.hidden = false;
+      archiveDialogVideo.setAttribute("aria-label", localize(item.title));
+      var videoSrc = encodeURI(item.src);
+      if (archiveDialogVideo.getAttribute("src") !== videoSrc) {
+        archiveDialogVideo.setAttribute("src", videoSrc);
+        archiveDialogVideo.load();
+      }
+    } else {
+      archiveDialogVideo.pause();
+      archiveDialogVideo.removeAttribute("src");
+      archiveDialogVideo.load();
+      archiveDialogVideo.hidden = true;
+      archiveDialogImage.hidden = false;
+      archiveDialogImage.src = item.src;
+      archiveDialogImage.alt = localize(item.title);
+    }
+    archiveDialogCredit.textContent = item.tools
+      ? window.siteTranslate("archiveMadeWith") + " " + item.tools
+      : "";
+    archiveDialogCredit.hidden = !item.tools;
     archiveDialogPosition.textContent = String(activeArchiveIndex + 1).padStart(2, "0") + " / " + String(activeArchiveGroup.items.length).padStart(2, "0");
     archiveDialogPrevious.disabled = activeArchiveGroup.items.length < 2;
     archiveDialogNext.disabled = activeArchiveGroup.items.length < 2;
@@ -753,10 +818,11 @@
 
   function startArchiveSlideshow() {
     stopArchiveSlideshow();
-    if (!activeArchiveGroup || activeArchiveGroup.items.length < 2) return;
+    if (!activeArchiveGroup || activeArchiveGroup.items.length < 2 || activeArchiveGroup.items[activeArchiveIndex].type === "video") return;
     archiveSlideTimer = window.setInterval(function () {
       activeArchiveIndex = (activeArchiveIndex + 1) % activeArchiveGroup.items.length;
       updateArchiveImage();
+      if (activeArchiveGroup.items[activeArchiveIndex].type === "video") stopArchiveSlideshow();
     }, 2600);
   }
 
@@ -783,9 +849,9 @@
     archiveDialogMeta.textContent = window.siteTranslate(categoryKey);
     archiveDialogClose.textContent = window.siteLanguage() === "en" ? "Close" : "Schließen";
     archiveDialogClose.setAttribute("aria-label", archiveDialogClose.textContent);
-    archiveDialog.querySelector(".archive-detail-controls").setAttribute("aria-label", window.siteLanguage() === "en" ? "Project images" : "Projektbilder");
-    archiveDialogPrevious.setAttribute("aria-label", window.siteLanguage() === "en" ? "Previous image" : "Vorheriges Bild");
-    archiveDialogNext.setAttribute("aria-label", window.siteLanguage() === "en" ? "Next image" : "Nächstes Bild");
+    archiveDialog.querySelector(".archive-detail-controls").setAttribute("aria-label", window.siteLanguage() === "en" ? "Project media" : "Projektmedien");
+    archiveDialogPrevious.setAttribute("aria-label", window.siteLanguage() === "en" ? "Previous item" : "Vorheriges Element");
+    archiveDialogNext.setAttribute("aria-label", window.siteLanguage() === "en" ? "Next item" : "Nächstes Element");
     archiveDialog.hidden = false;
     archiveDialog.scrollTop = 0;
     updateArchiveImage();
@@ -796,6 +862,9 @@
   function closeArchiveGroup() {
     if (archiveDialog.hidden) return;
     stopArchiveSlideshow();
+    archiveDialogVideo.pause();
+    archiveDialogVideo.removeAttribute("src");
+    archiveDialogVideo.load();
     archiveDialog.hidden = true;
     activeArchiveGroup = null;
     if (archiveTrigger && document.contains(archiveTrigger)) archiveTrigger.focus();
@@ -805,6 +874,7 @@
   archiveDialogPrevious.addEventListener("click", function () { showAdjacentArchiveImage(-1); });
   archiveDialogNext.addEventListener("click", function () { showAdjacentArchiveImage(1); });
   archiveDialogImageWrap.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest("video")) return;
     if (!activeArchiveGroup || activeArchiveGroup.items.length < 2) return;
     var bounds = archiveDialogImageWrap.getBoundingClientRect();
     showAdjacentArchiveImage(event.clientX < bounds.left + bounds.width / 2 ? -1 : 1);
@@ -952,6 +1022,7 @@
     if (!archiveDialog.hidden) {
       if (e.key === "Tab") {
         var archiveFocusables = [archiveDialogClose, archiveDialogPrevious, archiveDialogNext].filter(function (button) { return !button.disabled; });
+        if (!archiveDialogVideo.hidden) archiveFocusables.splice(1, 0, archiveDialogVideo);
         var firstArchiveControl = archiveFocusables[0];
         var lastArchiveControl = archiveFocusables[archiveFocusables.length - 1];
         if (e.shiftKey && document.activeElement === firstArchiveControl) {
@@ -962,6 +1033,7 @@
           firstArchiveControl.focus();
         }
       } else if (e.key === "Escape") closeArchiveGroup();
+      else if (e.target === archiveDialogVideo && (e.key === "ArrowRight" || e.key === "ArrowLeft")) return;
       else if (e.key === "ArrowRight") showAdjacentArchiveImage(1);
       else if (e.key === "ArrowLeft") showAdjacentArchiveImage(-1);
       return;
@@ -1297,6 +1369,10 @@
     var target = e.target;
     cursorEl.style.opacity = 1;
     cursorEl.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+    if (target.closest && target.closest("#archive-detail-video")) {
+      cursorEl.style.opacity = 0;
+      return;
+    }
     var flipStage = target.closest && target.closest(".flip-stage");
     var archiveStage = activeArchiveGroup && activeArchiveGroup.items.length > 1 && target.closest && target.closest(".archive-detail-image-wrap");
     var arrowStage = flipStage || archiveStage;
@@ -1351,5 +1427,9 @@
   route();
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="model-preview.js"></script>
+<script>window.initHoverModels();</script>
 </body>
 </html>
