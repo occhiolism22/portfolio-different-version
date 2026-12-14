@@ -33,6 +33,8 @@
     scene.add(modelRoot);
     var rotationAxis = host.getAttribute("data-rotation-axis") === "z" ? "z" : "y";
     var autoRotate = host.getAttribute("data-auto-rotate") !== "false";
+    var scrollRotate = host.getAttribute("data-scroll-rotate") === "true";
+    var scrollRotationOffset = 0;
     var modelScale = Number(host.getAttribute("data-model-scale")) || 1.65;
     var modelColor = host.getAttribute("data-model-color");
     var loaded = false;
@@ -51,6 +53,12 @@
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       if (loaded) renderer.render(scene, camera);
+    }
+
+    function updateScrollRotation() {
+      if (!scrollRotate || !loaded || reducedMotion) return;
+      modelRoot.rotation.y = window.scrollY * 0.006 + scrollRotationOffset;
+      renderer.render(scene, camera);
     }
 
     function rotate() {
@@ -102,7 +110,9 @@
     });
     host.addEventListener("pointermove", function (event) {
       if (!dragging) return;
-      modelRoot.rotation[rotationAxis] += (event.clientX - lastPointerX) * 0.01;
+      var deltaX = (event.clientX - lastPointerX) * 0.01;
+      modelRoot.rotation[rotationAxis] += deltaX;
+      if (scrollRotate && rotationAxis === "y") scrollRotationOffset += deltaX;
       if (rotationAxis !== "z") {
         modelRoot.rotation.x = THREE.MathUtils.clamp(
           modelRoot.rotation.x + (event.clientY - lastPointerY) * 0.01,
@@ -123,9 +133,13 @@
         else if (event.key === "ArrowRight" || event.key === "ArrowUp") modelRoot.rotation.z += step;
         else return;
       } else {
-        if (event.key === "ArrowLeft") modelRoot.rotation.y -= step;
-        else if (event.key === "ArrowRight") modelRoot.rotation.y += step;
-        else if (event.key === "ArrowUp") modelRoot.rotation.x = Math.max(-1.35, modelRoot.rotation.x - step);
+        if (event.key === "ArrowLeft") {
+          modelRoot.rotation.y -= step;
+          if (scrollRotate) scrollRotationOffset -= step;
+        } else if (event.key === "ArrowRight") {
+          modelRoot.rotation.y += step;
+          if (scrollRotate) scrollRotationOffset += step;
+        } else if (event.key === "ArrowUp") modelRoot.rotation.x = Math.max(-1.35, modelRoot.rotation.x - step);
         else if (event.key === "ArrowDown") modelRoot.rotation.x = Math.min(1.35, modelRoot.rotation.x + step);
         else return;
       }
@@ -161,6 +175,7 @@
       if (document.hidden) stopAnimation();
       else startAnimation();
     });
+    if (scrollRotate) window.addEventListener("scroll", updateScrollRotation, { passive: true });
 
     new THREE.GLTFLoader().load(
       host.getAttribute("data-model-src"),
@@ -193,6 +208,7 @@
         loaded = true;
         host.classList.add("is-loaded");
         render();
+        updateScrollRotation();
         startAnimation();
       },
       undefined,

@@ -43,44 +43,6 @@
       }
     },
     {
-      id: "briefe-an-milena",
-      title: { de: "Briefe an Milena", en: "Letters to Milena" },
-      kind: { de: "Editorial Design", en: "Editorial Design" },
-      year: "",
-      summary: {
-        de: "Eine visuelle Adaption von Kafkas Briefen an Milena Jesenská – gestaltet als Magazin.",
-        en: "A visual adaptation of Kafka's letters to Milena Jesenská, designed as a magazine."
-      },
-      fields: {
-        context: {
-          de: "Eine moderne Adaption von Franz Kafkas Briefen an Milena Jesenská.",
-          en: "A contemporary adaptation of Franz Kafka's letters to Milena Jesenská."
-        },
-        contribution: {
-          de: "Magazinkonzept und Gestaltung.",
-          en: "Magazine concept and design."
-        }
-      },
-      preview: "assets/images/briefe-milena/page-0001.jpg",
-      media: {
-        flipbook: {
-          folder: "assets/images/briefe-milena/",
-          name: "page-{n}.jpg",
-          pad: 4,
-          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-          ratio: 0.7
-        }
-      },
-      extra: [{
-        src: "assets/images/briefe-milena/printed-book.jpg",
-        alt: {
-          de: "Das gedruckte Magazin Briefe an Milena in der Hand",
-          en: "The printed Letters to Milena magazine held in a hand"
-        },
-        caption: { de: "Gedrucktes Exemplar", en: "Printed copy" }
-      }]
-    },
-    {
       id: "enter-the-tub",
       title: { de: "Enter the Tub", en: "Enter the Tub" },
       kind: { de: "3D-Animation", en: "3D Animation" },
@@ -199,6 +161,44 @@
       },
       preview: "assets/images/projects/juniorintrotitelbild.png",
       media: { video: "assets/videos/juniorintro.mp4", volume: 0.5 }
+    },
+    {
+      id: "briefe-an-milena",
+      title: { de: "Briefe an Milena", en: "Letters to Milena" },
+      kind: { de: "Editorial Design", en: "Editorial Design" },
+      year: "",
+      summary: {
+        de: "Eine visuelle Adaption von Kafkas Briefen an Milena Jesenská – gestaltet als Magazin.",
+        en: "A visual adaptation of Kafka's letters to Milena Jesenská, designed as a magazine."
+      },
+      fields: {
+        context: {
+          de: "Eine moderne Adaption von Franz Kafkas Briefen an Milena Jesenská.",
+          en: "A contemporary adaptation of Franz Kafka's letters to Milena Jesenská."
+        },
+        contribution: {
+          de: "Magazinkonzept und Gestaltung.",
+          en: "Magazine concept and design."
+        }
+      },
+      preview: "assets/images/briefe-milena/page-0001.jpg",
+      media: {
+        flipbook: {
+          folder: "assets/images/briefe-milena/",
+          name: "page-{n}.jpg",
+          pad: 4,
+          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+          ratio: 0.7
+        }
+      },
+      extra: [{
+        src: "assets/images/briefe-milena/printed-book.jpg",
+        alt: {
+          de: "Das gedruckte Magazin Briefe an Milena in der Hand",
+          en: "The printed Letters to Milena magazine held in a hand"
+        },
+        caption: { de: "Gedrucktes Exemplar", en: "Printed copy" }
+      }]
     },
     {
       id: "misunderstood-video",
