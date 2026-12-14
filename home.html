@@ -51,13 +51,14 @@
   .intro { position: sticky; top: 82px; align-self: start; }
   .intro h1 { margin: 0 0 .25rem; font-size: clamp(2.4rem, 5vw, 5rem); line-height: .9; font-weight: 600; letter-spacing: -.07em; }
   .availability {
-    display: inline-flex; align-items: center; gap: .5rem;
-    margin: .9rem 0 0; padding: .35rem .7rem;
-    border: 1px solid rgba(29,27,25,.25); border-radius: 999px;
-    font-size: .76rem; font-weight: 500; line-height: 1.3;
+    display: flex; align-items: flex-start; gap: .65rem;
+    margin: .9rem 0 0; max-width: 20rem;
   }
+  .availability-copy { display: grid; gap: .2rem; }
+  .availability-label { color: var(--olive); font-size: .68rem; font-weight: 700; letter-spacing: .1em; line-height: 1.3; text-transform: uppercase; }
+  .availability-text { font-size: .84rem; font-weight: 500; line-height: 1.4; }
   .availability-dot {
-    width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%;
+    width: 7px; height: 7px; flex: 0 0 auto; margin-top: .34rem; border-radius: 50%;
     background: var(--olive);
     animation: pulse-dot 2.2s ease-in-out infinite;
   }
@@ -139,7 +140,13 @@
   <div class="home-layout">
     <aside class="intro">
       <h1>Amira</h1>
-      <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-i18n="internshipBadge">Pflichtpraktikum ab Feb · 3–6 Monate · Editorial, Film &amp; 3D</span></p>
+      <p class="availability">
+        <span class="availability-dot" aria-hidden="true"></span>
+        <span class="availability-copy">
+          <span class="availability-label" data-i18n="internshipStatus">Pflichtpraktikum ab Februar</span>
+          <span class="availability-text" data-i18n="internshipBadge">3–6 Monate · Editorial, Film &amp; 3D</span>
+        </span>
+      </p>
       <p class="role" data-i18n="aboutIntro">Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
       <h2 data-i18n="disciplines">Arbeitsbereiche</h2>
       <ul class="disciplines">

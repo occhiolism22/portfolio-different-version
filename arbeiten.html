@@ -78,6 +78,8 @@
   .work-card { position: relative; display: block; min-width: 0; padding: 0; border: 0; background: var(--rose); text-align: left; color: inherit; cursor: pointer; }
   .work-card:focus-visible { outline: 2px solid var(--rosewood); outline-offset: -2px; z-index: 2; }
   .work-card-image { display: block; width: 100%; aspect-ratio: 1.12; object-fit: cover; background: var(--pinky); }
+  .work-video-preview { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1.12; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .work-card.playing-video .work-video-preview { opacity: 1; }
   .work-preview { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 1.12; overflow: hidden; background: var(--rose); opacity: 0; pointer-events: none; transition: opacity .15s; }
   .work-card.show-preview .work-preview { opacity: 1; }
   .work-preview-pages { display: flex; width: 100%; height: 100%; gap: 1px; background: var(--sand); }
@@ -517,28 +519,70 @@
     if (project.media && project.media.flipbook) {
       var cfg = project.media.flipbook;
       attachMagazinePreview(card, cfg);
+    } else if (project.media && project.media.video) {
+      attachVideoPreview(card, project.media.video);
     }
     card.addEventListener("click", function () { openDetail(index, card); });
     return card;
   }
 
+  function attachVideoPreview(card, videoSrc) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var video = null;
+    var delay = null;
+    function start() {
+      if (delay || (video && !video.paused)) return;
+      delay = window.setTimeout(function () {
+        delay = null;
+        if (!video) {
+          video = document.createElement("video");
+          video.className = "work-video-preview";
+          video.src = encodeURI(videoSrc);
+          video.muted = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.preload = "none";
+          card.appendChild(video);
+        }
+        var playPromise = video.play();
+        if (playPromise && playPromise.catch) playPromise.catch(function () {});
+        card.classList.add("playing-video");
+      }, 280);
+    }
+    function stop() {
+      window.clearTimeout(delay);
+      delay = null;
+      card.classList.remove("playing-video");
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    }
+    card.addEventListener("pointerenter", start);
+    card.addEventListener("pointerleave", stop);
+    card.addEventListener("focus", start);
+    card.addEventListener("blur", stop);
+    card.addEventListener("click", stop);
+  }
+
   function attachPreview(card, image, sources) {
     if (sources.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var firstSource = image.src;
     var sourceIndex = 0;
     var timer = null;
     function stop() {
       window.clearInterval(timer);
       timer = null;
       sourceIndex = 0;
-      image.src = firstSource;
+      image.src = sources[0];
     }
     function start() {
       if (timer) return;
+      sourceIndex = (sourceIndex + 1) % sources.length;
+      image.src = sources[sourceIndex];
       timer = window.setInterval(function () {
         sourceIndex = (sourceIndex + 1) % sources.length;
         image.src = sources[sourceIndex];
-      }, 1900);
+      }, 1400);
     }
     card.addEventListener("pointerenter", start);
     card.addEventListener("pointerleave", stop);
