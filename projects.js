@@ -180,7 +180,6 @@
   addArchiveSeries("visual", "Briefe an Milena", "photo-briefe-", 12);
   addArchiveSeries("blender", "Star", "blender-star-", 7);
   addArchiveSeries("blender", "Ornaments", "blender-ornaments-", 16);
-  addArchiveSeries("blender", "Gothic Window", "blender-gothic-window-", 4);
   addArchiveSeries("blender", "Button Start", "blender-button-start-", 1);
   addArchiveSeries("blender", "While U Were Gone", "blender-while-u-were-gone-", 5);
   window.ARCHIVE_ITEMS.push(
@@ -217,6 +216,15 @@
     { category: "visual", title: { de: "Neomachina 02", en: "Neomachina 02" }, src: "assets/images/archive/visual-neomachina-02.jpg" },
     { category: "visual", title: { de: "Neomachina 03", en: "Neomachina 03" }, src: "assets/images/archive/visual-neomachina-03.jpg" },
     { category: "visual", title: { de: "Neomachina 04", en: "Neomachina 04" }, src: "assets/images/archive/visual-neomachina-04.jpg" },
+    {
+      category: "blender",
+      title: { de: "Gothic Window", en: "Gothic Window" },
+      src: "assets/models/gothic-window.glb",
+      type: "model",
+      modelScale: 2.4,
+      modelColor: "#e9b0ca",
+      poster: "assets/images/archive/blender-gothic-window-01.jpg"
+    },
     {
       category: "visual",
       title: { de: "Neomachina 05", en: "Neomachina 05" },
