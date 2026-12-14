@@ -156,9 +156,18 @@
   .mail:hover { color: var(--rosewood); }
   .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 1.4rem; letter-spacing: -0.02em; }
 
-  #impressum { padding: 3rem 1.5rem 4rem; }
-  #impressum h2 { font-size: 1.6rem; margin-bottom: 1rem; }
-  #impressum p { font-size: 1rem; line-height: 1.5; }
+  #impressum { padding: 4rem clamp(1.25rem, 4.8vw, 5rem); }
+  #impressum h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0 0 1.5rem; font-weight: 500; letter-spacing: -.04em; }
+  #impressum p { font-size: 1rem; line-height: 1.6; max-width: 36em; }
+  .site-footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.5rem clamp(1.25rem, 4.8vw, 5rem);
+    margin-top: 2rem; border-top: 1px solid rgba(29,27,25,.2);
+    font-size: .82rem; color: rgba(29,27,25,.75);
+  }
+  .site-footer-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+  .site-footer a { text-decoration: none; }
+  .site-footer a:hover { color: var(--rosewood); text-decoration: underline; }
 
   /* ---------- Detailansicht ---------- */
   .detail { position: fixed; inset: 0; z-index: 30; background: var(--rose); overflow-y: auto; }
@@ -297,11 +306,18 @@
     </div>
     <nav class="filter-bar" id="work-categories" data-i18n-aria-label="workCategories" aria-label="Arbeitskategorien"></nav>
     <div class="work-grid" id="selected-projects"></div>
+    <footer class="site-footer">
+      <span>Amira-Alzahra Naaiyess</span>
+      <div class="site-footer-links">
+        <a href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
+        <a href="#impressum" data-i18n="navImpressum">Impressum</a>
+      </div>
+    </footer>
   </section>
 
   <section class="project-page page" id="archiv" hidden>
     <div class="page-head">
-      <h1 data-i18n="archiveTitle">Archiv</h1>
+      <h1 data-i18n="archiveTitle">Visual Experiments</h1>
     </div>
     <div class="filter-bar" id="archive-categories" data-i18n-aria-label="archiveCategories" aria-label="Archivkategorien">
       <button type="button" class="filter-btn active" data-category="all" aria-pressed="true" data-i18n="archiveAll">Alles</button>
@@ -312,6 +328,13 @@
       <button type="button" class="filter-btn" data-category="album-covers" aria-pressed="false" data-i18n="archiveAlbumCovers">Albumcover</button>
     </div>
     <div class="archive-grid" id="archive-grid"></div>
+    <footer class="site-footer">
+      <span>Amira-Alzahra Naaiyess</span>
+      <div class="site-footer-links">
+        <a href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
+        <a href="#impressum" data-i18n="navImpressum">Impressum</a>
+      </div>
+    </footer>
   </section>
 
   <section class="section page" id="ueber-mich" hidden>
@@ -335,6 +358,7 @@
         <div class="about-intro">
           <h2 class="about-greeting"><span data-i18n="aboutGreeting">Ich bin</span> <em>Amira!</em></h2>
           <p data-i18n="aboutIntro">Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
+          <p data-i18n="aboutInternship">Ab Februar suche ich ein 3–6-monatiges Pflichtpraktikum im Bereich Editorial Design, Film oder 3D/Motion.</p>
           <p class="about-quote" data-i18n="aboutInspiration">Mich inspirieren Begegnungen und die Interaktion zwischen Menschen. Ein Gespräch über Kunst ist mir besonders im Kopf geblieben: „Es gibt Farben und Formen, da hab ich das Gefühl, sie sind wie ein Du, als ob sie etwas sagen wollen. Kunst ist ein DU.“ – Manfred, Urbanstraße, Kreuzberg.</p>
           <p data-i18n="aboutClosing">Ich bin offen dafür, Neues auszuprobieren, Ideen einzubringen und gemeinsam zu wachsen.</p>
         </div>
@@ -372,10 +396,17 @@
         </div>
       </div>
     </div>
+    <footer class="site-footer">
+      <span>Amira-Alzahra Naaiyess</span>
+      <div class="site-footer-links">
+        <a href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
+        <a href="#impressum" data-i18n="navImpressum">Impressum</a>
+      </div>
+    </footer>
   </section>
 
-  <section id="impressum" hidden>
-    <h2>Impressum</h2>
+  <section class="section page" id="impressum" hidden>
+    <h2 data-i18n="navImpressum">Impressum</h2>
     <p>Angaben gemäß § 5 DDG</p>
     <p>Amira Naaiyess<br>Elsenstr. 5<br>12435 Berlin Treptow</p>
     <p>E-Mail: amira.alzahra@aol.com</p>
@@ -398,10 +429,6 @@
     <span class="archive-detail-position" id="archive-detail-position" aria-live="polite"></span>
     <button id="archive-detail-next" type="button" aria-label="Next image">→</button>
   </nav>
-  <div class="archive-detail-copy">
-    <p data-i18n="archiveDetailPlaceholder">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
-    <p data-i18n="archiveProcessPlaceholder">Weitere Bilder und Einblicke in den Arbeitsprozess folgen.</p>
-  </div>
 </section>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
@@ -1246,7 +1273,7 @@
 <script>
 /* Navigation als separate Seitenansichten */
 (function () {
-  var allowed = ["arbeiten", "archiv", "ueber-mich"];
+  var allowed = ["arbeiten", "archiv", "ueber-mich", "impressum"];
   var pages = Array.prototype.slice.call(document.querySelectorAll("main > .page"));
   var links = Array.prototype.slice.call(document.querySelectorAll(".bar nav a[data-page]"));
 

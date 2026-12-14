@@ -50,10 +50,26 @@
   .home-layout { display: grid; grid-template-columns: minmax(210px, .7fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 7rem); max-width: 1500px; margin: 0 auto; }
   .intro { position: sticky; top: 82px; align-self: start; }
   .intro h1 { margin: 0 0 .25rem; font-size: clamp(2.4rem, 5vw, 5rem); line-height: .9; font-weight: 600; letter-spacing: -.07em; }
-  .intro .role { margin: 1.4rem 0 2rem; max-width: 18em; font-size: 1.2rem; line-height: 1.35; }
+  .availability {
+    display: inline-flex; align-items: center; gap: .5rem;
+    margin: .9rem 0 0; padding: .35rem .7rem;
+    border: 1px solid rgba(29,27,25,.25); border-radius: 999px;
+    font-size: .76rem; font-weight: 500; line-height: 1.3;
+  }
+  .availability-dot {
+    width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%;
+    background: var(--olive);
+    animation: pulse-dot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.8); }
+  }
+  @media (prefers-reduced-motion: reduce) { .availability-dot { animation: none; } }
+  .intro .role { margin: 1.2rem 0 1.8rem; max-width: 19em; font-size: 1.15rem; line-height: 1.38; }
   .intro h2, .selected h2 { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   .disciplines { margin: .5rem 0 2rem; padding: 0; list-style: none; line-height: 1.8; }
-  .intro-links { display: grid; gap: .55rem; margin-top: 2.5rem; }
+  .intro-links { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: 2rem; }
   .intro-links a { width: fit-content; text-decoration: none; text-transform: uppercase; font-size: .82rem; letter-spacing: .05em; }
   .intro-links a:hover { color: var(--red); }
   .selected h2 { margin: 0 0 1rem; }
@@ -61,9 +77,16 @@
   .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
   .work-card { position: relative; display: flex; min-width: 0; }
   .work-card-link { display: flex; flex: 1; flex-direction: column; color: inherit; text-decoration: none; }
-  .work-card:hover .work-image, .work-card:focus-within .work-image { outline: 1px solid rgba(29,27,25,.16); outline-offset: -1px; }
-  .work-image { display: block; flex: 0 0 auto; width: 100%; aspect-ratio: 1.25; object-fit: cover; background: #fff; }
-  .work-card-copy { display: block; flex: 1; min-height: 12rem; padding: .65rem .75rem .8rem; transition: color .22s, background-color .22s; }
+  .work-media-wrap { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1.25; background: #fff; }
+  .work-card:hover .work-media-wrap, .work-card:focus-within .work-media-wrap { outline: 1px solid rgba(29,27,25,.16); outline-offset: -1px; }
+  .work-image { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+  .work-card:hover .work-image, .work-card:focus-within .work-image { transform: scale(1.025); }
+  .work-video-preview {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease;
+  }
+  .work-card.playing-video .work-video-preview { opacity: 1; }
+  .work-card-copy { display: block; flex: 1; min-height: 11rem; padding: .65rem .75rem .8rem; transition: color .22s, background-color .22s; }
   .work-card:hover .work-card-copy, .work-card:focus-within .work-card-copy { background: var(--ink); color: #fff; }
   .work-preview { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 1.25; overflow: hidden; background: var(--paper); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility 0s linear .15s; }
   .work-card.show-preview .work-preview { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
@@ -78,6 +101,15 @@
   .work-summary { max-width: 34em; margin: .55rem 0 0; font-size: .95rem; line-height: 1.4; }
   .more-work { display: inline-block; margin-top: 2rem; padding: .7rem 1rem; background: var(--ink); color: var(--paper); text-decoration: none; font-size: .9rem; transition: background .2s; }
   .more-work:hover { background: var(--olive); color: var(--paper); }
+  .site-footer {
+    max-width: 1500px; margin: 3.5rem auto 0; padding: 1.5rem 0 0;
+    border-top: 1px solid rgba(29,27,25,.2);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+    font-size: .82rem; color: rgba(29,27,25,.75);
+  }
+  .site-footer-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+  .site-footer a { text-decoration: none; }
+  .site-footer a:hover { color: var(--red); text-decoration: underline; }
   @media (max-width: 760px) {
     .bar { padding: .7rem 1rem; align-items: flex-start; }
     .bar nav { justify-content: flex-end; gap: .8rem 1rem; flex-wrap: wrap; font-size: .78rem; }
@@ -98,7 +130,7 @@
   <a class="brand" href="home.html">Amira-Alzahra Naaiyess</a>
   <nav data-i18n-aria-label="mainNavLabel" aria-label="Main navigation">
     <a href="arbeiten.html#arbeiten" data-i18n="navWorks">Arbeiten</a>
-    <a href="arbeiten.html#archiv" data-i18n="navArchive">Archiv</a>
+    <a href="arbeiten.html#archiv" data-i18n="navArchive">Visual Experiments</a>
     <a href="arbeiten.html#ueber-mich" data-i18n="navAbout">Über mich</a>
     <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
   </nav>
@@ -107,6 +139,7 @@
   <div class="home-layout">
     <aside class="intro">
       <h1>Amira</h1>
+      <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-i18n="internshipBadge">Pflichtpraktikum ab Feb · 3–6 Monate · Editorial, Film &amp; 3D</span></p>
       <p class="role" data-i18n="aboutIntro">Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
       <h2 data-i18n="disciplines">Arbeitsbereiche</h2>
       <ul class="disciplines">
@@ -118,6 +151,8 @@
       </ul>
       <div class="intro-links">
         <a href="mailto:amira.alzahra@aol.com">Email ↗</a>
+        <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
+        <a href="arbeiten.html#ueber-mich" data-i18n="resumeTitle">Lebenslauf</a>
       </div>
     </aside>
     <section class="selected" aria-labelledby="selected-title">
@@ -126,6 +161,15 @@
       <a class="more-work" href="arbeiten.html#arbeiten" data-i18n="viewAllWorks">Alle Arbeiten ansehen</a>
     </section>
   </div>
+  <footer class="site-footer">
+    <span>Amira-Alzahra Naaiyess</span>
+    <div class="site-footer-links">
+      <a href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
+      <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
+      <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ↗</a>
+      <a href="arbeiten.html#impressum" data-i18n="navImpressum">Impressum</a>
+    </div>
+  </footer>
 </main>
 <div id="cursor" aria-hidden="true"></div>
 <script src="site.js"></script>
@@ -225,22 +269,65 @@
     });
   }
 
+  function attachVideoPreview(card, mediaWrap, videoSrc) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var video = null;
+    var delay = null;
+    function start() {
+      if (delay || (video && !video.paused)) return;
+      delay = window.setTimeout(function () {
+        delay = null;
+        if (!video) {
+          video = document.createElement("video");
+          video.className = "work-video-preview";
+          video.src = encodeURI(videoSrc);
+          video.muted = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.preload = "none";
+          mediaWrap.appendChild(video);
+        }
+        var playPromise = video.play();
+        if (playPromise && playPromise.catch) playPromise.catch(function () {});
+        card.classList.add("playing-video");
+      }, 280);
+    }
+    function stop() {
+      window.clearTimeout(delay);
+      delay = null;
+      card.classList.remove("playing-video");
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    }
+    card.addEventListener("pointerenter", start);
+    card.addEventListener("pointerleave", stop);
+    card.addEventListener("focusin", start);
+    card.addEventListener("focusout", function (event) {
+      if (!card.contains(event.relatedTarget)) stop();
+    });
+  }
+
   function render() {
     grid.innerHTML = "";
-    window.PROJECTS.slice(0, 2).forEach(function (project) {
+    window.PROJECTS.forEach(function (project, index) {
       var card = document.createElement("article");
       card.className = "work-card";
       var link = document.createElement("a");
       link.className = "work-card-link";
       link.href = "arbeiten.html#project-" + project.id;
+      var mediaWrap = document.createElement("span");
+      mediaWrap.className = "work-media-wrap";
       var image = document.createElement("img");
       image.className = "work-image";
       image.src = project.preview;
       image.alt = localize(project.title);
+      mediaWrap.appendChild(image);
       var meta = document.createElement("span");
       meta.className = "work-meta";
       var category = document.createElement("span");
-      category.textContent = localize(project.kind);
+      category.textContent = String(index + 1).padStart(2, "0") + " · " + localize(project.kind);
       var year = document.createElement("span");
       year.textContent = project.year;
       meta.appendChild(category);
@@ -253,13 +340,14 @@
       summary.textContent = localize(project.summary);
       var copy = document.createElement("div");
       copy.className = "work-card-copy";
-      link.appendChild(image);
+      link.appendChild(mediaWrap);
       copy.appendChild(meta);
       copy.appendChild(title);
       copy.appendChild(summary);
       link.appendChild(copy);
       card.appendChild(link);
       if (project.media && project.media.flipbook) attachMagazinePreview(card, project.media.flipbook);
+      else if (project.media && project.media.video) attachVideoPreview(card, mediaWrap, project.media.video);
       grid.appendChild(card);
     });
   }
