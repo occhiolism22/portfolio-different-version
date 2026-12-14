@@ -32,6 +32,8 @@
     modelRoot.rotation.x = -0.08;
     scene.add(modelRoot);
     var rotationAxis = host.getAttribute("data-rotation-axis") === "z" ? "z" : "y";
+    var autoRotate = host.getAttribute("data-auto-rotate") !== "false";
+    var modelScale = Number(host.getAttribute("data-model-scale")) || 1.65;
     var modelColor = host.getAttribute("data-model-color");
     var loaded = false;
     var dragging = false;
@@ -54,13 +56,13 @@
     function rotate() {
       animationFrame = 0;
       if (!loaded || !intersecting || document.hidden || reducedMotion) return;
-      if (!dragging) modelRoot.rotation[rotationAxis] += 0.0035;
+      if (!dragging && autoRotate) modelRoot.rotation[rotationAxis] += 0.0035;
       renderer.render(scene, camera);
       animationFrame = window.requestAnimationFrame(rotate);
     }
 
     function startAnimation() {
-      if (!reducedMotion && loaded && intersecting && !document.hidden && !animationFrame) {
+      if (autoRotate && !reducedMotion && loaded && intersecting && !document.hidden && !animationFrame) {
         animationFrame = window.requestAnimationFrame(rotate);
       }
     }
@@ -174,7 +176,7 @@
           return;
         }
         model.position.sub(center);
-        model.scale.setScalar(1.65 / largestSide);
+        model.scale.setScalar(modelScale / largestSide);
         if (modelColor) {
           model.traverse(function (node) {
             if (!node.isMesh) return;

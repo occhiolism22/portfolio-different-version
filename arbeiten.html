@@ -80,6 +80,8 @@
   .work-card-image { display: block; width: 100%; aspect-ratio: 1.12; object-fit: cover; background: var(--pinky); }
   .work-video-preview { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1.12; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
   .work-card.playing-video .work-video-preview { opacity: 1; }
+  .archive-item .work-video-preview { aspect-ratio: 1; }
+  .archive-item.playing-video .work-video-preview { opacity: 1; }
   .work-preview { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 1.12; overflow: hidden; background: var(--rose); opacity: 0; pointer-events: none; transition: opacity .15s; }
   .work-card.show-preview .work-preview { opacity: 1; }
   .work-preview-pages { display: flex; width: 100%; height: 100%; gap: 1px; background: var(--sand); }
@@ -791,6 +793,8 @@
       card.appendChild(copy);
       var imageSources = group.items.filter(function (item) { return item.type !== "video"; }).map(function (item) { return item.src; });
       if (imageSources.length > 1) attachPreview(card, image, imageSources);
+      var video = group.items.find(function (item) { return item.type === "video"; });
+      if (video) attachVideoPreview(card, video.src);
       card.addEventListener("click", function () { openArchiveGroup(group, card); });
       archiveGrid.appendChild(card);
     });

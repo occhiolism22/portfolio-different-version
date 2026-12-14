@@ -195,7 +195,7 @@
       title: { de: "Martini Matcha 01", en: "Martini Matcha 01" },
       src: "assets/videos/martini-matcha.mp4",
       type: "video",
-      poster: "assets/images/archive/blender-martini-matcha-01.jpg"
+      poster: "assets/images/archive/blender-martini-matcha-02.jpg"
     },
     {
       category: "visual",
