@@ -226,6 +226,10 @@
   .project-field p { margin: 0; font-size: 1rem; line-height: 1.45; }
   .d-extra { padding: 0 1.5rem 3rem; display: grid; gap: 1rem; }
   .d-extra figure { width: min(100%, 48rem); margin: 0 auto; }
+  .d-extra-row { display: grid; width: min(100%, 70rem); min-width: 0; margin: 0 auto; gap: clamp(.5rem, 1.5vw, 1.25rem); overflow-x: auto; }
+  .d-extra-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-extra-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .d-extra-row figure { width: 100%; min-width: 0; margin: 0; }
   .d-extra figcaption { margin-top: .5rem; color: rgba(29,27,25,.68); font-size: .75rem; }
 
   /* ---------- Magazin zum Durchblättern ---------- */
@@ -323,6 +327,8 @@
     .archive-detail-image-wrap { height: 45vh; min-height: 12rem; padding: .6rem 0 0; }
     .detail-bar { padding: 0 1rem; }
     .d-media.is-project-gallery { grid-template-columns: 1fr; }
+    .d-extra-row-2 { grid-template-columns: repeat(2, minmax(8rem, 1fr)); }
+    .d-extra-row-3 { grid-template-columns: repeat(3, minmax(7rem, 1fr)); }
     .about-layout { grid-template-columns: 1fr; }
     .about-profile { max-width: 20rem; margin: 0 auto 1rem; transform: none; }
     .about-columns { grid-template-columns: 1fr; }
@@ -1041,6 +1047,26 @@
     }
   }
 
+  function appendExtraItem(container, item, projectTitle) {
+    var isObject = typeof item !== "string";
+    var figure = isObject ? document.createElement("figure") : null;
+    var image = document.createElement("img");
+    image.src = isObject ? item.src : item;
+    image.alt = isObject ? localize(item.alt || projectTitle) : "";
+    image.loading = "lazy";
+    if (!figure) {
+      container.appendChild(image);
+      return;
+    }
+    figure.appendChild(image);
+    if (item.caption) {
+      var caption = document.createElement("figcaption");
+      caption.textContent = localize(item.caption);
+      figure.appendChild(caption);
+    }
+    container.appendChild(figure);
+  }
+
   function openDetail(i, trigger, updateHash) {
     var p = PROJECTS[i];
     activeProjectIndex = i;
@@ -1064,23 +1090,15 @@
       dDesc.appendChild(field);
     });
     (p.extra || []).forEach(function (item) {
-      var isObject = typeof item !== "string";
-      var figure = isObject ? document.createElement("figure") : null;
-      var im = document.createElement("img");
-      im.src = isObject ? item.src : item;
-      im.alt = isObject ? localize(item.alt || p.title) : "";
-      im.loading = "lazy";
-      if (!figure) {
-        dExtra.appendChild(im);
-        return;
-      }
-      figure.appendChild(im);
-      if (item.caption) {
-        var caption = document.createElement("figcaption");
-        caption.textContent = localize(item.caption);
-        figure.appendChild(caption);
-      }
-      dExtra.appendChild(figure);
+      appendExtraItem(dExtra, item, p.title);
+    });
+    (p.extraRows || []).forEach(function (row) {
+      var rowElement = document.createElement("div");
+      rowElement.className = "d-extra-row d-extra-row-" + row.columns;
+      row.items.forEach(function (item) {
+        appendExtraItem(rowElement, item, p.title);
+      });
+      dExtra.appendChild(rowElement);
     });
     var detailBody = document.querySelector(".detail-body");
     detailBody.classList.toggle("wide", !!(p.media && p.media.flipbook));

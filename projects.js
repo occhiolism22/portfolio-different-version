@@ -182,30 +182,67 @@
           en: "Magazine concept and design."
         }
       },
-      preview: "assets/images/briefe-milena/page-0001.jpg",
+      preview: "assets/images/briefe-milena/print-copy-02.jpg",
       media: {
         flipbook: {
           folder: "assets/images/briefe-milena/",
           name: "page-{n}.jpg",
           pad: 4,
-          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           ratio: 0.7
         }
       },
-      extra: [{
-        src: "assets/images/briefe-milena/printed-book.jpg",
-        alt: {
-          de: "Das gedruckte Magazin Briefe an Milena in der Hand",
-          en: "The printed Letters to Milena magazine held in a hand"
+      extraRows: [
+        {
+          columns: 3,
+          items: [
+            {
+              src: "assets/images/briefe-milena/print-copy-01.jpg",
+              alt: { de: "Das gedruckte Magazin aufgefächert", en: "The printed magazine opened like a fan" }
+            },
+            {
+              src: "assets/images/briefe-milena/print-copy-02.jpg",
+              alt: { de: "Das gedruckte Magazin mit Titelseite", en: "The printed magazine showing its cover" }
+            },
+            {
+              src: "assets/images/briefe-milena/print-copy-03.jpg",
+              alt: { de: "Das gedruckte Magazin mit aufgeschlagenen farbigen Seiten", en: "The printed magazine open to colourful pages" }
+            }
+          ]
         },
-        caption: { de: "Gedrucktes Exemplar", en: "Printed copy" }
-      }]
+        {
+          columns: 2,
+          items: [
+            {
+              src: "assets/images/briefe-milena/print-copy-04.jpg",
+              alt: { de: "Das gedruckte Magazin von vorn", en: "The printed magazine from the front" }
+            },
+            {
+              src: "assets/images/briefe-milena/print-copy-05.jpg",
+              alt: { de: "Aufgeschlagene schwarze Textseite im Magazin", en: "An open black text page in the magazine" }
+            }
+          ]
+        },
+        {
+          columns: 2,
+          items: [
+            {
+              src: "assets/images/briefe-milena/print-copy-06.jpg",
+              alt: { de: "Aufgeschlagene Bild- und Textseiten im Magazin", en: "An open spread of images and text in the magazine" }
+            },
+            {
+              src: "assets/images/briefe-milena/print-copy-07.jpg",
+              alt: { de: "Rückseite und Innenseite des gedruckten Magazins", en: "The back and inside page of the printed magazine" }
+            }
+          ]
+        }
+      ]
     },
     {
       id: "misunderstood-video",
       selected: false,
       title: { de: "Missunderstood Video", en: "Missunderstood Video" },
-      kind: { de: "Musikvideo", en: "Music video" },
+      kind: { de: "Bewegtbild", en: "Moving Image" },
       year: "",
       summary: {
         de: "Ein Fisheye-Musikvideo über das Gefühl, sich beim Kennenlernen über das Handy misszuverstehen.",
