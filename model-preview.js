@@ -31,9 +31,15 @@
     var modelRoot = new THREE.Group();
     modelRoot.rotation.x = -0.08;
     scene.add(modelRoot);
+    var rotationAxis = host.getAttribute("data-rotation-axis") === "z" ? "z" : "y";
+    var modelColor = host.getAttribute("data-model-color");
     var loaded = false;
-    var rotating = false;
+    var dragging = false;
+    var intersecting = false;
     var animationFrame = 0;
+    var lastPointerX = 0;
+    var lastPointerY = 0;
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function render() {
       var width = host.clientWidth;
@@ -46,42 +52,91 @@
     }
 
     function rotate() {
-      if (!rotating || !loaded) {
-        animationFrame = 0;
-        return;
-      }
-      modelRoot.rotation.y += 0.018;
-      modelRoot.rotation.x += 0.001;
+      animationFrame = 0;
+      if (!loaded || !intersecting || document.hidden || reducedMotion) return;
+      if (!dragging) modelRoot.rotation[rotationAxis] += 0.0035;
       renderer.render(scene, camera);
       animationFrame = window.requestAnimationFrame(rotate);
     }
 
-    function startRotation() {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      rotating = true;
-      host.classList.add("is-popped");
-      if (!animationFrame && loaded) animationFrame = window.requestAnimationFrame(rotate);
+    function startAnimation() {
+      if (!reducedMotion && loaded && intersecting && !document.hidden && !animationFrame) {
+        animationFrame = window.requestAnimationFrame(rotate);
+      }
     }
 
-    function stopRotation() {
-      rotating = false;
-      host.classList.remove("is-popped");
+    function stopAnimation() {
       if (animationFrame) {
         window.cancelAnimationFrame(animationFrame);
         animationFrame = 0;
       }
-      if (loaded) renderer.render(scene, camera);
     }
 
-    host.addEventListener("pointerenter", startRotation);
-    host.addEventListener("pointerleave", stopRotation);
+    function setPopped(active) {
+      if (!reducedMotion) host.classList.toggle("is-popped", active);
+    }
+
+    function endDrag(event) {
+      if (!dragging) return;
+      dragging = false;
+      host.classList.remove("is-dragging");
+      if (host.hasPointerCapture && host.hasPointerCapture(event.pointerId)) {
+        host.releasePointerCapture(event.pointerId);
+      }
+      startAnimation();
+    }
+
+    host.addEventListener("pointerenter", function () { setPopped(true); });
+    host.addEventListener("pointerleave", function () { setPopped(false); });
+    host.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      dragging = true;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      host.classList.add("is-dragging");
+      stopAnimation();
+      if (host.setPointerCapture) host.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+    host.addEventListener("pointermove", function (event) {
+      if (!dragging) return;
+      modelRoot.rotation[rotationAxis] += (event.clientX - lastPointerX) * 0.01;
+      if (rotationAxis !== "z") {
+        modelRoot.rotation.x = THREE.MathUtils.clamp(
+          modelRoot.rotation.x + (event.clientY - lastPointerY) * 0.01,
+          -1.35,
+          1.35
+        );
+      }
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      if (loaded) renderer.render(scene, camera);
+    });
+    host.addEventListener("pointerup", endDrag);
+    host.addEventListener("pointercancel", endDrag);
+    host.addEventListener("keydown", function (event) {
+      var step = 0.12;
+      if (rotationAxis === "z") {
+        if (event.key === "ArrowLeft" || event.key === "ArrowDown") modelRoot.rotation.z -= step;
+        else if (event.key === "ArrowRight" || event.key === "ArrowUp") modelRoot.rotation.z += step;
+        else return;
+      } else {
+        if (event.key === "ArrowLeft") modelRoot.rotation.y -= step;
+        else if (event.key === "ArrowRight") modelRoot.rotation.y += step;
+        else if (event.key === "ArrowUp") modelRoot.rotation.x = Math.max(-1.35, modelRoot.rotation.x - step);
+        else if (event.key === "ArrowDown") modelRoot.rotation.x = Math.min(1.35, modelRoot.rotation.x + step);
+        else return;
+      }
+      event.preventDefault();
+      if (loaded) renderer.render(scene, camera);
+    });
     var triggerSelector = host.getAttribute("data-rotate-trigger");
     if (triggerSelector) {
       document.querySelectorAll(triggerSelector).forEach(function (trigger) {
-        trigger.addEventListener("pointerenter", startRotation);
-        trigger.addEventListener("pointerleave", stopRotation);
-        trigger.addEventListener("focus", startRotation);
-        trigger.addEventListener("blur", stopRotation);
+        trigger.addEventListener("pointerenter", function () { setPopped(true); });
+        trigger.addEventListener("pointerleave", function () { setPopped(false); });
+        trigger.addEventListener("focus", function () { setPopped(true); });
+        trigger.addEventListener("blur", function () { setPopped(false); });
       });
     }
 
@@ -90,6 +145,20 @@
     } else {
       window.addEventListener("resize", render);
     }
+    if (window.IntersectionObserver) {
+      var visibilityObserver = new IntersectionObserver(function (entries) {
+        intersecting = entries[0].isIntersecting;
+        if (intersecting) startAnimation();
+        else stopAnimation();
+      });
+      visibilityObserver.observe(host);
+    } else {
+      intersecting = true;
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopAnimation();
+      else startAnimation();
+    });
 
     new THREE.GLTFLoader().load(
       host.getAttribute("data-model-src"),
@@ -106,11 +175,23 @@
         }
         model.position.sub(center);
         model.scale.setScalar(1.65 / largestSide);
+        if (modelColor) {
+          model.traverse(function (node) {
+            if (!node.isMesh) return;
+            var materials = Array.isArray(node.material) ? node.material : [node.material];
+            var coloredMaterials = materials.map(function (material) {
+              var coloredMaterial = material.clone();
+              if (coloredMaterial.color) coloredMaterial.color.set(modelColor);
+              return coloredMaterial;
+            });
+            node.material = Array.isArray(node.material) ? coloredMaterials : coloredMaterials[0];
+          });
+        }
         modelRoot.add(model);
         loaded = true;
         host.classList.add("is-loaded");
         render();
-        if (rotating) startRotation();
+        startAnimation();
       },
       undefined,
       function (error) {

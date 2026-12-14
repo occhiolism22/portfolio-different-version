@@ -165,13 +165,11 @@
   .impressum-copy a { text-decoration: none; }
   .impressum-copy a:hover { color: var(--rosewood); }
   .impressum-star { width: 100%; max-width: 18rem; margin: 0 auto; text-align: center; }
-  .model-viewer { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; touch-action: pan-y; }
+  .model-viewer { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
+  .model-viewer.is-dragging { cursor: grabbing; }
   .model-viewer canvas { display: block; width: 100%; height: 100%; }
   .impressum-star-viewer { aspect-ratio: 1; transition: transform .35s cubic-bezier(.2,.7,.2,1), filter .35s; transform-origin: center; }
   .impressum-star-viewer.is-popped { transform: translateY(-.45rem) scale(1.06); filter: drop-shadow(0 .8rem 1rem rgba(29,27,25,.18)); }
-  .impressum-star figcaption { display: grid; gap: .25rem; font-size: .85rem; }
-  .impressum-star figcaption span { font-family: Georgia, serif; font-size: 1.15rem; }
-  .impressum-star figcaption small { color: rgba(29,27,25,.65); font-size: .72rem; }
   #impressum h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0 0 1.5rem; font-weight: 500; letter-spacing: -.04em; }
   #impressum p { font-size: 1rem; line-height: 1.6; max-width: 36em; }
   .site-footer {
@@ -205,7 +203,9 @@
     display: grid; grid-template-columns: 2fr 1fr; gap: 2rem 2.5rem;
     padding: 1.5rem clamp(1.25rem, 4vw, 4rem); align-items: start;
   }
-  .detail-body.change-process-detail { grid-template-columns: minmax(0, 1.35fr) minmax(18rem, .75fr); }
+  .detail-body.change-process-detail { grid-template-columns: minmax(0, .9fr) minmax(18rem, 1.1fr); padding-top: 1rem; }
+  .detail-feature { padding: .5rem clamp(1.25rem, 4vw, 4rem) 0; }
+  .detail-feature video { display: block; width: 100%; max-height: 74vh; margin: 0 auto; object-fit: contain; background: #000; }
   .d-media { aspect-ratio: 16 / 9; background: #fff; display: flex; justify-content: center; align-items: center; }
   .d-media.is-image { aspect-ratio: auto; background: none; }
   .d-media iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -450,11 +450,7 @@
         <p>E-Mail: <a id="impressum-email" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a></p>
       </div>
       <figure class="impressum-star">
-        <div class="model-viewer impressum-star-viewer" data-model-src="assets/models/nurstern.glb" data-rotate-trigger="#impressum-email" role="img" aria-label="3D-Stern" data-i18n-aria-label="starModelLabel"></div>
-        <figcaption>
-          <span data-i18n="starModelTitle">Nurstern</span>
-          <small data-i18n="starModelHint">Fährt beim Hover leicht heraus</small>
-        </figcaption>
+        <div class="model-viewer impressum-star-viewer" data-model-src="assets/models/nurstern.glb" data-model-color="#eea3b8" data-rotation-axis="z" data-rotate-trigger="#impressum-email" role="img" aria-label="Nurstern-3D-Modell – ziehen zum Drehen" data-i18n-aria-label="starModelLabel" tabindex="0"></div>
       </figure>
     </div>
   </section>
@@ -486,6 +482,7 @@
     <a class="detail-work" href="#arbeiten" data-i18n="detailClose">Arbeiten</a>
     <button class="detail-back" type="button" id="d-close" data-i18n="detailBack">Zurück</button>
   </div>
+  <div class="detail-feature" id="d-feature" hidden></div>
   <div class="detail-body">
     <div class="d-media" id="d-media"></div>
     <div class="d-text">
@@ -523,7 +520,7 @@
   var archiveDialogClose = document.getElementById("archive-detail-close");
   var archiveDialogPrevious = document.getElementById("archive-detail-prev");
   var archiveDialogNext = document.getElementById("archive-detail-next");
-  var detail, dMedia, dTitle, dMeta, dDesc, dExtra, dClose;
+  var detail, dFeature, dMedia, dTitle, dMeta, dDesc, dExtra, dClose;
   var lastFocus = null;
 
   function localize(value) {
@@ -817,12 +814,13 @@
       archiveDialogVideo.hidden = true;
       archiveDialogImage.hidden = false;
       archiveDialogImage.src = item.src;
-      archiveDialogImage.alt = localize(item.title);
+      archiveDialogImage.alt = localize(item.alt || item.title);
     }
-    archiveDialogCredit.textContent = item.tools
-      ? window.siteTranslate("archiveMadeWith") + " " + item.tools
-      : "";
-    archiveDialogCredit.hidden = !item.tools;
+    var credit = "";
+    if (item.caption) credit = localize(item.caption);
+    else if (item.tools) credit = window.siteTranslate("archiveMadeWith") + " " + item.tools;
+    archiveDialogCredit.textContent = credit;
+    archiveDialogCredit.hidden = !credit;
     archiveDialogPosition.textContent = String(activeArchiveIndex + 1).padStart(2, "0") + " / " + String(activeArchiveGroup.items.length).padStart(2, "0");
     archiveDialogPrevious.disabled = activeArchiveGroup.items.length < 2;
     archiveDialogNext.disabled = activeArchiveGroup.items.length < 2;
@@ -923,6 +921,7 @@
   });
 
   detail = document.getElementById("detail");
+  dFeature = document.getElementById("d-feature");
   dMedia = document.getElementById("d-media");
   dTitle = document.getElementById("d-title");
   dMeta = document.getElementById("d-meta");
@@ -933,13 +932,14 @@
   function buildMedia(p) {
     var m = p.media || {};
     var title = localize(p.title);
+    dFeature.innerHTML = "";
+    dFeature.hidden = true;
     dMedia.className = "d-media";
     dMedia.innerHTML = "";
     if (m.flipbook) {
       dMedia.classList.add("is-flip");
       buildFlipbook(m.flipbook, dMedia, title);
     } else if (m.video) {
-      dMedia.classList.add("is-video");
       var vd = document.createElement("video");
       vd.src = encodeURI(m.video) + "#t=0.1";
       vd.controls = true;
@@ -948,7 +948,13 @@
       if (typeof m.volume === "number") vd.volume = m.volume;
       if (p.preview) vd.poster = encodeURI(p.preview);
       vd.setAttribute("aria-label", title);
-      dMedia.appendChild(vd);
+      if (p.id === "change-process") {
+        dFeature.hidden = false;
+        dFeature.appendChild(vd);
+      } else {
+        dMedia.classList.add("is-video");
+        dMedia.appendChild(vd);
+      }
     } else if (m.youtube) {
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(m.youtube);
@@ -1036,6 +1042,8 @@
     if (detail.hidden) return;
     detail.hidden = true;
     destroyFlip();
+    dFeature.innerHTML = "";
+    dFeature.hidden = true;
     dMedia.innerHTML = "";
     detail.classList.remove("is-dark");
     document.querySelector(".detail-body").classList.remove("change-process-detail");

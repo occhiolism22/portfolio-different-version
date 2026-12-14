@@ -207,6 +207,20 @@
       type: "video",
       poster: "assets/images/archive/visual-spidernet.png",
       tools: "TouchDesigner"
+    },
+    { category: "visual", title: { de: "Neomachina 01", en: "Neomachina 01" }, src: "assets/images/archive/visual-neomachina-01.jpg" },
+    { category: "visual", title: { de: "Neomachina 02", en: "Neomachina 02" }, src: "assets/images/archive/visual-neomachina-02.jpg" },
+    { category: "visual", title: { de: "Neomachina 03", en: "Neomachina 03" }, src: "assets/images/archive/visual-neomachina-03.jpg" },
+    { category: "visual", title: { de: "Neomachina 04", en: "Neomachina 04" }, src: "assets/images/archive/visual-neomachina-04.jpg" },
+    {
+      category: "visual",
+      title: { de: "Neomachina 05", en: "Neomachina 05" },
+      alt: { de: "Neomachina – Ausgangscollage", en: "Neomachina – original collage" },
+      src: "assets/images/archive/visual-neomachina-05.jpg",
+      caption: {
+        de: "Ausgangsbild: handgefertigte Mixed-Media-Collage; danach digital farblich bearbeitet.",
+        en: "Starting point: handmade mixed-media collage, then digitally color-treated."
+      }
     }
   );
 })();
