@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amira-Alzahra Naaiyess – Kommunikationsdesign</title>
-<meta name="description" content="Portfolio von Amira-Alzahra Naaiyess, Kommunikationsdesignerin in Berlin." data-i18n-content="homeDescription">
+<title>Amira Alzahra Naaiyess – Kommunikationsdesign</title>
+<meta name="description" content="Portfolio von Amira Alzahra Naaiyess, Kommunikationsdesignerin in Berlin." data-i18n-content="homeDescription">
 <style>
   :root {
     --ink: #1d1b19;
@@ -135,7 +135,7 @@
 </head>
 <body data-title="homeTitle">
 <header class="bar">
-  <a class="brand" href="home.html">Amira-Alzahra Naaiyess</a>
+  <a class="brand" href="home.html">Amira Alzahra Naaiyess</a>
   <nav data-i18n-aria-label="mainNavLabel" aria-label="Main navigation">
     <a href="arbeiten.html#arbeiten" data-i18n="navWorks">Arbeiten</a>
     <a href="arbeiten.html#archiv" data-i18n="navArchive">Visual Experiments</a>
@@ -148,7 +148,7 @@
     <aside class="intro">
       <h1 class="intro-logo">
         <span class="visually-hidden">Amira</span>
-        <div class="model-viewer" data-model-src="assets/models/amiracle-logo.glb" data-auto-rotate="false" data-model-scale="4.8" role="img" aria-label="Amiracle-Logo als 3D-Modell – ziehen zum Drehen" data-i18n-aria-label="homeLogoLabel" tabindex="0"></div>
+        <div class="model-viewer" data-model-src="assets/models/amiracle-logo.glb" data-auto-rotate="false" data-scroll-rotate="true" data-model-scale="4.8" role="img" aria-label="Amiracle-Logo als 3D-Modell – ziehen zum Drehen" data-i18n-aria-label="homeLogoLabel" tabindex="0"></div>
       </h1>
       <p class="availability">
         <span class="availability-dot" aria-hidden="true"></span>
@@ -157,7 +157,7 @@
           <span class="availability-text" data-i18n="internshipBadge">3–6 Monate · Editorial, Film &amp; 3D</span>
         </span>
       </p>
-      <p class="role" data-i18n="aboutIntro">Mein Name ist Amira-Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
+      <p class="role" data-i18n="aboutIntro">Mein Name ist Amira Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
       <h2 data-i18n="disciplines">Arbeitsbereiche</h2>
       <ul class="disciplines">
         <li data-i18n="disciplineEditorial">Editorial Design</li>
@@ -182,7 +182,7 @@
     </section>
   </div>
   <footer class="site-footer">
-    <span>Amira-Alzahra Naaiyess</span>
+    <span>Amira Alzahra Naaiyess</span>
     <div class="site-footer-links">
       <a href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
       <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
@@ -351,7 +351,7 @@
       var year = document.createElement("span");
       year.textContent = project.year;
       meta.appendChild(category);
-      meta.appendChild(year);
+      if (project.year) meta.appendChild(year);
       var title = document.createElement("span");
       title.className = "work-title";
       title.textContent = localize(project.title);
