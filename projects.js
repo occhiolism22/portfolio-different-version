@@ -43,6 +43,44 @@
       }
     },
     {
+      id: "briefe-an-milena",
+      title: { de: "Briefe an Milena", en: "Letters to Milena" },
+      kind: { de: "Editorial Design", en: "Editorial Design" },
+      year: "",
+      summary: {
+        de: "Eine visuelle Adaption von Kafkas Briefen an Milena Jesenská – gestaltet als Magazin.",
+        en: "A visual adaptation of Kafka's letters to Milena Jesenská, designed as a magazine."
+      },
+      fields: {
+        context: {
+          de: "Eine moderne Adaption von Franz Kafkas Briefen an Milena Jesenská.",
+          en: "A contemporary adaptation of Franz Kafka's letters to Milena Jesenská."
+        },
+        contribution: {
+          de: "Magazinkonzept und Gestaltung.",
+          en: "Magazine concept and design."
+        }
+      },
+      preview: "assets/images/briefe-milena/page-0001.jpg",
+      media: {
+        flipbook: {
+          folder: "assets/images/briefe-milena/",
+          name: "page-{n}.jpg",
+          pad: 4,
+          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+          ratio: 0.7
+        }
+      },
+      extra: [{
+        src: "assets/images/briefe-milena/printed-book.jpg",
+        alt: {
+          de: "Das gedruckte Magazin Briefe an Milena in der Hand",
+          en: "The printed Letters to Milena magazine held in a hand"
+        },
+        caption: { de: "Gedrucktes Exemplar", en: "Printed copy" }
+      }]
+    },
+    {
       id: "enter-the-tub",
       title: { de: "Enter the Tub", en: "Enter the Tub" },
       kind: { de: "3D-Animation", en: "3D Animation" },
@@ -161,34 +199,68 @@
       },
       preview: "assets/images/projects/juniorintrotitelbild.png",
       media: { video: "assets/videos/juniorintro.mp4", volume: 0.5 }
+    },
+    {
+      id: "misunderstood-video",
+      title: { de: "Missunderstood Video", en: "Missunderstood Video" },
+      kind: { de: "Musikvideo", en: "Music video" },
+      year: "",
+      summary: {
+        de: "Ein Fisheye-Musikvideo über das Gefühl, sich beim Kennenlernen über das Handy misszuverstehen.",
+        en: "A fisheye music video about the feeling of misunderstanding someone new over the phone."
+      },
+      fields: {
+        briefing: {
+          de: "Das Video ist kein Lösungsversuch, sondern ein Ausdruck des Gefühls, wenn die Kommunikation mit einer neuen Bekanntschaft über das Handy schwierig ist. Ich hatte außerdem Lust, ein kleines Musikvideo mit einer Fisheye-Linse zu drehen.",
+          en: "The video is not a solution, but an expression of how it feels when communication with someone new is difficult over the phone. I also wanted to shoot a small music video with a fisheye lens."
+        },
+        tools: { de: "DaVinci Resolve", en: "DaVinci Resolve" },
+        contribution: {
+          de: "Schnitt und Color Grading.",
+          en: "Editing and colour grading."
+        },
+        music: {
+          de: "„Understood“ von Mick Jenkins",
+          en: "“Understood” by Mick Jenkins"
+        }
+      },
+      preview: "assets/images/projects/misunderstood-video.jpg",
+      media: { video: "assets/videos/misunderstood-video.mp4" }
     }
   ];
 
   window.ARCHIVE_ITEMS = [];
-  function addArchiveSeries(category, title, sourcePrefix, count) {
-    for (var index = 1; index <= count; index++) {
+  function addArchiveSeries(category, title, sourcePrefix, count, order) {
+    var indices = order || Array.from({ length: count }, function (_, index) { return index + 1; });
+    indices.forEach(function (index) {
       var number = ("0" + index).slice(-2);
       window.ARCHIVE_ITEMS.push({
         category: category,
         title: { de: title + " " + number, en: title + " " + number },
         src: "assets/images/archive/" + sourcePrefix + number + ".jpg"
       });
-    }
+    });
   }
 
-  addArchiveSeries("photography", "Die Verwandlung", "photo-verwandlung-", 12);
-  addArchiveSeries("visual", "Briefe an Milena", "photo-briefe-", 12);
-  addArchiveSeries("blender", "Star", "blender-star-", 7);
-  addArchiveSeries("blender", "Ornaments", "blender-ornaments-", 16);
-  addArchiveSeries("blender", "Button Start", "blender-button-start-", 1);
-  addArchiveSeries("blender", "While U Were Gone", "blender-while-u-were-gone-", 5);
+  window.ARCHIVE_ITEMS.push({
+    category: "visual",
+    title: { de: "Briefe an Milena", en: "Letters to Milena" },
+    src: "assets/images/briefe-milena/page-0001.jpg",
+    projectId: "briefe-an-milena"
+  });
+  addArchiveSeries("blender", "Star", "blender-star-", 7, [3, 4, 2, 5, 6, 7, 1]);
+  window.ARCHIVE_ITEMS.push({
+    category: "blender",
+    title: { de: "Ornaments 17", en: "Ornaments 17" },
+    src: "assets/videos/ornaments-loop.mp4",
+    type: "video"
+  });
+  addArchiveSeries("blender", "Ornaments", "blender-ornaments-", 16, [3, 5, 6, 7, 9]);
   window.ARCHIVE_ITEMS.push(
     { category: "visual", title: { de: "Illusion", en: "Illusion" }, src: "assets/images/archive/visual-illusion-01.jpg" },
     { category: "poster", title: { de: "WeHear You – Poster", en: "WeHear You – Poster" }, src: "assets/images/archive/visual-wehear-01.jpg" },
-    { category: "album-covers", title: { de: "Albumcover – Entwurf 1", en: "Album cover – Draft 1" }, src: "assets/images/archive/visual-album-01.jpg" },
-    { category: "album-covers", title: { de: "Albumcover – Entwurf 2", en: "Album cover – Draft 2" }, src: "assets/images/archive/visual-album-02.jpg" },
-    { category: "album-covers", title: { de: "Jorja Smith – Albumcover", en: "Jorja Smith – Album cover" }, src: "assets/images/archive/album-cover-jorja.jpg" },
-    { category: "blender", title: { de: "Ornaments 17", en: "Ornaments 17" }, src: "assets/videos/ornaments-loop.mp4", type: "video" },
+    { category: "album-covers", title: { de: "Albumcover 1", en: "Album cover 1" }, src: "assets/images/archive/visual-album-01-square.jpg" },
+    { category: "album-covers", title: { de: "Albumcover 2", en: "Album cover 2" }, src: "assets/images/archive/visual-album-02.jpg" },
     {
       category: "blender",
       title: { de: "Martini Matcha 01", en: "Martini Matcha 01" },
@@ -212,19 +284,14 @@
       poster: "assets/images/archive/visual-spidernet.png",
       tools: "TouchDesigner"
     },
+    { category: "visual", title: { de: "Gothic Window 01", en: "Gothic Window 01" }, src: "assets/images/archive/blender-gothic-window-01.jpg" },
+    { category: "visual", title: { de: "Gothic Window 02", en: "Gothic Window 02" }, src: "assets/images/archive/blender-gothic-window-02.jpg" },
+    { category: "visual", title: { de: "Gothic Window 03", en: "Gothic Window 03" }, src: "assets/images/archive/blender-gothic-window-03.jpg" },
+    { category: "visual", title: { de: "Gothic Window 04", en: "Gothic Window 04" }, src: "assets/images/archive/blender-gothic-window-04.jpg" },
     { category: "visual", title: { de: "Neomachina 01", en: "Neomachina 01" }, src: "assets/images/archive/visual-neomachina-01.jpg" },
     { category: "visual", title: { de: "Neomachina 02", en: "Neomachina 02" }, src: "assets/images/archive/visual-neomachina-02.jpg" },
     { category: "visual", title: { de: "Neomachina 03", en: "Neomachina 03" }, src: "assets/images/archive/visual-neomachina-03.jpg" },
     { category: "visual", title: { de: "Neomachina 04", en: "Neomachina 04" }, src: "assets/images/archive/visual-neomachina-04.jpg" },
-    {
-      category: "blender",
-      title: { de: "Gothic Window", en: "Gothic Window" },
-      src: "assets/models/gothic-window.glb",
-      type: "model",
-      modelScale: 2.4,
-      modelColor: "#e9b0ca",
-      poster: "assets/images/archive/blender-gothic-window-01.jpg"
-    },
     {
       category: "visual",
       title: { de: "Neomachina 05", en: "Neomachina 05" },

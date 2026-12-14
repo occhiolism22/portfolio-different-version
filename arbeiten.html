@@ -170,10 +170,10 @@
   .mail:hover { color: var(--rosewood); }
   .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 1.4rem; letter-spacing: -0.02em; }
 
-  #impressum { padding: 4rem clamp(1.25rem, 4.8vw, 5rem); }
+  #impressum { padding: 4rem clamp(1.25rem, 4.8vw, 5rem); background: #080808; color: #f7f2f5; border-color: rgba(255,255,255,.28); }
   .impressum-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .7fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); max-width: 1100px; margin: 0 auto; }
   .impressum-copy a { text-decoration: none; }
-  .impressum-copy a:hover { color: var(--rosewood); }
+  .impressum-copy a:hover { color: #e9b0ca; }
   .impressum-window { width: 100%; max-width: 18rem; margin: 0 auto; text-align: center; background: #080808; }
   .model-viewer { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
   .model-viewer.is-dragging { cursor: grabbing; }
@@ -226,6 +226,8 @@
   .project-field h3 { margin: 0 0 .35rem; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
   .project-field p { margin: 0; font-size: 1rem; line-height: 1.45; }
   .d-extra { padding: 0 1.5rem 3rem; display: grid; gap: 1rem; }
+  .d-extra figure { width: min(100%, 48rem); margin: 0 auto; }
+  .d-extra figcaption { margin-top: .5rem; color: rgba(29,27,25,.68); font-size: .75rem; }
 
   /* ---------- Magazin zum Durchblättern ---------- */
   .detail-body.wide { grid-template-columns: minmax(0, 1fr); padding-top: .375rem; }
@@ -559,7 +561,7 @@
     var year = document.createElement("span");
     year.textContent = project.year;
     meta.appendChild(kind);
-    meta.appendChild(year);
+    if (project.year) meta.appendChild(year);
 
     var title = document.createElement("span");
     title.className = "work-title";
@@ -808,7 +810,11 @@
       if (imageSources.length > 1) attachPreview(card, image, imageSources);
       var video = group.items.find(function (item) { return item.type === "video"; });
       if (video) attachVideoPreview(card, video.src);
-      card.addEventListener("click", function () { openArchiveGroup(group, card); });
+      card.addEventListener("click", function () {
+        var projectId = group.items[0].projectId;
+        if (projectId && window.openPortfolioProject) window.openPortfolioProject(projectId);
+        else openArchiveGroup(group, card);
+      });
       archiveGrid.appendChild(card);
     });
   }
@@ -1044,9 +1050,9 @@
     buildMedia(p);
     detail.classList.toggle("is-dark", p.id === "change-process");
     dTitle.textContent = localize(p.title);
-    dMeta.textContent = localize(p.kind) + " · " + p.year;
+    dMeta.textContent = p.year ? localize(p.kind) + " · " + p.year : localize(p.kind);
     dDesc.innerHTML = "";
-    ["context", "briefing", "analysis", "tools", "contribution", "implementation", "learning"].forEach(function (key) {
+    ["context", "briefing", "analysis", "tools", "contribution", "music", "implementation", "learning"].forEach(function (key) {
       if (!p.fields[key]) return;
       var field = document.createElement("section");
       field.className = "project-field";
@@ -1058,11 +1064,24 @@
       field.appendChild(paragraph);
       dDesc.appendChild(field);
     });
-    (p.extra || []).forEach(function (src) {
+    (p.extra || []).forEach(function (item) {
+      var isObject = typeof item !== "string";
+      var figure = isObject ? document.createElement("figure") : null;
       var im = document.createElement("img");
-      im.src = src; im.alt = "";
+      im.src = isObject ? item.src : item;
+      im.alt = isObject ? localize(item.alt || p.title) : "";
       im.loading = "lazy";
-      dExtra.appendChild(im);
+      if (!figure) {
+        dExtra.appendChild(im);
+        return;
+      }
+      figure.appendChild(im);
+      if (item.caption) {
+        var caption = document.createElement("figcaption");
+        caption.textContent = localize(item.caption);
+        figure.appendChild(caption);
+      }
+      dExtra.appendChild(figure);
     });
     var detailBody = document.querySelector(".detail-body");
     detailBody.classList.toggle("wide", !!(p.media && p.media.flipbook));
