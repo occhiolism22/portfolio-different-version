@@ -78,6 +78,7 @@
     },
     {
       id: "change-process",
+      selected: false,
       title: { de: "Change Process", en: "Change Process" },
       kind: { de: "3D-Animation", en: "3D Animation" },
       year: "2026",
@@ -202,6 +203,7 @@
     },
     {
       id: "misunderstood-video",
+      selected: false,
       title: { de: "Missunderstood Video", en: "Missunderstood Video" },
       kind: { de: "Musikvideo", en: "Music video" },
       year: "",
@@ -224,7 +226,7 @@
           en: "“Understood” by Mick Jenkins"
         }
       },
-      preview: "assets/images/projects/misunderstood-video.jpg",
+      preview: "assets/images/projects/misunderstood-video-preview.png",
       media: { video: "assets/videos/misunderstood-video.mp4" }
     }
   ];

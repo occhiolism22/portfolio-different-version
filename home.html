@@ -331,7 +331,9 @@
 
   function render() {
     grid.innerHTML = "";
-    window.PROJECTS.forEach(function (project, index) {
+    window.PROJECTS.filter(function (project) {
+      return project.selected !== false;
+    }).forEach(function (project, index) {
       var card = document.createElement("article");
       card.className = "work-card";
       var link = document.createElement("a");

@@ -173,7 +173,7 @@
   .impressum-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .7fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); max-width: 1100px; margin: 0 auto; }
   .impressum-copy a { text-decoration: none; }
   .impressum-copy a:hover { color: #e9b0ca; }
-  .impressum-window { width: 100%; max-width: 18rem; margin: 0 auto; text-align: center; background: #080808; }
+  .impressum-window { width: 100%; max-width: 24rem; margin: 0 auto; text-align: center; background: #080808; }
   .model-viewer { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
   .model-viewer.is-dragging { cursor: grabbing; }
   .model-viewer canvas { display: block; width: 100%; height: 100%; }
@@ -327,7 +327,7 @@
     .about-profile { max-width: 20rem; margin: 0 auto 1rem; transform: none; }
     .about-columns { grid-template-columns: 1fr; }
     .impressum-layout { grid-template-columns: 1fr; }
-    .impressum-window { max-width: 14rem; }
+    .impressum-window { max-width: 20rem; }
   }
 </style>
 </head>
@@ -459,7 +459,7 @@
         <p>E-Mail: <a id="impressum-email" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a></p>
       </div>
       <figure class="impressum-window">
-        <div class="model-viewer impressum-window-viewer" data-model-src="assets/models/gothic-window.glb" data-auto-rotate="false" data-model-scale="2.4" data-model-color="#e9b0ca" role="img" aria-label="Gothic Window als 3D-Modell – ziehen zum Drehen" data-i18n-aria-label="impressumWindowModelLabel" tabindex="0"></div>
+        <div class="model-viewer impressum-window-viewer" data-model-src="assets/models/ornaments.glb" data-auto-rotate="true" data-model-scale="1.8" role="img" aria-label="Ornaments-3D-Modell – ziehen zum Drehen" data-i18n-aria-label="homeModelLabel" tabindex="0"></div>
       </figure>
     </div>
   </section>
