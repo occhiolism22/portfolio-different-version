@@ -182,7 +182,6 @@
   addArchiveSeries("blender", "Ornaments", "blender-ornaments-", 16);
   addArchiveSeries("blender", "Gothic Window", "blender-gothic-window-", 4);
   addArchiveSeries("blender", "Button Start", "blender-button-start-", 1);
-  addArchiveSeries("blender", "Martini Matcha", "blender-martini-matcha-", 2);
   addArchiveSeries("blender", "While U Were Gone", "blender-while-u-were-gone-", 5);
   window.ARCHIVE_ITEMS.push(
     { category: "visual", title: { de: "Illusion", en: "Illusion" }, src: "assets/images/archive/visual-illusion-01.jpg" },
@@ -191,7 +190,13 @@
     { category: "album-covers", title: { de: "Albumcover – Entwurf 2", en: "Album cover – Draft 2" }, src: "assets/images/archive/visual-album-02.jpg" },
     { category: "album-covers", title: { de: "Jorja Smith – Albumcover", en: "Jorja Smith – Album cover" }, src: "assets/images/archive/album-cover-jorja.jpg" },
     { category: "blender", title: { de: "Ornaments 17", en: "Ornaments 17" }, src: "assets/videos/ornaments-loop.mp4", type: "video" },
-    { category: "blender", title: { de: "Martini Matcha 03", en: "Martini Matcha 03" }, src: "assets/videos/martini-matcha.mp4", type: "video" },
+    {
+      category: "blender",
+      title: { de: "Martini Matcha 01", en: "Martini Matcha 01" },
+      src: "assets/videos/martini-matcha.mp4",
+      type: "video",
+      poster: "assets/images/archive/blender-martini-matcha-01.jpg"
+    },
     {
       category: "visual",
       title: { de: "Blühende Pflanze", en: "Blooming Plant" },
