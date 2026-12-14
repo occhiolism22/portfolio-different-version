@@ -186,6 +186,11 @@
 
   /* ---------- Detailansicht ---------- */
   .detail { position: fixed; inset: 0; z-index: 30; background: var(--rose); overflow-y: auto; }
+  .detail.is-dark { --rose: #101010; --coffee: #f5f2eb; --rosewood: #dfa8c0; background: var(--rose); color: var(--coffee); }
+  .detail.is-dark .d-meta { color: rgba(255,255,255,.65); }
+  .detail.is-dark .project-field p { color: rgba(255,255,255,.9); }
+  .detail.is-dark .d-media { background: transparent; }
+  .detail.is-dark .d-media .none { color: rgba(255,255,255,.65); }
   .detail-bar {
     position: sticky; top: 0; z-index: 2; height: 46px; padding: 0 2.4rem;
     display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center;
@@ -200,6 +205,7 @@
     display: grid; grid-template-columns: 2fr 1fr; gap: 2rem 2.5rem;
     padding: 1.5rem clamp(1.25rem, 4vw, 4rem); align-items: start;
   }
+  .detail-body.change-process-detail { grid-template-columns: minmax(0, 1.35fr) minmax(18rem, .75fr); }
   .d-media { aspect-ratio: 16 / 9; background: #fff; display: flex; justify-content: center; align-items: center; }
   .d-media.is-image { aspect-ratio: auto; background: none; }
   .d-media iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -250,6 +256,15 @@
   /* ---------- Eingebettetes Video (mittig) ---------- */
   .d-media.is-video { aspect-ratio: auto; background: none; display: grid; place-items: center; padding: 1rem; }
   .d-media video { display: block; max-width: 100%; max-height: 75vh; width: auto; height: auto; background: #000; margin: 0 auto; border-radius: 4px; }
+  .d-media.is-project-gallery {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 1.4vw, 1.25rem);
+    align-items: start; aspect-ratio: auto; background: transparent; padding: 0;
+  }
+  .d-media.is-project-gallery img, .d-media.is-project-gallery video {
+    display: block; width: 100%; height: auto; max-width: 100%; max-height: min(60vh, 42rem);
+    margin: 0; object-fit: contain; background: transparent; border-radius: 0;
+  }
+  .d-media.is-project-gallery video { grid-column: 1 / -1; background: #000; }
 
   /* ---------- Kreis-Cursor ---------- */
   #cursor { display: none; opacity: 0; }
@@ -275,6 +290,7 @@
     .bar nav { gap: .9rem; }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .detail-body { grid-template-columns: 1fr; }
+    .detail-body.change-process-detail { grid-template-columns: 1fr; }
     .about-layout { grid-template-columns: minmax(190px, .7fr) minmax(0, 1.5fr); gap: 1.5rem; }
     .about-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -296,6 +312,7 @@
     .archive-detail { padding: 1rem; }
     .archive-detail-image-wrap { height: 45vh; min-height: 12rem; padding: .6rem 0 0; }
     .detail-bar { padding: 0 1rem; }
+    .d-media.is-project-gallery { grid-template-columns: 1fr; }
     .about-layout { grid-template-columns: 1fr; }
     .about-profile { max-width: 20rem; margin: 0 auto 1rem; transform: none; }
     .about-columns { grid-template-columns: 1fr; }
@@ -955,6 +972,24 @@
       n.textContent = window.siteLanguage() === "en" ? "Video or image coming soon" : "Hier kommt dein Video oder Bild hin";
       dMedia.appendChild(n);
     }
+    if (m.gallery && m.gallery.length) {
+      dMedia.classList.add("is-project-gallery");
+      m.gallery.forEach(function (item) {
+        var media = document.createElement(item.type === "video" ? "video" : "img");
+        media.src = encodeURI(item.src);
+        if (item.type === "video") {
+          media.controls = true;
+          media.playsInline = true;
+          media.preload = "metadata";
+          if (item.poster) media.poster = encodeURI(item.poster);
+          media.setAttribute("aria-label", localize(item.alt || p.title));
+        } else {
+          media.alt = localize(item.alt || p.title);
+          media.loading = "lazy";
+        }
+        dMedia.appendChild(media);
+      });
+    }
   }
 
   function openDetail(i, trigger, updateHash) {
@@ -963,10 +998,11 @@
     lastFocus = trigger || null;
     dExtra.innerHTML = "";
     buildMedia(p);
+    detail.classList.toggle("is-dark", p.id === "change-process");
     dTitle.textContent = localize(p.title);
     dMeta.textContent = localize(p.kind) + " · " + p.year;
     dDesc.innerHTML = "";
-    ["context", "briefing", "tools", "contribution", "implementation", "learning"].forEach(function (key) {
+    ["context", "briefing", "analysis", "tools", "contribution", "implementation", "learning"].forEach(function (key) {
       if (!p.fields[key]) return;
       var field = document.createElement("section");
       field.className = "project-field";
@@ -984,7 +1020,9 @@
       im.loading = "lazy";
       dExtra.appendChild(im);
     });
-    document.querySelector(".detail-body").classList.toggle("wide", !!(p.media && p.media.flipbook));
+    var detailBody = document.querySelector(".detail-body");
+    detailBody.classList.toggle("wide", !!(p.media && p.media.flipbook));
+    detailBody.classList.toggle("change-process-detail", p.id === "change-process");
     detail.hidden = false;
     detail.scrollTop = 0;
     document.body.style.overflow = "hidden";
@@ -999,6 +1037,8 @@
     detail.hidden = true;
     destroyFlip();
     dMedia.innerHTML = "";
+    detail.classList.remove("is-dark");
+    document.querySelector(".detail-body").classList.remove("change-process-detail");
     document.body.style.overflow = "";
     activeProjectIndex = null;
     if (window.location.hash.indexOf("#project-") === 0) {

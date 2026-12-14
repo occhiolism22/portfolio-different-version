@@ -94,6 +94,10 @@
           de: "Gesucht war eine Installation, die Besucher:innen einen Perspektivwechsel ermöglicht und sie mit einer neuen Erkenntnis entlässt. Inspiriert von Kokology – spielerischen japanischen Selbsttests, die mit kurzen Geschichten und Fragen Denk- und Verhaltensmuster erkunden – entwickelten wir eine Zugreise. Die Besucher:innen treffen darin Entscheidungen, angelehnt an Freuds erste Meditationstechnik.",
           en: "We were asked to imagine an installation that would shift visitors' perspective and leave them with a new insight. Inspired by Kokology—playful Japanese self-tests that explore thought and behaviour through short stories and questions—we created a train journey where visitors make choices, drawing on Freud's first meditation technique."
         },
+        analysis: {
+          de: "Die Station wurde bei uns an der Universität aufgebaut. Besucher:innen durchliefen eine Zugreise und trafen dabei Entscheidungen. Die Fragen, Antwortmöglichkeiten und ihre Bedeutungen haben wir selbst entwickelt. Am Ende erhielt jede Person eine Persönlichkeitsanalyse: Die KI setzte ausschließlich unsere vorab festgelegten Deutungen zusammen und formulierte sie. Den Text druckten wir wie eine Quittung aus.",
+          en: "We built the station at our university. Visitors took a train journey and made a series of choices. We developed all the questions, answer options and their meanings ourselves. At the end, each person received a personality analysis: the AI only combined our predefined interpretations and put them into words. We printed the text like a receipt."
+        },
         tools: { de: "Blender, Adobe Premiere Pro", en: "Blender, Adobe Premiere Pro" },
         contribution: {
           de: "Die Animationen, der Sound sowie Teile der Konzeption und die Fragen stammen von mir.",
@@ -101,7 +105,27 @@
         }
       },
       preview: "assets/images/projects/web_changeprocess_bild.png",
-      media: { video: "assets/videos/web_Bahnhofvideo.mp4" }
+      media: {
+        video: "assets/videos/web_Bahnhofvideo.mp4",
+        gallery: [
+          {
+            type: "image",
+            src: "assets/images/projects/change-process-receipt.jpg",
+            alt: { de: "Gedruckte Persönlichkeitsanalyse im Quittungsformat", en: "Personality analysis printed as a receipt" }
+          },
+          {
+            type: "image",
+            src: "assets/images/projects/change-process-station.jpg",
+            alt: { de: "Die interaktive Station an der Universität", en: "The interactive station at the university" }
+          },
+          {
+            type: "video",
+            src: "assets/videos/change-process-installation.mp4",
+            poster: "assets/images/projects/change-process-station.jpg",
+            alt: { de: "Aufnahmen der Change-Process-Installation", en: "Footage of the Change Process installation" }
+          }
+        ]
+      }
     },
     {
       id: "sans-repere",
