@@ -93,7 +93,7 @@
     background: var(--coffee); color: #fff; box-shadow: 0 .35rem 1.2rem rgba(29,27,25,.16);
   }
   .work-meta { display: flex; justify-content: space-between; gap: .5rem; font-size: .65rem; text-transform: uppercase; font-weight: 600; letter-spacing: .04em; opacity: .78; }
-  .work-title { display: block; margin-top: .35rem; font-family: Georgia, serif; font-size: clamp(.95rem, 1.2vw, 1.15rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 400; }
+  .work-title, .archive-item-title { display: block; margin-top: .35rem; font-family: Georgia, serif; font-size: clamp(.95rem, 1.2vw, 1.15rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 400; }
   .work-summary { display: none; }
   .is-hidden { display: none !important; }
   .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -102,7 +102,6 @@
   .archive-item:hover img, .archive-item:focus-visible img { transform: scale(1.025); }
   .archive-item-copy { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .7rem .8rem .8rem; background: var(--rose); }
   .archive-item:hover .archive-item-count, .archive-item:focus-visible .archive-item-count { color: rgba(255,255,255,.72); }
-  .archive-item-title { font-size: .95rem; line-height: 1.25; }
   .archive-item-count { flex: 0 0 auto; color: rgba(29,27,25,.65); font-size: .72rem; font-variant-numeric: tabular-nums; }
   .archive-detail { position: fixed; inset: 0; z-index: 40; display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1.25rem clamp(1rem, 4vw, 4rem); background: var(--rose); }
   .archive-detail-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(29,27,25,.3); background: var(--rose); }
@@ -386,7 +385,7 @@
   <section class="section page" id="ueber-mich" hidden>
     <div class="about-layout">
       <aside class="about-profile">
-        <span class="profile-label">Amira's Archive</span>
+        <span class="profile-label" data-i18n="profileLabel">Your next intern?</span>
         <img class="profile-image" src="assets/images/site/loop1.png" alt="Amira">
         <dl class="profile-facts">
           <div class="profile-fact"><dt data-i18n="profileName">Name</dt><dd>Amira Alzahra Naaiyess</dd></div>
