@@ -7,13 +7,13 @@
 <meta name="description" content="Portfolio von Amira Alzahra Naaiyess, Kommunikationsdesignerin in Berlin." data-i18n-content="homeDescription">
 <style>
   :root {
-    --ink: #1d1b19;
-    --brick: #244b3b;
-    --red: #652624;
+    --ink: #f5f5f5;
+    --brick: #f5f5f5;
+    --red: #ddd;
     --neon: #fff;
-    --teal: #244b3b;
-    --olive: #626b25;
-    --paper: #fff;
+    --teal: #f5f5f5;
+    --olive: #f5f5f5;
+    --paper: #080808;
   }
   * { box-sizing: border-box; }
   ::selection { background: #ff1680; color: #000; }
@@ -59,7 +59,6 @@
   }
   .availability-copy { display: grid; gap: .2rem; }
   .availability-label { color: var(--olive); font-size: .68rem; font-weight: 700; letter-spacing: .1em; line-height: 1.3; text-transform: uppercase; }
-  .availability-text { font-size: .84rem; font-weight: 500; line-height: 1.4; }
   .availability-dot {
     width: 7px; height: 7px; flex: 0 0 auto; margin-top: .34rem; border-radius: 50%;
     background: var(--olive);
@@ -70,10 +69,8 @@
     50% { opacity: .45; transform: scale(.8); }
   }
   @media (prefers-reduced-motion: reduce) { .availability-dot { animation: none; } }
-  .intro .role { margin: 1.2rem 0 1.8rem; max-width: 19em; font-size: 1.15rem; line-height: 1.38; }
-  .intro h2, .selected h2 { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-  .disciplines { margin: .5rem 0 2rem; padding: 0; list-style: none; line-height: 1.8; }
-  .intro-links { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: 2rem; }
+  .selected h2 { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .intro-links { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; margin-top: 2rem; }
   .intro-links a { width: fit-content; text-decoration: none; text-transform: uppercase; font-size: .82rem; letter-spacing: .05em; }
   .intro-links a:hover { color: var(--red); }
   .home-model { max-width: 18rem; margin: 2rem 0 0; padding-top: .75rem; border-top: 1px solid rgba(29,27,25,.2); }
@@ -123,19 +120,28 @@
     .bar nav { justify-content: flex-end; gap: .8rem 1rem; flex-wrap: wrap; font-size: .78rem; }
     .home-layout { grid-template-columns: 1fr; gap: 3rem; }
     .intro { position: static; }
-    .intro .role { margin-bottom: 1rem; }
-    .intro-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+    .intro-links { gap: 1rem; margin-top: 1rem; }
   }
   @media (max-width: 520px) {
     .bar { flex-direction: column; gap: .6rem; }
     .bar nav { width: 100%; justify-content: space-between; }
     .work-grid { grid-template-columns: 1fr; }
   }
+  .bar { border-color: rgba(255,255,255,.28); }
+  .work-media-wrap, .work-image, .work-preview { background: #111; }
+  .work-card:hover .work-media-wrap, .work-card:focus-within .work-media-wrap { outline-color: rgba(255,255,255,.3); }
+  .work-card:hover .work-card-copy, .work-card:focus-within .work-card-copy { background: #f5f5f5; color: #080808; }
+  .work-preview-pages { background: #f5f5f5; }
+  .home-model, .site-footer { border-color: rgba(255,255,255,.28); }
+  .site-footer { color: rgba(255,255,255,.75); }
+  .more-work { background: #f5f5f5; color: #080808; }
+  .more-work:hover { background: #ccc; color: #080808; }
+  :focus-visible { outline-color: #fff; }
 </style>
 </head>
 <body data-title="homeTitle">
 <header class="bar">
-  <a class="brand" href="home.html">Amira Alzahra Naaiyess</a>
+  <a class="brand" href="startseite.html">Amira Alzahra Naaiyess</a>
   <nav data-i18n-aria-label="mainNavLabel" aria-label="Main navigation">
     <a href="arbeiten.html#arbeiten" data-i18n="navWorks">Arbeiten</a>
     <a href="arbeiten.html#archiv" data-i18n="navArchive">Visual Experiments</a>
@@ -153,22 +159,12 @@
       <p class="availability">
         <span class="availability-dot" aria-hidden="true"></span>
         <span class="availability-copy">
-          <span class="availability-label" data-i18n="internshipStatus">Pflichtpraktikum ab Februar</span>
-          <span class="availability-text" data-i18n="internshipBadge">3–6 Monate · Editorial, Film &amp; 3D</span>
+          <span class="availability-label" data-i18n="internshipStatus">Ich suche ein Pflichtpraktikum</span>
         </span>
       </p>
-      <p class="role" data-i18n="aboutIntro">Mein Name ist Amira Alzahra Naaiyess. Ich studiere Kommunikationsdesign und arbeite mit Collage, Fotografie, Film, 3D und Text.</p>
-      <h2 data-i18n="disciplines">Arbeitsbereiche</h2>
-      <ul class="disciplines">
-        <li data-i18n="disciplineEditorial">Editorial Design</li>
-        <li data-i18n="disciplinePhoto">Fotografie &amp; Film</li>
-        <li data-i18n="discipline3D">3D &amp; Blender</li>
-        <li data-i18n="disciplineCollage">Collage &amp; Mixed Media</li>
-        <li data-i18n="disciplineConcept">Konzeption &amp; Text</li>
-      </ul>
       <div class="intro-links">
         <a href="mailto:amira.alzahra@aol.com">Email ↗</a>
-        <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
+        <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ↗</a>
         <a href="arbeiten.html#ueber-mich" data-i18n="resumeTitle">Lebenslauf</a>
       </div>
       <figure class="home-model">
@@ -185,7 +181,6 @@
     <span>Amira Alzahra Naaiyess</span>
     <div class="site-footer-links">
       <a href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
-      <a href="https://www.instagram.com/amiracles.archive" rel="noopener">Instagram ↗</a>
       <a href="https://letterboxd.com/occhiolism1111/" rel="noopener">Letterboxd ↗</a>
       <a href="arbeiten.html#impressum" data-i18n="navImpressum">Impressum</a>
     </div>

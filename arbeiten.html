@@ -8,22 +8,22 @@
 
 <style>
   :root {
-    --coffee: #1d1b19;
-    --ebony: #244b3b;
-    --rosewood: #652624;
-    --sand: #fff;
-    --rose: #fff;
-    --paper: #fff;
-    --pinky: #fff;
-    --blush: #eea3b8;
+    --coffee: #f5f5f5;
+    --ebony: #f5f5f5;
+    --rosewood: #ddd;
+    --sand: #111;
+    --rose: #080808;
+    --paper: #080808;
+    --pinky: #111;
+    --blush: #222;
     --hot-pink: #ff1680;
-    --olive: #626b25;
-    --teal: #244b3b;
+    --olive: #ddd;
+    --teal: #f5f5f5;
     --bar-height: 46px;
   }
 
   * { box-sizing: border-box; }
-  ::selection { background: var(--hot-pink); color: var(--coffee); }
+  ::selection { background: #ff1680; color: #000; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
@@ -85,7 +85,7 @@
   .work-preview { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 1.12; overflow: hidden; background: var(--rose); opacity: 0; pointer-events: none; transition: opacity .15s; }
   .work-card.show-preview .work-preview { opacity: 1; }
   .work-preview-pages { display: flex; width: 100%; height: 100%; gap: 1px; background: var(--sand); }
-  .work-preview-pages img { display: block; width: 50%; height: 100%; object-fit: cover; background: var(--rose); }
+  .work-preview-pages img { display: block; width: 50%; height: 100%; object-fit: contain; background: var(--rose); }
   .work-card-copy, .archive-item-copy { transition: color .22s, background-color .22s, box-shadow .22s; }
   .work-card-copy { display: block; min-height: 5rem; padding: .65rem .75rem .8rem; background: var(--rose); }
   .work-card:hover .work-card-copy, .work-card:focus-visible .work-card-copy,
@@ -101,8 +101,7 @@
   .archive-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: transparent; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .archive-item:hover img, .archive-item:focus-visible img { transform: scale(1.025); }
   .archive-item-copy { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .7rem .8rem .8rem; background: var(--rose); }
-  .archive-item:hover .archive-item-count, .archive-item:focus-visible .archive-item-count { color: rgba(255,255,255,.72); }
-  .archive-item-count { flex: 0 0 auto; color: rgba(29,27,25,.65); font-size: .72rem; font-variant-numeric: tabular-nums; }
+  .archive-item-year { flex: 0 0 auto; color: rgba(29,27,25,.65); font-size: .72rem; font-variant-numeric: tabular-nums; }
   .archive-detail { position: fixed; inset: 0; z-index: 40; display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1.25rem clamp(1rem, 4vw, 4rem); background: var(--rose); }
   .archive-detail-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(29,27,25,.3); background: var(--rose); }
   .archive-detail-heading { margin: 0; font-family: Georgia, serif; font-size: clamp(1.8rem, 4vw, 3.5rem); font-weight: 400; line-height: 1; letter-spacing: -.04em; }
@@ -335,13 +334,63 @@
     .impressum-layout { grid-template-columns: 1fr; }
     .impressum-window { max-width: 20rem; }
   }
+  .bar { background: var(--rose); border-color: rgba(255,255,255,.28); }
+  .bar nav a.active, .page-head h1 em, .about-main .about-greeting em { color: #f5f5f5; }
+  .page-head, .filter-bar, .site-footer { border-color: rgba(255,255,255,.28); }
+  .project-page .page-head h1 { color: #f5f5f5; }
+  .filter-bar { background: var(--rose); }
+  .work-grid { background: var(--rose); }
+  .work-card, .work-card-copy, .archive-item-copy { background: var(--rose); }
+  .work-card:hover .work-card-copy, .work-card:focus-visible .work-card-copy,
+  .archive-item:hover .archive-item-copy, .archive-item:focus-visible .archive-item-copy {
+    background: #f5f5f5; color: #080808; box-shadow: 0 .35rem 1.2rem rgba(255,255,255,.08);
+  }
+  .archive-item-year, .archive-detail-meta, .archive-detail-credit, .d-meta,
+  .d-extra figcaption, .about-entry small, .site-footer { color: rgba(255,255,255,.7); }
+  .archive-detail, .archive-detail-head { background: var(--rose); }
+  .archive-detail-head, .archive-detail-controls, .archive-detail-copy { border-color: rgba(255,255,255,.28); }
+  .archive-detail-close { border-color: #f5f5f5; color: #f5f5f5; }
+  .archive-detail-close:hover { background: #f5f5f5; color: #080808; }
+  .archive-detail-image-wrap, .archive-detail-video { background: #080808; }
+  .archive-detail-image-wrap { max-width: none; height: calc(100dvh - 10rem); }
+  .archive-detail-video { width: 100%; max-width: 90vw; max-height: calc(100dvh - 11rem); aspect-ratio: 16 / 9; object-fit: contain; }
+  .archive-detail-controls button { color: #f5f5f5; }
+  .archive-detail-copy { border-top-color: rgba(255,255,255,.28); }
+  .about-profile { border-color: #f5f5f5; background: #111; box-shadow: .45rem .45rem 0 rgba(255,255,255,.08); }
+  .profile-label, .about-tags span, .about-tags.fields span { border-color: #f5f5f5; background: #111; }
+  .about-tags.tools span { border-color: #aaa; background: #222; color: #eee; }
+  .profile-image { border-color: #f5f5f5; }
+  .about-columns { border-top-color: rgba(255,255,255,.28); }
+  .about-download { border-color: #f5f5f5; background: #f5f5f5; color: #080808; }
+  .about-download:hover { background: #ccc; color: #080808; }
+  .about-profile a:hover, .mail:hover, .site-footer a:hover { color: #ddd; }
+  .detail, .detail-bar { background: #080808; }
+  .detail.is-dark { --rose: #080808; --coffee: #f5f5f5; --rosewood: #ddd; }
+  .detail.is-dark .d-meta, .detail.is-dark .project-field p { color: rgba(255,255,255,.8); }
+  .detail-body.wide { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: .75rem clamp(.5rem, 1.2vw, 1.25rem); }
+  .detail-body.wide .d-media.is-video { padding: 0; }
+  .detail-feature { padding: .75rem clamp(.5rem, 1.2vw, 1.25rem) 0; }
+  .detail-feature video { max-height: calc(100dvh - 6rem); }
+  .d-media { background: #111; }
+  .d-media.is-video { padding: .5rem clamp(.5rem, 1.2vw, 1.25rem); }
+  .d-media.is-video video { width: 100%; max-height: calc(100dvh - 6rem); border-radius: 0; }
+  .flip-stage, .flip-book, .flip-book .page { background: #111; }
+  .flip-msg { color: rgba(255,255,255,.7); }
+  .flip-gallery { border-top-color: rgba(255,255,255,.28); }
+  .flip-thumb { border-color: rgba(255,255,255,.28); background: #111; }
+  .flip-thumb.active { border-color: #fff; }
+  .d-extra figcaption { color: rgba(255,255,255,.7); }
+  #ueber-mich .about-download:hover { border-color: #626b25; background: #626b25; color: #fff; }
+  #ueber-mich .about-tags.tools span { border-color: #a6b45c; background: rgba(98,107,37,.24); color: #d5e493; }
+  #ueber-mich .about-tags.fields span { border-color: #080808; background: #eea3b8; color: #080808; }
+  :focus-visible { outline-color: #fff; }
 </style>
 </head>
 
 <body data-title="worksTitle">
 
 <header class="bar">
-  <a class="brand" href="home.html">Amira Alzahra Naaiyess</a>
+  <a class="brand" href="startseite.html">Amira Alzahra Naaiyess</a>
   <nav data-i18n-aria-label="mainNavLabel" aria-label="Main navigation">
     <a href="#arbeiten" data-page="arbeiten" data-i18n="navWorks">Arbeiten</a>
     <a href="#archiv" data-page="archiv" data-i18n="navArchive">Archiv</a>
@@ -494,7 +543,7 @@
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
   <div class="detail-bar">
-    <a class="detail-home" href="home.html">Amira Alzahra Naaiyess</a>
+    <a class="detail-home" href="startseite.html">Amira Alzahra Naaiyess</a>
     <a class="detail-work" href="#arbeiten" data-i18n="detailClose">Arbeiten</a>
     <button class="detail-back" type="button" id="d-close" data-i18n="detailBack">Zurück</button>
   </div>
@@ -761,10 +810,12 @@
             de: titleDe,
             en: item.title.en.replace(/\s+\d{1,2}$/, "")
           },
+          year: item.year || "",
           items: []
         };
         groups.push(groupMap[groupKey]);
       }
+      if (!groupMap[groupKey].year && item.year) groupMap[groupKey].year = item.year;
       groupMap[groupKey].items.push(item);
     });
     groups.forEach(function (group) {
@@ -784,31 +835,13 @@
       var title = document.createElement("span");
       title.className = "archive-item-title";
       title.textContent = localize(group.title);
-      var count = document.createElement("span");
-      count.className = "archive-item-count";
-      var imageCount = group.items.filter(function (item) { return item.type !== "video" && item.type !== "model"; }).length;
-      var videoCount = group.items.filter(function (item) { return item.type === "video"; }).length;
-      var modelCount = group.items.filter(function (item) { return item.type === "model"; }).length;
-      if (modelCount && !imageCount && !videoCount) {
-        count.textContent = modelCount === 1
-          ? "1 " + window.siteTranslate("archiveModel")
-          : modelCount + " " + window.siteTranslate("archiveModel");
-      } else if (videoCount && imageCount) {
-        count.textContent = window.siteLanguage() === "en"
-          ? imageCount + (imageCount === 1 ? " image" : " images") + " · " + videoCount + (videoCount === 1 ? " video" : " videos")
-          : imageCount + (imageCount === 1 ? " Bild" : " Bilder") + " · " + videoCount + (videoCount === 1 ? " Video" : " Videos");
-      } else if (videoCount) {
-        count.textContent = videoCount === 1
-          ? (window.siteLanguage() === "en" ? "1 video" : "1 Video")
-          : String(videoCount).padStart(2, "0") + (window.siteLanguage() === "en" ? " videos" : " Videos");
-      } else {
-        count.textContent = imageCount === 1
-          ? (window.siteLanguage() === "en" ? "1 image" : "1 Bild")
-          : String(imageCount).padStart(2, "0") + (window.siteLanguage() === "en" ? " images" : " Bilder");
-      }
-      if (group.items.length === 1 && group.items[0].tools) count.textContent += " · " + group.items[0].tools;
       copy.appendChild(title);
-      copy.appendChild(count);
+      if (group.year) {
+        var year = document.createElement("span");
+        year.className = "archive-item-year";
+        year.textContent = group.year;
+        copy.appendChild(year);
+      }
       card.appendChild(image);
       card.appendChild(copy);
       var imageSources = group.items.filter(function (item) { return item.type !== "video" && item.type !== "model"; }).map(function (item) { return item.src; });
@@ -848,6 +881,8 @@
       archiveDialogImage.hidden = true;
       archiveDialogVideo.hidden = false;
       archiveDialogVideo.setAttribute("aria-label", localize(item.title));
+      if (item.poster) archiveDialogVideo.poster = encodeURI(item.poster);
+      else archiveDialogVideo.removeAttribute("poster");
       var videoSrc = encodeURI(item.src);
       if (archiveDialogVideo.getAttribute("src") !== videoSrc) {
         archiveDialogVideo.setAttribute("src", videoSrc);
@@ -1101,7 +1136,7 @@
       dExtra.appendChild(rowElement);
     });
     var detailBody = document.querySelector(".detail-body");
-    detailBody.classList.toggle("wide", !!(p.media && p.media.flipbook));
+    detailBody.classList.toggle("wide", !!(p.media && (p.media.flipbook || (p.media.video && p.id !== "change-process"))));
     detailBody.classList.toggle("change-process-detail", p.id === "change-process");
     detail.hidden = false;
     detail.scrollTop = 0;
@@ -1348,8 +1383,8 @@
         if (i === 0 || i === pages.length - 1) el.setAttribute("data-density", "hard");
         var pg = document.createElement("div");
         pg.className = "pg";
-        pg.style.backgroundSize = "100% 100%";
-        pg.style.backgroundPosition = "0 0";
+        pg.style.backgroundSize = "101% 101%";
+        pg.style.backgroundPosition = "50% 50%";
         el.appendChild(pg);
         el.setAttribute("role", "img");
         el.setAttribute("aria-label", title + ", Seite " + (i + 1));
@@ -1369,7 +1404,7 @@
 
       function fit() {
         var full = !!document.fullscreenElement;
-        var availH = full ? window.innerHeight - 90 : Math.min(Math.round(window.innerHeight * 0.79), 820);
+        var availH = full ? window.innerHeight - 90 : Math.min(Math.round(window.innerHeight * 0.86), 960);
         availH = Math.max(availH, 300);
         var availW = stage.clientWidth;
         if (!availW) return false;

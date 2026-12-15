@@ -188,7 +188,7 @@
           folder: "assets/images/briefe-milena/",
           name: "page-{n}.jpg",
           pad: 4,
-          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
           ratio: 0.7,
           sound: "assets/audio/magazine-page-turn.mp3"
         }
@@ -282,12 +282,6 @@
     });
   }
 
-  window.ARCHIVE_ITEMS.push({
-    category: "visual",
-    title: { de: "Briefe an Milena", en: "Letters to Milena" },
-    src: "assets/images/briefe-milena/page-0001.jpg",
-    projectId: "briefe-an-milena"
-  });
   addArchiveSeries("blender", "Star", "blender-star-", 7, [3, 4, 2, 5, 6, 7, 1]);
   window.ARCHIVE_ITEMS.push({
     category: "blender",

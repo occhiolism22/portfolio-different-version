@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amira Alzahra Naaiyess</title>
+<meta name="description" content="Amira Alzahra Naaiyess – Kommunikationsdesign, Film und 3D.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; margin: 0; background: #050505; color: #fff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  body { min-height: 100svh; }
+  ::selection { background: #ff1680; color: #000; }
+  .landing { position: relative; min-height: 100svh; overflow: hidden; background: #050505; isolation: isolate; }
+  .landing::before { position: absolute; z-index: -3; inset: 0; background: #050505; content: ""; }
+  .landing-background, .landing-shade { position: absolute; z-index: -2; inset: clamp(.65rem, 3vw, 2.5rem); }
+  .landing-background { background: url("assets/images/site/startseite-background.png") center / cover no-repeat; filter: grayscale(1); }
+  .landing-shade { z-index: -1; background: rgba(0,0,0,.72); pointer-events: none; }
+  .landing-title {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .landing-star {
+    position: absolute; top: 48%; left: 50%; display: block; width: min(65vw, 76vh, 760px); aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 94%, 50% 72%, 21% 94%, 32% 57%, 2% 35%, 39% 35%);
+    background: #fff; cursor: pointer;
+  }
+  .portrait-flipper {
+    position: absolute; z-index: 2; top: 43%; left: 50%; display: block; width: min(34vw, 430px); height: min(48vh, 490px);
+    padding: 0; border: 0; background: transparent; transform: translateX(-50%);
+    perspective: 1100px; color: inherit; text-decoration: none; cursor: pointer;
+  }
+  .portrait-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.7,.2,1); }
+  .portrait-flipper:hover .portrait-inner, .portrait-flipper:focus-visible .portrait-inner { transform: rotateY(180deg); }
+  .portrait-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; }
+  .portrait-child { transform: translate(-1.5rem, -1.2rem) rotateY(180deg); }
+  .landing-logo-link {
+    position: absolute; z-index: 3; top: 37%; left: 50%; display: block;
+    width: min(74vw, 960px); height: min(34vh, 320px); transform: translate(-50%, -50%);
+    color: inherit; cursor: pointer;
+  }
+  .landing-logo {
+    width: 100%; height: 100%; aspect-ratio: auto; overflow: visible;
+    touch-action: auto; cursor: pointer;
+  }
+  .landing-logo canvas { width: 100%; height: 100%; }
+  .landing-contact {
+    position: absolute; z-index: 4; right: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.25rem, 3vw, 2.5rem);
+    display: flex; flex-direction: column; align-items: flex-end; gap: .55rem;
+  }
+  .contact-button {
+    display: inline-flex; min-height: 2.8rem; align-items: center; justify-content: center;
+    padding: .65rem 1rem; border: 1px solid #fff; background: #fff; color: #080808;
+    font-size: .9rem; font-weight: 700; text-decoration: none; transition: background .2s, color .2s;
+  }
+  .contact-button:hover, .contact-button:focus-visible { background: #626b25; color: #fff; }
+  .landing-email { color: #fff; font-size: .9rem; text-decoration: none; }
+  .landing-email:hover { text-decoration: underline; }
+  .landing-logo-link:focus-visible, .portrait-flipper:focus-visible, .contact-button:focus-visible { outline: 2px solid #ff1680; outline-offset: 4px; }
+  #cursor { display: none; opacity: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    body, body * { cursor: none !important; }
+    #cursor {
+      display: block; position: fixed; z-index: 100; left: 0; top: 0; width: 9px; height: 9px;
+      margin: -4.5px 0 0 -4.5px; border: 1px solid currentColor; border-radius: 50%;
+      background: currentColor; color: #fff; mix-blend-mode: difference;
+      pointer-events: none; opacity: 0;
+      transition: width .15s, height .15s, margin .15s, background .15s, border-color .15s, color .15s;
+    }
+    #cursor.link { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; }
+    #cursor.pressed { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  }
+  @media (max-width: 700px) {
+    .landing-star { top: 45%; width: min(88vw, 58vh); }
+    .portrait-flipper { top: 43%; width: min(60vw, 360px); height: 37vh; }
+    .landing-logo-link { top: 34%; width: 94vw; height: 28vh; }
+    .landing-contact { right: 1rem; bottom: 1rem; }
+    .contact-button { min-height: 2.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-inner { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="landing">
+  <div class="landing-background" aria-hidden="true"></div>
+  <div class="landing-shade" aria-hidden="true"></div>
+  <h1 class="landing-title">Amira Alzahra Naaiyess</h1>
+  <a class="landing-star" href="home.html" aria-label="Ausgewählte Arbeiten ansehen"></a>
+  <a class="portrait-flipper" href="home.html" aria-label="Porträt – ausgewählte Arbeiten ansehen">
+    <span class="portrait-inner">
+      <img class="portrait-face" src="assets/images/site/portrait-adult.png" alt="">
+      <img class="portrait-face portrait-child" src="assets/images/site/portrait-child.png" alt="">
+    </span>
+  </a>
+  <a class="landing-logo-link" href="home.html" aria-label="Portfolio und ausgewählte Arbeiten ansehen">
+    <div class="model-viewer landing-logo" data-model-src="assets/models/amiracle-logo.glb" data-model-scale="4.2" data-auto-rotate="false" data-look-at-pointer="true" role="img" aria-label="Amiracle-Logo – anklicken für ausgewählte Arbeiten"></div>
+  </a>
+  <footer class="landing-contact">
+    <a class="contact-button" href="mailto:amira.alzahra@aol.com">Contact me! ↗</a>
+    <a class="landing-email" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
+  </footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="model-preview.js"></script>
+<script>window.initHoverModels();</script>
+<div id="cursor" aria-hidden="true"></div>
+<script>
+  (function () {
+    var cursor = document.getElementById("cursor");
+    window.addEventListener("pointermove", function (event) {
+      var target = event.target;
+      cursor.style.opacity = "1";
+      cursor.style.transform = "translate(" + event.clientX + "px," + event.clientY + "px)";
+      cursor.className = target.closest && target.closest("a, button") ? "link" : "";
+    });
+    window.addEventListener("pointerdown", function () { cursor.classList.add("pressed"); });
+    window.addEventListener("pointerup", function () { cursor.classList.remove("pressed"); });
+  })();
+</script>
+</body>
+</html>

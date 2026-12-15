@@ -33,6 +33,7 @@
     scene.add(modelRoot);
     var rotationAxis = host.getAttribute("data-rotation-axis") === "z" ? "z" : "y";
     var autoRotate = host.getAttribute("data-auto-rotate") !== "false";
+    var lookAtPointer = host.getAttribute("data-look-at-pointer") === "true";
     var scrollRotate = host.getAttribute("data-scroll-rotate") === "true";
     var scrollRotationOffset = 0;
     var modelScale = Number(host.getAttribute("data-model-scale")) || 1.65;
@@ -86,6 +87,15 @@
       if (!reducedMotion) host.classList.toggle("is-popped", active);
     }
 
+    if (lookAtPointer) {
+      window.addEventListener("pointermove", function (event) {
+        if (!loaded || dragging || reducedMotion || event.pointerType === "touch") return;
+        modelRoot.rotation.y = (event.clientX / window.innerWidth - 0.5) * 0.8;
+        modelRoot.rotation.x = -0.08 + (event.clientY / window.innerHeight - 0.5) * 0.36;
+        renderer.render(scene, camera);
+      });
+    }
+
     function endDrag(event) {
       if (!dragging) return;
       dragging = false;
@@ -99,6 +109,7 @@
     host.addEventListener("pointerenter", function () { setPopped(true); });
     host.addEventListener("pointerleave", function () { setPopped(false); });
     host.addEventListener("pointerdown", function (event) {
+      if (lookAtPointer) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       dragging = true;
       lastPointerX = event.clientX;
