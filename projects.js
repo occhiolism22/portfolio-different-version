@@ -189,7 +189,8 @@
           name: "page-{n}.jpg",
           pad: 4,
           pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          ratio: 0.7
+          ratio: 0.7,
+          sound: "assets/audio/magazine-page-turn.mp3"
         }
       },
       extraRows: [
