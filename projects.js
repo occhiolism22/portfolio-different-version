@@ -132,7 +132,7 @@
       id: "sans-repere",
       title: { de: "Sans Repère", en: "Sans Repère" },
       kind: { de: "Bewegtbild", en: "Moving Image" },
-      year: "2023",
+      year: "2026",
       summary: {
         de: "Ein einminütiger Experimentalfilm über innere Unruhe und Orientierungslosigkeit im urbanen Raum.",
         en: "A one-minute experimental film exploring inner unrest and disorientation in an urban landscape."
@@ -167,7 +167,7 @@
       id: "briefe-an-milena",
       title: { de: "Briefe an Milena", en: "Letters to Milena" },
       kind: { de: "Editorial Design", en: "Editorial Design" },
-      year: "",
+      year: "2024",
       summary: {
         de: "Eine visuelle Adaption von Kafkas Briefen an Milena Jesenská – gestaltet als Magazin.",
         en: "A visual adaptation of Kafka's letters to Milena Jesenská, designed as a magazine."
@@ -188,7 +188,7 @@
           folder: "assets/images/briefe-milena/",
           name: "page-{n}.jpg",
           pad: 4,
-          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+          pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
           ratio: 0.7,
           sound: "assets/audio/magazine-page-turn.mp3"
         }
@@ -244,7 +244,7 @@
       selected: false,
       title: { de: "Missunderstood Video", en: "Missunderstood Video" },
       kind: { de: "Bewegtbild", en: "Moving Image" },
-      year: "",
+      year: "2025",
       summary: {
         de: "Ein Fisheye-Musikvideo über das Gefühl, sich beim Kennenlernen über das Handy misszuverstehen.",
         en: "A fisheye music video about the feeling of misunderstanding someone new over the phone."
@@ -282,7 +282,7 @@
     });
   }
 
-  addArchiveSeries("blender", "Star", "blender-star-", 7, [3, 4, 2, 5, 6, 7, 1]);
+  addArchiveSeries("blender", "Star", "blender-star-", 7, [1, 2, 7]);
   window.ARCHIVE_ITEMS.push({
     category: "blender",
     title: { de: "Ornaments 17", en: "Ornaments 17" },

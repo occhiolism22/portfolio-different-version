@@ -59,14 +59,31 @@
   .project-page .page-head { min-height: clamp(9rem, 19vh, 14rem); justify-content: center; text-align: center; }
   .project-page .page-head h1 { width: 100%; color: #000; font-size: clamp(2.4rem, 5.2vw, 4.5rem); letter-spacing: -.055em; }
   .page-head h1 em { color: var(--rosewood); font-style: italic; }
+  .work-category-menu { position: sticky; top: 0; z-index: 5; background: var(--rose); }
   .filter-bar {
-    position: sticky; top: 0; z-index: 5;
-    display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem);
+    position: relative; display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem);
     flex-wrap: nowrap; overflow-x: auto; padding: .55rem clamp(1.25rem, 2.4vw, 2.4rem);
     background: var(--rose); border-bottom: 1px solid rgba(29,27,25,.2);
     scrollbar-width: none;
   }
   .filter-bar::-webkit-scrollbar { display: none; }
+  .category-preview {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: .6rem; padding: .75rem clamp(1.25rem, 2.4vw, 2.4rem);
+    border-bottom: 1px solid rgba(255,255,255,.2); background: #111;
+  }
+  .category-preview[hidden] { display: none; }
+  .category-preview-card {
+    display: grid; grid-template-columns: minmax(4rem, .8fr) minmax(0, 1.4fr);
+    align-items: center; gap: .7rem; min-width: 0; padding: .4rem;
+    border: 1px solid rgba(255,255,255,.2); background: #080808; color: var(--coffee);
+    text-align: left; cursor: pointer; transition: border-color .2s, color .2s;
+  }
+  .category-preview-card:hover, .category-preview-card:focus-visible { border-color: var(--hot-pink); color: #fff; }
+  .category-preview-card img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: cover; background: #222; }
+  .category-preview-copy { min-width: 0; }
+  .category-preview-title { display: block; font-family: Georgia, serif; font-size: .95rem; line-height: 1.2; }
+  .category-preview-year { display: block; margin-top: .3rem; font-size: .7rem; opacity: .7; }
   .filter-btn {
     flex: 0 0 auto; padding: .2rem 0; border: 0; border-bottom: 1px solid transparent;
     background: none; color: var(--coffee); font-family: Georgia, serif; font-size: clamp(.95rem, 1.25vw, 1.15rem);
@@ -97,8 +114,8 @@
   .work-summary { display: none; }
   .is-hidden { display: none !important; }
   .archive-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .archive-item { position: relative; display: block; min-width: 0; padding: 0; overflow: hidden; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
-  .archive-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: transparent; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .archive-item { position: relative; display: block; min-width: 0; padding: 0; overflow: hidden; border: 0; background: #000; color: inherit; text-align: left; cursor: pointer; }
+  .archive-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #000; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .archive-item:hover img, .archive-item:focus-visible img { transform: scale(1.025); }
   .archive-item-copy { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .7rem .8rem .8rem; background: var(--rose); }
   .archive-item-year { flex: 0 0 auto; color: rgba(29,27,25,.65); font-size: .72rem; font-variant-numeric: tabular-nums; }
@@ -404,7 +421,10 @@
     <div class="page-head">
       <h1 data-i18n="indexWorks">Index meiner Arbeiten</h1>
     </div>
-    <nav class="filter-bar" id="work-categories" data-i18n-aria-label="workCategories" aria-label="Arbeitskategorien"></nav>
+    <div class="work-category-menu" id="work-category-menu">
+      <nav class="filter-bar" id="work-categories" data-i18n-aria-label="workCategories" aria-label="Arbeitskategorien"></nav>
+      <div class="category-preview" id="work-category-preview" role="region" hidden></div>
+    </div>
     <div class="work-grid" id="selected-projects"></div>
     <footer class="site-footer">
       <span>Amira Alzahra Naaiyess</span>
@@ -567,6 +587,8 @@
 (function () {
   var selectedGrid = document.getElementById("selected-projects");
   var workCategories = document.getElementById("work-categories");
+  var workCategoryMenu = document.getElementById("work-category-menu");
+  var workCategoryPreview = document.getElementById("work-category-preview");
   var archiveCategories = document.getElementById("archive-categories");
   var archiveGrid = document.getElementById("archive-grid");
   var activeProjectIndex = null;
@@ -638,6 +660,66 @@
     return card;
   }
 
+  function hideWorkCategoryPreview() {
+    workCategoryPreview.hidden = true;
+    workCategories.querySelectorAll(".filter-btn").forEach(function (button) {
+      button.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function showWorkCategoryPreview(kind, trigger) {
+    workCategoryPreview.innerHTML = "";
+    var count = 0;
+    PROJECTS.forEach(function (project, index) {
+      if (localize(project.kind) !== kind) return;
+      count += 1;
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "category-preview-card";
+      card.setAttribute("aria-label", localize(project.title) + (project.year ? ", " + project.year : ""));
+      var image = document.createElement("img");
+      image.src = encodeURI(project.preview);
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      var copy = document.createElement("span");
+      copy.className = "category-preview-copy";
+      var title = document.createElement("span");
+      title.className = "category-preview-title";
+      title.textContent = localize(project.title);
+      copy.appendChild(title);
+      if (project.year) {
+        var year = document.createElement("span");
+        year.className = "category-preview-year";
+        year.textContent = project.year;
+        copy.appendChild(year);
+      }
+      card.appendChild(image);
+      card.appendChild(copy);
+      card.addEventListener("click", function () {
+        hideWorkCategoryPreview();
+        openDetail(index, trigger || card);
+      });
+      workCategoryPreview.appendChild(card);
+    });
+    if (!count) {
+      hideWorkCategoryPreview();
+      return;
+    }
+    workCategoryPreview.setAttribute("aria-label", kind);
+    workCategoryPreview.hidden = false;
+    workCategories.querySelectorAll(".filter-btn").forEach(function (button) {
+      button.setAttribute("aria-expanded", button === trigger ? "true" : "false");
+    });
+  }
+
+  workCategoryMenu.addEventListener("pointerleave", function () {
+    if (!workCategoryMenu.contains(document.activeElement)) hideWorkCategoryPreview();
+  });
+  workCategoryMenu.addEventListener("focusout", function (event) {
+    if (!workCategoryMenu.contains(event.relatedTarget)) hideWorkCategoryPreview();
+  });
+
   function attachVideoPreview(card, videoSrc) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var video = null;
@@ -677,29 +759,95 @@
     card.addEventListener("click", stop);
   }
 
-  function attachPreview(card, image, sources) {
-    if (sources.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var sourceIndex = 0;
+  function attachArchivePreview(card, image, items) {
+    if (!items.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (items.length === 1 && items[0].type !== "video") return;
+    var index = 0;
     var timer = null;
-    function stop() {
-      window.clearInterval(timer);
+    var active = false;
+    var video = null;
+    var fallbackImage = image.src;
+
+    function showNext() {
+      if (!active) return;
+      window.clearTimeout(timer);
       timer = null;
-      sourceIndex = 0;
-      image.src = sources[0];
+      var item = items[index];
+      index = (index + 1) % items.length;
+      if (item.type === "video") {
+        if (!video) {
+          video = document.createElement("video");
+          video.className = "work-video-preview";
+          video.muted = true;
+          video.playsInline = true;
+          video.preload = "none";
+          video.setAttribute("aria-hidden", "true");
+          card.appendChild(video);
+        }
+        video.loop = items.length === 1;
+        var failed = false;
+        function failVideo(error) {
+          if (!active || failed) return;
+          failed = true;
+          console.warn("Archive preview video could not play:", error);
+          card.classList.remove("playing-video");
+          if (item.poster) image.src = encodeURI(item.poster);
+          if (items.length > 1) timer = window.setTimeout(showNext, 900);
+        }
+        video.onended = items.length > 1 ? showNext : null;
+        video.onerror = function () { failVideo(new Error("Video failed to load: " + item.src)); };
+        video.src = encodeURI(item.src);
+        video.load();
+        if (item.poster) image.src = encodeURI(item.poster);
+        card.classList.add("playing-video");
+        var playPromise = video.play();
+        if (playPromise && playPromise.catch) playPromise.catch(failVideo);
+      } else {
+        if (video) {
+          video.onended = null;
+          video.onerror = null;
+          video.pause();
+          video.currentTime = 0;
+        }
+        card.classList.remove("playing-video");
+        image.src = encodeURI(item.src);
+        timer = window.setTimeout(showNext, 900);
+      }
     }
+
     function start() {
-      if (timer) return;
-      sourceIndex = (sourceIndex + 1) % sources.length;
-      image.src = sources[sourceIndex];
-      timer = window.setInterval(function () {
-        sourceIndex = (sourceIndex + 1) % sources.length;
-        image.src = sources[sourceIndex];
-      }, 1400);
+      if (active) return;
+      active = true;
+      showNext();
     }
-    card.addEventListener("pointerenter", start);
-    card.addEventListener("pointerleave", stop);
-    card.addEventListener("focus", start);
-    card.addEventListener("blur", stop);
+
+    function stop() {
+      active = false;
+      window.clearTimeout(timer);
+      timer = null;
+      if (video) {
+        video.onended = null;
+        video.onerror = null;
+        video.pause();
+        video.currentTime = 0;
+      }
+      card.classList.remove("playing-video");
+      index = 0;
+      image.src = fallbackImage;
+    }
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) start();
+          else stop();
+        });
+      }, { threshold: 0.15 });
+      observer.observe(card);
+    } else {
+      start();
+    }
+    card.addEventListener("click", stop);
   }
 
   function attachMagazinePreview(card, cfg) {
@@ -753,6 +901,7 @@
   }
 
   function renderProjects() {
+    hideWorkCategoryPreview();
     workCategories.innerHTML = "";
     selectedGrid.innerHTML = "";
     var kinds = [];
@@ -773,6 +922,17 @@
       button.className = "filter-btn" + (index === 0 ? " active" : "");
       button.textContent = filter.label;
       button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+      button.setAttribute("aria-controls", "work-category-preview");
+      button.setAttribute("aria-expanded", "false");
+      button.addEventListener("pointerenter", function () {
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        if (filter.value === "all") hideWorkCategoryPreview();
+        else showWorkCategoryPreview(filter.value, button);
+      });
+      button.addEventListener("focus", function () {
+        if (filter.value === "all") hideWorkCategoryPreview();
+        else showWorkCategoryPreview(filter.value, button);
+      });
       button.addEventListener("click", function () {
         workCategories.querySelectorAll(".filter-btn").forEach(function (item) {
           var active = item === button;
@@ -844,10 +1004,10 @@
       }
       card.appendChild(image);
       card.appendChild(copy);
-      var imageSources = group.items.filter(function (item) { return item.type !== "video" && item.type !== "model"; }).map(function (item) { return item.src; });
-      if (imageSources.length > 1) attachPreview(card, image, imageSources);
-      var video = group.items.find(function (item) { return item.type === "video"; });
-      if (video) attachVideoPreview(card, video.src);
+      var previewItems = group.items.filter(function (item) { return item.type !== "model"; });
+      var imageItems = previewItems.filter(function (item) { return item.type !== "video"; });
+      var videoItems = previewItems.filter(function (item) { return item.type === "video"; });
+      attachArchivePreview(card, image, imageItems.concat(videoItems));
       card.addEventListener("click", function () {
         var projectId = group.items[0].projectId;
         if (projectId && window.openPortfolioProject) window.openPortfolioProject(projectId);
