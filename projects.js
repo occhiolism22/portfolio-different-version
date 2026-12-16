@@ -612,10 +612,9 @@
   });
   addArchiveSeries("blender", "Ornaments", "blender-ornaments-", 16, [3, 5, 6, 7, 9]);
   window.ARCHIVE_ITEMS.push(
-    { category: "visual", title: { de: "Illusion", en: "Illusion" }, src: "assets/images/archive/visual-illusion-01.jpg" },
+    { category: "illustrations", title: { de: "Hoodblaq Inspiration 01", en: "Hoodblaq Inspiration 01" }, src: "assets/images/archive/visual-album-01-square.jpg" },
+    { category: "illustrations", title: { de: "Hoodblaq Inspiration 02", en: "Hoodblaq Inspiration 02" }, src: "assets/images/archive/visual-illusion-01.jpg" },
     { category: "poster", title: { de: "WeHear You – Poster", en: "WeHear You – Poster" }, src: "assets/images/archive/visual-wehear-01.jpg" },
-    { category: "album-covers", title: { de: "Albumcover 1", en: "Album cover 1" }, src: "assets/images/archive/visual-album-01-square.jpg" },
-    { category: "album-covers", title: { de: "Albumcover 2", en: "Album cover 2" }, src: "assets/images/archive/visual-album-02.jpg" },
     {
       category: "blender",
       title: { de: "Martini Matcha 01", en: "Martini Matcha 01" },
