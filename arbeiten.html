@@ -238,7 +238,8 @@
   .project-external-link:hover { color: var(--rosewood); }
   .project-field h3 { margin: 0 0 .35rem; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
   .project-field p { margin: 0; font-size: 1rem; line-height: 1.45; }
-  .project-inspiration-links { display: grid; gap: .3rem; margin: .2rem 0 0; padding-left: 1rem; font-size: .9rem; line-height: 1.35; }
+  .project-inspiration-panel { width: min(100%, 70rem); margin: 1.25rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(29,27,25,.2); }
+  .project-inspiration-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .85rem; line-height: 1.35; }
   .project-inspiration-links a { color: inherit; text-underline-offset: .2em; overflow-wrap: anywhere; }
   .project-inspiration-links a:hover { color: var(--rosewood); }
   .d-extra { padding: 0 1.5rem 3rem; display: grid; gap: 1rem; }
@@ -1301,36 +1302,16 @@
       field.appendChild(paragraph);
       dDesc.appendChild(field);
     });
-    if (p.inspirations && p.inspirations.links && p.inspirations.links.length) {
-      var inspirationField = document.createElement("section");
-      inspirationField.className = "project-field";
-      var inspirationHeading = document.createElement("h3");
-      inspirationHeading.textContent = localize(p.inspirations.heading);
-      var inspirationList = document.createElement("ul");
-      inspirationList.className = "project-inspiration-links";
-      p.inspirations.links.forEach(function (item) {
-        var listItem = document.createElement("li");
-        var link = document.createElement("a");
-        link.href = item.href;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = localize(item.label);
-        listItem.appendChild(link);
-        inspirationList.appendChild(listItem);
-      });
-      inspirationField.appendChild(inspirationHeading);
-      inspirationField.appendChild(inspirationList);
-      dDesc.appendChild(inspirationField);
-    }
-    if (p.externalLink) {
+    var externalLinks = p.externalLinks || (p.externalLink ? [p.externalLink] : []);
+    externalLinks.forEach(function (item) {
       var externalLink = document.createElement("a");
       externalLink.className = "project-external-link";
-      externalLink.href = p.externalLink.href;
+      externalLink.href = item.href;
       externalLink.target = "_blank";
       externalLink.rel = "noopener noreferrer";
-      externalLink.textContent = localize(p.externalLink.label);
+      externalLink.textContent = localize(item.label);
       dDesc.appendChild(externalLink);
-    }
+    });
     (p.extra || []).forEach(function (item) {
       appendExtraItem(dExtra, item, p.title);
     });
@@ -1348,6 +1329,27 @@
       });
       dExtra.appendChild(rowElement);
     });
+    if (p.inspirations && p.inspirations.links && p.inspirations.links.length) {
+      var inspirationField = document.createElement("section");
+      inspirationField.className = "project-field project-inspiration-panel";
+      var inspirationHeading = document.createElement("h3");
+      inspirationHeading.textContent = localize(p.inspirations.heading);
+      var inspirationList = document.createElement("ul");
+      inspirationList.className = "project-inspiration-links";
+      p.inspirations.links.forEach(function (item) {
+        var listItem = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = item.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = localize(item.label);
+        listItem.appendChild(link);
+        inspirationList.appendChild(listItem);
+      });
+      inspirationField.appendChild(inspirationHeading);
+      inspirationField.appendChild(inspirationList);
+      dExtra.appendChild(inspirationField);
+    }
     var detailBody = document.querySelector(".detail-body");
     detailBody.classList.toggle("wide", !!(p.media && (p.media.flipbook || (p.media.video && p.id !== "change-process"))));
     detailBody.classList.toggle("change-process-detail", p.id === "change-process");

@@ -342,7 +342,7 @@
     {
       id: "meyrou-covers-2026",
       selected: false,
-      title: { de: "Meyrou – Albumcover", en: "Meyrou — Album Covers" },
+      title: { de: "Meyrou", en: "Meyrou" },
       kind: { de: "Albumcover", en: "Album Cover" },
       year: "2026",
       summary: {
@@ -380,6 +380,16 @@
           "assets/images/projects/meyrou/perserteppich-selected.jpg"
         ]
       },
+      externalLinks: [
+        {
+          href: "https://open.spotify.com/album/4v7CbDSyK25eQF7CP46WED?si=4VJl9-eLTROw3ER37ioeWg",
+          label: { de: "EP „Dateien“ auf Spotify ansehen", en: "View the “Dateien” EP on Spotify" }
+        },
+        {
+          href: "https://open.spotify.com/album/0CrSRFH1Q60fD4xt08OHKu?si=weA5seVcT7-WuX1NeXLIWQ",
+          label: { de: "Single „Projekt.5“ auf Spotify ansehen", en: "View the “Projekt.5” single on Spotify" }
+        }
+      ],
       extraRows: [
         {
           title: { de: "EP „Dateien“ – alternative Entwürfe", en: "EP “Dateien” — alternate concepts" },
@@ -461,6 +471,90 @@
               src: "assets/images/projects/meyrou/perserteppich-option-02.jpg",
               alt: { de: "Alternative 2 für das Cover der Single Perserteppich", en: "Alternative 2 for the Perserteppich single cover" },
               caption: { de: "Alternative 2", en: "Alternative 2" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "headache-album-cover",
+      selected: false,
+      title: { de: "Headache", en: "Headache" },
+      kind: { de: "Albumcover", en: "Album Cover" },
+      year: "2026",
+      summary: {
+        de: "Freie Coverstudie zum Album „The Head Hurts but the Heart Knows the Truth“.",
+        en: "An independent cover concept for the album “The Head Hurts but the Heart Knows the Truth”."
+      },
+      fields: {
+        context: {
+          de: "Freie, nicht beauftragte Konzeptarbeit.",
+          en: "Independent, uncommissioned concept work."
+        },
+        briefing: {
+          de: "Ich habe die Songs des Albums angehört und dazu ein assoziatives Bild gemalt, das ich als Coveridee weiterentwickelt habe.",
+          en: "I listened to the album's songs and painted an associative image, then developed it into a cover concept."
+        },
+        tools: {
+          de: "Aquarellfarben, Photoshop",
+          en: "Watercolour, Photoshop"
+        },
+        contribution: {
+          de: "Bildidee, Aquarellmalerei und die verschiedenen Coverversionen habe ich selbst gestaltet. Das Konzept wollte ich eventuell dem Künstler vorschlagen; es ist kein offizielles Albumcover.",
+          en: "I created the concept, watercolour painting and different cover versions myself. I may share the concept with the artist; it is not the official album cover."
+        }
+      },
+      preview: "assets/images/projects/headache/cover-selected.jpg",
+      media: {
+        image: "assets/images/projects/headache/cover-selected.jpg",
+        previewSlides: [
+          "assets/images/projects/headache/cover-selected.jpg",
+          "assets/images/projects/headache/cover-option-02.jpg",
+          "assets/images/projects/headache/cover-option-03.jpg",
+          "assets/images/projects/headache/cover-option-04.jpg",
+          "assets/images/projects/headache/cover-option-05.jpg",
+          "assets/images/projects/headache/cover-option-06.jpg",
+          "assets/images/projects/headache/cover-option-07.jpg"
+        ]
+      },
+      externalLink: {
+        href: "https://open.spotify.com/album/3g16U5C8SE3xYybOaqF94x?si=Hsw8-mLGRYqDvos4EMvXWg",
+        label: { de: "Album auf Spotify ansehen", en: "View album on Spotify" }
+      },
+      extraRows: [
+        {
+          title: { de: "Weitere Coverversionen", en: "Other cover versions" },
+          columns: 3,
+          items: [
+            {
+              src: "assets/images/projects/headache/cover-option-02.jpg",
+              alt: { de: "Coverversion 2 für Headache", en: "Cover version 2 for Headache" },
+              caption: { de: "Version 2", en: "Version 2" }
+            },
+            {
+              src: "assets/images/projects/headache/cover-option-03.jpg",
+              alt: { de: "Coverversion 3 für Headache", en: "Cover version 3 for Headache" },
+              caption: { de: "Version 3", en: "Version 3" }
+            },
+            {
+              src: "assets/images/projects/headache/cover-option-04.jpg",
+              alt: { de: "Coverversion 4 für Headache", en: "Cover version 4 for Headache" },
+              caption: { de: "Version 4", en: "Version 4" }
+            },
+            {
+              src: "assets/images/projects/headache/cover-option-05.jpg",
+              alt: { de: "Coverversion 5 für Headache", en: "Cover version 5 for Headache" },
+              caption: { de: "Version 5", en: "Version 5" }
+            },
+            {
+              src: "assets/images/projects/headache/cover-option-06.jpg",
+              alt: { de: "Coverversion 6 für Headache", en: "Cover version 6 for Headache" },
+              caption: { de: "Version 6", en: "Version 6" }
+            },
+            {
+              src: "assets/images/projects/headache/cover-option-07.jpg",
+              alt: { de: "Coverversion 7 für Headache", en: "Cover version 7 for Headache" },
+              caption: { de: "Version 7", en: "Version 7" }
             }
           ]
         }
