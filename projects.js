@@ -314,6 +314,126 @@
       ]
     },
     {
+      id: "meyrou-covers-2026",
+      selected: false,
+      title: { de: "Meyrou – Albumcover", en: "Meyrou — Album Covers" },
+      kind: { de: "Albumcover", en: "Album Cover" },
+      year: "2026",
+      summary: {
+        de: "Coverarbeiten für die EP „Dateien“, die Single „Projekt.5“ und den geplanten Release „Perserteppich“ – im Look von MacBook-Ordnern.",
+        en: "Cover artwork for the EP “Dateien”, the single “Projekt.5” and the planned release “Perserteppich”, presented as MacBook folders."
+      },
+      fields: {
+        context: {
+          de: "Freie Coverarbeit für den Künstler Meyrou.",
+          en: "Independent cover design for the artist Meyrou."
+        },
+        briefing: {
+          de: "Für die EP „Dateien“ und die Singles „Projekt.5“ und „Perserteppich“ war der Rahmen gesetzt: Die Cover sollten wie Inhalte in einem MacBook-Ordner erscheinen. „Perserteppich“ ist als möglicher Release geplant.",
+          en: "The brief for the EP “Dateien” and the singles “Projekt.5” and “Perserteppich” was to present each cover as content inside a MacBook folder. “Perserteppich” is a possible upcoming release."
+        },
+        tools: {
+          de: "Zunächst Affinity, später Photoshop",
+          en: "Affinity at first, then Photoshop"
+        },
+        contribution: {
+          de: "Die Idee, die Cover im Look von MacBook-Ordnern zu zeigen, kam von Lucien. Ich entwickelte die Gestaltung innerhalb der Ordner und setzte die Cover um.",
+          en: "The idea to present the covers as MacBook folders came from Lucien. I developed the artwork inside the folders and created the covers."
+        },
+        learning: {
+          de: "Da ich nur wenige Informationen über die Songs erhielt, blieb mein kreativer Spielraum begrenzt. Beim nächsten Projekt möchte ich mich mit dem Artist zusammensetzen, die Songs anhören und seine Vision besser verstehen, um daraus Ideen zu entwickeln.",
+          en: "With limited information about the songs, my creative freedom was constrained. Next time, I would sit down with the artist, listen to the tracks and understand their vision first, so I can draw inspiration from the music."
+        }
+      },
+      preview: "assets/images/projects/meyrou/dateien-selected.jpg",
+      media: { image: "assets/images/projects/meyrou/dateien-selected.jpg" },
+      extraRows: [
+        {
+          title: { de: "EP „Dateien“ – alternative Entwürfe", en: "EP “Dateien” — alternate concepts" },
+          columns: 3,
+          items: [
+            {
+              src: "assets/images/projects/meyrou/dateien-option-01.jpg",
+              alt: { de: "Alternative Gestaltung für die EP Dateien, Entwurf 1", en: "Alternative artwork for the Dateien EP, concept 1" },
+              caption: { de: "Alternative 1", en: "Alternative 1" }
+            },
+            {
+              src: "assets/images/projects/meyrou/dateien-option-02.jpg",
+              alt: { de: "Alternative Gestaltung für die EP Dateien, Entwurf 2", en: "Alternative artwork for the Dateien EP, concept 2" },
+              caption: { de: "Alternative 2", en: "Alternative 2" }
+            },
+            {
+              src: "assets/images/projects/meyrou/dateien-option-03.jpg",
+              alt: { de: "Alternative Gestaltung für die EP Dateien, Entwurf 3", en: "Alternative artwork for the Dateien EP, concept 3" },
+              caption: { de: "Alternative 3", en: "Alternative 3" }
+            },
+            {
+              src: "assets/images/projects/meyrou/dateien-option-04.jpg",
+              alt: { de: "Alternative Gestaltung für die EP Dateien, Entwurf 4", en: "Alternative artwork for the Dateien EP, concept 4" },
+              caption: { de: "Alternative 4", en: "Alternative 4" }
+            },
+            {
+              src: "assets/images/projects/meyrou/dateien-option-05.jpg",
+              alt: { de: "Alternative Gestaltung für die EP Dateien, Entwurf 5", en: "Alternative artwork for the Dateien EP, concept 5" },
+              caption: { de: "Alternative 5", en: "Alternative 5" }
+            }
+          ]
+        },
+        {
+          title: { de: "Single „Projekt.5“", en: "Single “Projekt.5”" },
+          columns: 3,
+          items: [
+            {
+              src: "assets/images/projects/meyrou/projekt-5-selected.jpg",
+              alt: { de: "Ausgewähltes Cover der Single Projekt.5", en: "Selected cover for the Projekt.5 single" },
+              caption: { de: "Ausgewähltes Cover", en: "Selected cover" }
+            },
+            {
+              src: "assets/images/projects/meyrou/projekt-5-option-01.jpg",
+              alt: { de: "Alternative 1 für das Cover der Single Projekt.5", en: "Alternative 1 for the Projekt.5 single cover" },
+              caption: { de: "Alternative 1", en: "Alternative 1" }
+            },
+            {
+              src: "assets/images/projects/meyrou/projekt-5-option-02.jpg",
+              alt: { de: "Alternative 2 für das Cover der Single Projekt.5", en: "Alternative 2 for the Projekt.5 single cover" },
+              caption: { de: "Alternative 2", en: "Alternative 2" }
+            },
+            {
+              src: "assets/images/projects/meyrou/projekt-5-option-03.jpg",
+              alt: { de: "Alternative 3 für das Cover der Single Projekt.5", en: "Alternative 3 for the Projekt.5 single cover" },
+              caption: { de: "Alternative 3", en: "Alternative 3" }
+            },
+            {
+              src: "assets/images/projects/meyrou/projekt-5-option-04.jpg",
+              alt: { de: "Alternative 4 für das Cover der Single Projekt.5", en: "Alternative 4 for the Projekt.5 single cover" },
+              caption: { de: "Alternative 4", en: "Alternative 4" }
+            }
+          ]
+        },
+        {
+          title: { de: "Single „Perserteppich“ – geplant", en: "Single “Perserteppich” — planned" },
+          columns: 3,
+          items: [
+            {
+              src: "assets/images/projects/meyrou/perserteppich-selected.jpg",
+              alt: { de: "Ausgewähltes Cover für die geplante Single Perserteppich", en: "Selected cover for the planned Perserteppich single" },
+              caption: { de: "Ausgewähltes Cover", en: "Selected cover" }
+            },
+            {
+              src: "assets/images/projects/meyrou/perserteppich-option-01.jpg",
+              alt: { de: "Alternative 1 für das Cover der Single Perserteppich", en: "Alternative 1 for the Perserteppich single cover" },
+              caption: { de: "Alternative 1", en: "Alternative 1" }
+            },
+            {
+              src: "assets/images/projects/meyrou/perserteppich-option-02.jpg",
+              alt: { de: "Alternative 2 für das Cover der Single Perserteppich", en: "Alternative 2 for the Perserteppich single cover" },
+              caption: { de: "Alternative 2", en: "Alternative 2" }
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: "misunderstood-video",
       selected: false,
       title: { de: "Missunderstood Video", en: "Missunderstood Video" },

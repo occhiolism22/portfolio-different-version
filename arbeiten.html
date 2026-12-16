@@ -239,6 +239,7 @@
   .project-field h3 { margin: 0 0 .35rem; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
   .project-field p { margin: 0; font-size: 1rem; line-height: 1.45; }
   .d-extra { padding: 0 1.5rem 3rem; display: grid; gap: 1rem; }
+  .d-extra-heading { width: min(100%, 70rem); margin: .75rem auto 0; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.1; font-weight: 500; letter-spacing: -.03em; }
   .d-extra figure { width: min(100%, 48rem); margin: 0 auto; }
   .d-extra-row { display: grid; width: min(100%, 70rem); min-width: 0; margin: 0 auto; gap: clamp(.5rem, 1.5vw, 1.25rem); overflow-x: auto; }
   .d-extra-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1305,6 +1306,12 @@
       appendExtraItem(dExtra, item, p.title);
     });
     (p.extraRows || []).forEach(function (row) {
+      if (row.title) {
+        var heading = document.createElement("h3");
+        heading.className = "d-extra-heading";
+        heading.textContent = localize(row.title);
+        dExtra.appendChild(heading);
+      }
       var rowElement = document.createElement("div");
       rowElement.className = "d-extra-row d-extra-row-" + row.columns;
       row.items.forEach(function (item) {
