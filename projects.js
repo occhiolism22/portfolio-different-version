@@ -243,6 +243,77 @@
       ]
     },
     {
+      id: "cold-warz",
+      selected: false,
+      title: { de: "Cold Warz", en: "Cold Warz" },
+      kind: { de: "Albumcover", en: "Album Cover" },
+      year: "2024",
+      summary: {
+        de: "Albumcover für das Album Cold Warz.",
+        en: "Album artwork for the album Cold Warz."
+      },
+      fields: {
+        context: {
+          de: "Freie Arbeit für einen Freund.",
+          en: "Independent project for a friend."
+        },
+        briefing: {
+          de: "Ein Coverbild für sein damals neues Album Cold Warz.",
+          en: "Create cover artwork for his then-new album Cold Warz."
+        },
+        tools: {
+          de: "Eigene Skizzen, Procreate",
+          en: "Original sketches, Procreate"
+        },
+        contribution: {
+          de: "Ich habe die Gestaltung vollständig umgesetzt. Die Idee, Illustrationen aus „Wo die wilden Kerle wohnen“ von Maurice Sendak einzubeziehen, kam von meinem Freund; die Gemälde von Tomás Sánchez waren meine eigene Inspiration.",
+          en: "I created the artwork from start to finish. My friend suggested incorporating illustrations from Maurice Sendak's Where the Wild Things Are; Tomás Sánchez's paintings were my own inspiration."
+        },
+        learning: {
+          de: "Das Projekt hat mir viel Spaß gemacht. Ich hatte gerade ein iPad gekauft und Procreate neu kennengelernt. Während der Arbeit habe ich ausprobiert, was das Programm alles kann, und seitdem immer mehr Sicherheit damit gewonnen.",
+          en: "I really enjoyed the project. I had just bought an iPad and was new to Procreate. I learned what the app could do by experimenting as I worked, and have become more confident with it since."
+        }
+      },
+      preview: "assets/images/projects/cold-warz/cover.jpg",
+      media: { image: "assets/images/projects/cold-warz/cover.jpg" },
+      externalLink: {
+        href: "https://open.spotify.com/album/3vCcwlRtWGUj1equv4bFnM?si=iMpRc8IaRjeLCkEsHDBynw",
+        label: { de: "Album auf Spotify ansehen", en: "View album on Spotify" }
+      },
+      extraRows: [
+        {
+          columns: 3,
+          items: [
+            {
+              src: "assets/images/projects/cold-warz/sketch-01.jpg",
+              alt: { de: "Erste Skizze zum Albumcover", en: "First album cover sketch" }
+            },
+            {
+              src: "assets/images/projects/cold-warz/sketch-02.jpg",
+              alt: { de: "Zweite Skizze zum Albumcover", en: "Second album cover sketch" }
+            },
+            {
+              src: "assets/images/projects/cold-warz/sketch-03.jpg",
+              alt: { de: "Dritte Skizze zum Albumcover", en: "Third album cover sketch" }
+            }
+          ]
+        },
+        {
+          columns: 2,
+          items: [
+            {
+              src: "assets/images/projects/cold-warz/sketch-04.jpg",
+              alt: { de: "Vierte Skizze zum Albumcover", en: "Fourth album cover sketch" }
+            },
+            {
+              src: "assets/images/projects/cold-warz/sketch-05.jpg",
+              alt: { de: "Fünfte Skizze zum Albumcover", en: "Fifth album cover sketch" }
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: "misunderstood-video",
       selected: false,
       title: { de: "Missunderstood Video", en: "Missunderstood Video" },

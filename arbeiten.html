@@ -234,6 +234,8 @@
   .d-text h2 { margin: 0 0 .6rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-size: clamp(2rem, 3.6vw, 3.6rem); }
   .d-meta { display: block; margin: 0 0 1.5rem; padding: 0; color: rgba(29,27,25,.68); font-size: .8rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; border-radius: 0; }
   .d-desc { margin: 0; display: grid; gap: 1.2rem; max-width: 34em; }
+  .project-external-link { width: fit-content; color: inherit; font-size: .9rem; text-underline-offset: .2em; }
+  .project-external-link:hover { color: var(--rosewood); }
   .project-field h3 { margin: 0 0 .35rem; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
   .project-field p { margin: 0; font-size: 1rem; line-height: 1.45; }
   .d-extra { padding: 0 1.5rem 3rem; display: grid; gap: 1rem; }
@@ -1290,6 +1292,15 @@
       field.appendChild(paragraph);
       dDesc.appendChild(field);
     });
+    if (p.externalLink) {
+      var externalLink = document.createElement("a");
+      externalLink.className = "project-external-link";
+      externalLink.href = p.externalLink.href;
+      externalLink.target = "_blank";
+      externalLink.rel = "noopener noreferrer";
+      externalLink.textContent = localize(p.externalLink.label);
+      dDesc.appendChild(externalLink);
+    }
     (p.extra || []).forEach(function (item) {
       appendExtraItem(dExtra, item, p.title);
     });
