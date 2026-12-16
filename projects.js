@@ -38,6 +38,7 @@
           name: "28.10_AMIRACLES MAGAZIN N°1_page-{n}.jpg",
           pad: 4,
           pages: magazinePages,
+          trimOuterEdgeOnly: true,
           sound: "assets/audio/magazine-page-turn.mp3"
         }
       }
@@ -190,6 +191,7 @@
           pad: 4,
           pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
           ratio: 0.7,
+          trimOuterEdgeOnly: true,
           sound: "assets/audio/magazine-page-turn.mp3"
         }
       },
@@ -216,7 +218,8 @@
           items: [
             {
               src: "assets/images/briefe-milena/print-copy-04.jpg",
-              alt: { de: "Das gedruckte Magazin von vorn", en: "The printed magazine from the front" }
+              alt: { de: "Das gedruckte Magazin von vorn", en: "The printed magazine from the front" },
+              cropToPortrait: true
             },
             {
               src: "assets/images/briefe-milena/print-copy-05.jpg",

@@ -69,31 +69,17 @@
   .filter-bar::-webkit-scrollbar { display: none; }
   .category-preview {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: .6rem; padding: .75rem clamp(1.25rem, 2.4vw, 2.4rem);
+    gap: .35rem 1.5rem; padding: .75rem clamp(1.25rem, 2.4vw, 2.4rem);
     border-bottom: 1px solid rgba(255,255,255,.2); background: #111;
   }
   .category-preview[hidden] { display: none; }
-  .category-preview-card {
-    display: grid; grid-template-columns: minmax(4rem, .8fr) minmax(0, 1.4fr);
-    align-items: center; gap: .7rem; min-width: 0; padding: .4rem;
-    border: 1px solid rgba(255,255,255,.2); background: #080808; color: var(--coffee);
-    text-align: left; cursor: pointer; transition: border-color .2s, color .2s;
+  .category-preview-name {
+   min-width: 0; padding: .35rem 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.16);
+   background: transparent; color: var(--coffee); font-family: Georgia, serif;
+   font-size: 1rem; line-height: 1.3; text-align: left; cursor: pointer;
+   transition: color .2s, border-color .2s;
   }
-  .category-preview-card:hover, .category-preview-card:focus-visible { border-color: var(--hot-pink); color: #fff; }
-  .category-preview-card img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: cover; background: #222; }
-  .category-preview-copy { min-width: 0; }
-  .category-preview-title { display: block; font-family: Georgia, serif; font-size: .95rem; line-height: 1.2; }
-  .category-preview-year { display: block; margin-top: .3rem; font-size: .7rem; opacity: .7; }
-  .category-preview.editorial-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-  .editorial-preview-project { min-width: 0; }
-  .editorial-preview-head { margin-bottom: .75rem; }
-  .editorial-preview-heading { padding: 0; border: 0; background: transparent; color: inherit; font-family: Georgia, serif; font-size: 1.05rem; text-align: left; cursor: pointer; }
-  .editorial-preview-heading:hover { color: var(--hot-pink); }
-  .editorial-preview-pages-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .75rem; }
-  .editorial-preview-pages { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
-  .editorial-preview-pages:hover { opacity: .78; }
-  .editorial-preview-pages img { display: block; width: 50%; max-height: 180px; object-fit: contain; background: transparent; }
-  .editorial-preview-pages.single img { width: auto; max-width: 50%; }
+  .category-preview-name:hover, .category-preview-name:focus-visible { border-color: var(--hot-pink); color: var(--hot-pink); }
   .filter-btn {
     flex: 0 0 auto; padding: .2rem 0; border: 0; border-bottom: 1px solid transparent;
     background: none; color: var(--coffee); font-family: Georgia, serif; font-size: clamp(.95rem, 1.25vw, 1.15rem);
@@ -256,6 +242,8 @@
   .d-extra-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .d-extra-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .d-extra-row figure { width: 100%; min-width: 0; margin: 0; }
+  .d-extra-row figure.crop-to-portrait { aspect-ratio: 3 / 4; align-self: start; overflow: hidden; }
+  .d-extra-row figure.crop-to-portrait img { height: 100%; object-fit: cover; }
   .d-extra figcaption { margin-top: .5rem; color: rgba(29,27,25,.68); font-size: .75rem; }
 
   /* ---------- Magazin zum Durchblättern ---------- */
@@ -281,17 +269,17 @@
   }
   .flip-bar button:hover { background: var(--sand); }
   .flip-bar .fb-arrow { font-size: 20px; padding: .05rem .9rem .15rem; }
-  .flip-gallery { max-width: 1500px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,.25); }
+  .flip-gallery { max-width: 1250px; margin: 0 auto; padding-top: 1.5rem; }
   .flip-gallery h3 { margin: 0 0 1rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-  .flip-overview-covers { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
-  .flip-overview-spreads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
-  .flip-thumb { min-width: 0; padding: .25rem; border: 1px solid rgba(29,27,25,.25); background: #fff; text-align: center; cursor: pointer; }
-  .flip-overview-covers .flip-thumb { flex: 0 1 220px; }
-  .flip-spread-images { display: flex; gap: 1px; overflow: hidden; }
-  .flip-thumb img { display: block; width: 100%; min-width: 0; aspect-ratio: .7; object-fit: cover; }
+  .flip-overview-covers { display: flex; justify-content: center; gap: clamp(1.5rem, 4vw, 3rem); margin-bottom: 2rem; }
+  .flip-overview-spreads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+  .flip-thumb { min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: center; cursor: pointer; }
+  .flip-overview-covers .flip-thumb { flex: 0 1 160px; }
+  .flip-spread-images { display: flex; align-items: flex-start; gap: 0; overflow: visible; }
+  .flip-thumb img { display: block; width: 100%; min-width: 0; aspect-ratio: .7; object-fit: contain; background: transparent; }
   .flip-spread-images img { width: 50%; }
   .flip-overview-covers .flip-spread-images img { width: 100%; }
-  .flip-thumb.active { border: 2px solid var(--rosewood); }
+  .flip-thumb:hover { opacity: .8; }
 
   /* ---------- Eingebettetes Video (mittig) ---------- */
   .d-media.is-video { aspect-ratio: auto; background: none; display: grid; place-items: center; padding: 1rem; }
@@ -348,8 +336,6 @@
     .project-page .page-head h1 { font-size: clamp(2.4rem, 8vw, 3.5rem); }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .category-preview.editorial-preview { grid-template-columns: 1fr; }
-    .editorial-preview-pages img { max-height: 140px; }
     .archive-item-copy { align-items: flex-start; flex-direction: column; gap: .25rem; }
     .archive-detail { padding: 1rem; }
     .archive-detail-image-wrap { height: 45vh; min-height: 12rem; padding: .6rem 0 0; }
@@ -405,9 +391,6 @@
   .d-media.is-video video { width: 100%; max-height: calc(100dvh - 6rem); border-radius: 0; }
   .flip-stage, .flip-book, .flip-book .page { background: #111; }
   .flip-msg { color: rgba(255,255,255,.7); }
-  .flip-gallery { border-top-color: rgba(255,255,255,.28); }
-  .flip-thumb { border-color: rgba(255,255,255,.28); background: #111; }
-  .flip-thumb.active { border-color: #fff; }
   .d-extra figcaption { color: rgba(255,255,255,.7); }
   #ueber-mich .about-download:hover { border-color: #626b25; background: #626b25; color: #fff; }
   #ueber-mich .about-tags.tools span { border-color: #a6b45c; background: rgba(98,107,37,.24); color: #d5e493; }
@@ -679,58 +662,6 @@
     });
   }
 
-  function renderEditorialPreviewProject(project, index, trigger) {
-    var cfg = project.media.flipbook;
-    var pages = cfg.pages;
-    var middleStart = Math.min(Math.floor(pages.length / 2), pages.length - 2);
-    var pageSets = [[pages[0]], pages.slice(1, 3), pages.slice(middleStart, middleStart + 2), [pages[pages.length - 1]]];
-    var group = document.createElement("section");
-    group.className = "editorial-preview-project";
-    var headingRow = document.createElement("div");
-    headingRow.className = "editorial-preview-head";
-    var heading = document.createElement("button");
-    heading.type = "button";
-    heading.className = "editorial-preview-heading";
-    heading.textContent = localize(project.title);
-    heading.addEventListener("click", function () {
-      hideWorkCategoryPreview();
-      openDetail(index, trigger || heading);
-    });
-    headingRow.appendChild(heading);
-    if (project.year) {
-      var year = document.createElement("span");
-      year.className = "category-preview-year";
-      year.textContent = project.year;
-      headingRow.appendChild(year);
-    }
-    group.appendChild(headingRow);
-
-    var pageGrid = document.createElement("div");
-    pageGrid.className = "editorial-preview-pages-grid";
-    pageSets.forEach(function (pageNumbers) {
-      if (!pageNumbers.length) return;
-      var pageButton = document.createElement("button");
-      pageButton.type = "button";
-      pageButton.className = "editorial-preview-pages" + (pageNumbers.length === 1 ? " single" : "");
-      pageButton.setAttribute("aria-label", localize(project.title) + ", " + window.siteTranslate("pageAlt") + " " + pageNumbers.join("–"));
-      pageNumbers.forEach(function (pageNumber) {
-        var image = document.createElement("img");
-        image.src = flipUrl(cfg, pageNumber);
-        image.alt = "";
-        image.loading = "lazy";
-        image.decoding = "async";
-        pageButton.appendChild(image);
-      });
-      pageButton.addEventListener("click", function () {
-        hideWorkCategoryPreview();
-        openDetail(index, trigger || pageButton);
-      });
-      pageGrid.appendChild(pageButton);
-    });
-    group.appendChild(pageGrid);
-    workCategoryPreview.appendChild(group);
-  }
-
   function showWorkCategoryPreview(kind, trigger) {
     var entries = [];
     PROJECTS.forEach(function (project, index) {
@@ -741,39 +672,11 @@
       return;
     }
     workCategoryPreview.innerHTML = "";
-    var editorial = entries.every(function (entry) {
-      return entry.project.media && entry.project.media.flipbook;
-    });
-    workCategoryPreview.classList.toggle("editorial-preview", editorial);
     entries.forEach(function (entry) {
-      if (editorial) {
-        renderEditorialPreviewProject(entry.project, entry.index, trigger);
-        return;
-      }
-      var project = entry.project;
       var card = document.createElement("button");
       card.type = "button";
-      card.className = "category-preview-card";
-      card.setAttribute("aria-label", localize(project.title) + (project.year ? ", " + project.year : ""));
-      var image = document.createElement("img");
-      image.src = encodeURI(project.preview);
-      image.alt = "";
-      image.loading = "lazy";
-      image.decoding = "async";
-      var copy = document.createElement("span");
-      copy.className = "category-preview-copy";
-      var title = document.createElement("span");
-      title.className = "category-preview-title";
-      title.textContent = localize(project.title);
-      copy.appendChild(title);
-      if (project.year) {
-        var year = document.createElement("span");
-        year.className = "category-preview-year";
-        year.textContent = project.year;
-        copy.appendChild(year);
-      }
-      card.appendChild(image);
-      card.appendChild(copy);
+      card.className = "category-preview-name";
+      card.textContent = localize(entry.project.title);
       card.addEventListener("click", function () {
         hideWorkCategoryPreview();
         openDetail(entry.index, trigger || card);
@@ -798,8 +701,16 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var video = null;
     var delay = null;
+    var failed = false;
+    function fail(error) {
+      if (error && error.name === "AbortError") return;
+      if (failed) return;
+      failed = true;
+      console.warn("Work preview video could not play:", error);
+      card.classList.remove("playing-video");
+    }
     function start() {
-      if (delay || (video && !video.paused)) return;
+      if (failed || delay || (video && !video.paused)) return;
       delay = window.setTimeout(function () {
         delay = null;
         if (!video) {
@@ -810,10 +721,11 @@
           video.loop = true;
           video.playsInline = true;
           video.preload = "none";
+          video.setAttribute("aria-hidden", "true");
           card.appendChild(video);
         }
         var playPromise = video.play();
-        if (playPromise && playPromise.catch) playPromise.catch(function () {});
+        if (playPromise && playPromise.catch) playPromise.catch(fail);
         card.classList.add("playing-video");
       }, 280);
     }
@@ -826,10 +738,19 @@
         video.currentTime = 0;
       }
     }
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) start();
+          else stop();
+        });
+      }, { threshold: 0.15 });
+      observer.observe(card);
+    } else {
+      start();
+    }
     card.addEventListener("pointerenter", start);
-    card.addEventListener("pointerleave", stop);
     card.addEventListener("focus", start);
-    card.addEventListener("blur", stop);
     card.addEventListener("click", stop);
   }
 
@@ -968,10 +889,20 @@
       spreadIndex = 0;
       card.classList.remove("show-preview");
     }
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) start();
+          else stop();
+        });
+      }, { threshold: 0.15 });
+      observer.observe(card);
+    } else {
+      start();
+    }
     card.addEventListener("pointerenter", start);
-    card.addEventListener("pointerleave", stop);
     card.addEventListener("focus", start);
-    card.addEventListener("blur", stop);
+    card.addEventListener("click", stop);
   }
 
   function renderProjects() {
@@ -1327,6 +1258,7 @@
       container.appendChild(image);
       return;
     }
+    if (item.cropToPortrait) figure.classList.add("crop-to-portrait");
     figure.appendChild(image);
     if (item.caption) {
       var caption = document.createElement("figcaption");
@@ -1618,7 +1550,9 @@
         var pg = document.createElement("div");
         pg.className = "pg";
         pg.style.backgroundSize = "101% 101%";
-        pg.style.backgroundPosition = "50% 50%";
+        pg.style.backgroundPosition = cfg.trimOuterEdgeOnly
+          ? (i % 2 === 0 ? "0% 50%" : "100% 50%")
+          : "50% 50%";
         el.appendChild(pg);
         el.setAttribute("role", "img");
         el.setAttribute("aria-label", title + ", Seite " + (i + 1));
