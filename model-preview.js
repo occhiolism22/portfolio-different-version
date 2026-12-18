@@ -42,6 +42,7 @@
     var dragging = false;
     var intersecting = false;
     var animationFrame = 0;
+    var lastFrameTime = null;
     var lastPointerX = 0;
     var lastPointerY = 0;
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -62,10 +63,16 @@
       renderer.render(scene, camera);
     }
 
-    function rotate() {
+    function rotate(timestamp) {
       animationFrame = 0;
-      if (!loaded || !intersecting || document.hidden || reducedMotion) return;
-      if (!dragging && autoRotate) modelRoot.rotation[rotationAxis] += 0.0035;
+      if (!loaded || !intersecting || document.hidden || reducedMotion) {
+        lastFrameTime = null;
+        return;
+      }
+      if (lastFrameTime !== null && !dragging && autoRotate) {
+        modelRoot.rotation[rotationAxis] += (timestamp - lastFrameTime) * 0.000228;
+      }
+      lastFrameTime = timestamp;
       renderer.render(scene, camera);
       animationFrame = window.requestAnimationFrame(rotate);
     }
@@ -77,6 +84,7 @@
     }
 
     function stopAnimation() {
+      lastFrameTime = null;
       if (animationFrame) {
         window.cancelAnimationFrame(animationFrame);
         animationFrame = 0;

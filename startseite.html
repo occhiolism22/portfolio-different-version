@@ -22,7 +22,7 @@
   }
   .landing-star {
     position: absolute; top: 48%; left: 50%; display: block; width: min(65vw, 76vh, 760px); aspect-ratio: 1;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scaleX(1.08);
     clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 94%, 50% 72%, 21% 94%, 32% 57%, 2% 35%, 39% 35%);
     background: #fff; cursor: pointer;
   }
@@ -45,19 +45,7 @@
     touch-action: auto; cursor: pointer;
   }
   .landing-logo canvas { width: 100%; height: 100%; }
-  .landing-contact {
-    position: absolute; z-index: 4; right: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.25rem, 3vw, 2.5rem);
-    display: flex; flex-direction: column; align-items: flex-end; gap: .55rem;
-  }
-  .contact-button {
-    display: inline-flex; min-height: 2.8rem; align-items: center; justify-content: center;
-    padding: .65rem 1rem; border: 1px solid #fff; background: #fff; color: #080808;
-    font-size: .9rem; font-weight: 700; text-decoration: none; transition: background .2s, color .2s;
-  }
-  .contact-button:hover, .contact-button:focus-visible { background: #626b25; color: #fff; }
-  .landing-email { color: #fff; font-size: .9rem; text-decoration: none; }
-  .landing-email:hover { text-decoration: underline; }
-  .landing-logo-link:focus-visible, .portrait-flipper:focus-visible, .contact-button:focus-visible { outline: 2px solid #ff1680; outline-offset: 4px; }
+  .landing-logo-link:focus-visible, .portrait-flipper:focus-visible { outline: 2px solid #ff1680; outline-offset: 4px; }
   #cursor { display: none; opacity: 0; }
   @media (hover: hover) and (pointer: fine) {
     body, body * { cursor: none !important; }
@@ -75,8 +63,6 @@
     .landing-star { top: 45%; width: min(88vw, 58vh); }
     .portrait-flipper { top: 43%; width: min(60vw, 360px); height: 37vh; }
     .landing-logo-link { top: 34%; width: 94vw; height: 28vh; }
-    .landing-contact { right: 1rem; bottom: 1rem; }
-    .contact-button { min-height: 2.5rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .portrait-inner { transition: none; }
@@ -98,10 +84,6 @@
   <a class="landing-logo-link" href="home.html" aria-label="Portfolio und ausgewählte Arbeiten ansehen">
     <div class="model-viewer landing-logo" data-model-src="assets/models/amiracle-logo.glb" data-model-scale="4.2" data-auto-rotate="false" data-look-at-pointer="true" role="img" aria-label="Amiracle-Logo – anklicken für ausgewählte Arbeiten"></div>
   </a>
-  <footer class="landing-contact">
-    <a class="contact-button" href="mailto:amira.alzahra@aol.com">Contact me! ↗</a>
-    <a class="landing-email" href="mailto:amira.alzahra@aol.com">amira.alzahra@aol.com</a>
-  </footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
